@@ -1,0 +1,419 @@
+repo: pick-your-ai-website
+lead: "@Pick-Your-AI/lead-maintainers-main-website"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-website/issues/382
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-website/issues/383
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-website/issues/384
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-website/issues/385
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-website/issues/386
+
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+
+index:
+  - path: contracts/PROVENANCE.json
+    what: Pinned research commit SHA (d4bdca479f78439b3b98e7418b37acbaccbaa63c), contract version 1.0.0, and per-file SHA-256 manifest
+  - path: contracts/v1/schemas/component-registry.json
+    what: Canonical 29 ComponentKind identifiers, T0-T6 tiers, cardinality, and activation rules
+  - path: contracts/v1/schemas/catalog-item.schema.json
+    what: CatalogItem envelope (status, billing_class, spec, provenance) and 29 per-kind spec schemas
+  - path: contracts/v1/schemas/catalog-snapshot.schema.json
+    what: Immutable CatalogSnapshot envelope (id, captured_at, items)
+  - path: contracts/v1/schemas/build.schema.json
+    what: BuildSnapshot schema (revision, lifecycle, objectives, locks, selections, links, policy)
+  - path: contracts/v1/schemas/selection.schema.json
+    what: Selection schema (kind, role, enabled, settings)
+  - path: contracts/v1/schemas/ruleset.schema.json
+    what: Ruleset, Rule (applies_when, assert, on_unknown), and expression/metric schema
+  - path: contracts/v1/schemas/dependency-graph.schema.json
+    what: DependencyGraph edge types (requires, constrains, informs, produces) and edge activation enums
+  - path: contracts/v1/schemas/evaluation-report.schema.json
+    what: EvaluationReport result, deployment_readiness, and findings (outcome, severity, code, evidence)
+  - path: contracts/v1/schemas/pricebook.schema.json
+    what: Pricebook, rate, meter, and price_type (list, contract, estimate) schemas
+  - path: contracts/v1/schemas/cost-estimate.schema.json
+    what: CostEstimate, coverage, basis, and line_items schemas
+  - path: contracts/v1/schemas/resource-estimate.schema.json
+    what: ResourceEstimate capacity metrics, units (gb, tokens_per_second, watt, gpu_hour), and verification statuses
+  - path: contracts/v1/schemas/common.schema.json
+    what: Shared identifier, semver, timestamp, decimal, currency, secret_ref, Provenance, and x_* extension rules
+  - path: contracts/v1/baseline/core-ruleset.json
+    what: Baseline v1 compatibility ruleset consumed by the website evaluator
+  - path: contracts/v1/baseline/core-dependency-graph.json
+    what: Baseline v1 dependency graph used for invalidation and activation
+  - path: contracts/v1/api/openapi.yaml
+    what: Contract HTTP API v1 specification
+  - path: contracts/v1/docs/COMPONENTS.md
+    what: Canonical component kinds, envelope fields, and token/memory/region conventions
+  - path: contracts/v1/docs/DEPENDENCIES.md
+    what: Dependency graph activation semantics and rule DSL operator specification
+  - path: contracts/v1/docs/PRICING_AND_GATES.md
+    what: Pricing meters, coverage rules, and admission gates
+  - path: contracts/v1/reference/evaluate.py
+    what: Reference Python rule evaluator used for parity verification
+  - path: contracts/display-labels/PROVENANCE.json
+    what: Independent provenance pin for the accepted English display-label sidecar
+  - path: contracts/display-labels/v1.0.0.json
+    what: Accepted English 1.0.0 display labels (KIND_LABELS) keyed by the 29 ComponentKind IDs
+  - path: src/contracts/registry.ts
+    what: Typed KINDS, TIERS, KIND_BY_ID, Cardinality, and KindActivation wrappers
+  - path: src/contracts/presentation.ts
+    what: TIER_LABELS, TIER_SUMMARIES, frozen KIND_LABELS, and URL slug helpers (kindSlug, kindFromSlug)
+  - path: src/contracts/validation.ts
+    what: Contract schema validation helpers (validateContract, assertContract) using generated Ajv validators
+  - path: src/data/types.ts
+    what: Provider seam interfaces, StoredBuild, CompatibilityVerdict, CompatibleOption, and DataProviders
+  - path: src/data/config.ts
+    what: Build-time VITE_DATA_MODE (fixture|http) and endpoint configuration
+  - path: src/data/local-builds.ts
+    what: Browser localStorage BuildRepository with compare-and-swap revisions
+  - path: src/data/http/providers.ts
+    what: HTTP provider implementations validating responses against contract schemas
+  - path: src/data/fixture/catalog.ts
+    what: Synthetic demonstration catalog items (demo.*, tags ['synthetic'])
+  - path: src/data/fixture/pricebook.ts
+    what: Synthetic demonstration pricebook (prices.demo.1)
+  - path: src/data/fixture/starters.ts
+    what: Synthetic demonstration starter builds
+  - path: src/domain/activation.ts
+    what: DeploymentModeValue, BuildContext, edgeActive, KindNeed, KIND_NEED_LABEL, and Coverage
+  - path: src/domain/build.ts
+    what: Immutable BuildSnapshot revisioning (MAX_REVISIONS_KEPT=50, MIN_SELECTIONS_FOR_SNAPSHOT=2)
+  - path: src/domain/cost.ts
+    what: Provisional preview cost estimator (estimateCost, coverage, billing-class admission)
+  - path: src/domain/evaluation-number.ts
+    what: Private-branded EvaluationNumber exact decimal arithmetic for rule evaluation
+  - path: src/domain/evaluator.ts
+    what: Three-valued RuleEvaluator (UNKNOWN symbol, parity-tested against reference/evaluate.py)
+  - path: src/domain/freshness.ts
+    what: Descriptive EvidenceDate (source_check, item_update, capture) and BuildStaleness drift detection
+  - path: src/domain/invalidation.ts
+    what: Bidirectional dependency-graph invalidation (affectedByChange)
+  - path: src/domain/share.ts
+    what: BuildExport (pickyour.ai/build-export v1), MAX_IMPORT_BYTES (512 KiB), and #b1. URL-fragment sharing
+  - path: src/lib/layers.ts
+    what: Seven UI LAYERS mapped 1:1 to contract T0-T6 tiers
+  - path: src/lib/catalog-view.ts
+    what: Tilde slug encoding (idToSlug/slugToId), KEY_FIELDS, BILLING_LABELS, and rowSubtitle
+  - path: src/lib/compat.ts
+    what: useCompatByKind query hooks and VerdictMap helpers
+  - path: src/lib/item-cost.ts
+    what: Per-item probe pricing (ItemPrice, lower-bound formatting, Included/Included*/Unknown)
+  - path: src/components/status.tsx
+    what: OutcomeBadge, SeverityLabel, VerdictBadge, and SyntheticBadge UI primitives
+  - path: src/features/builder/evidence.ts
+    what: Provenance cell formatting (Recorded verified/unverified caveats without age-based TTL)
+  - path: src/features/builder/incomplete.ts
+    what: Provisional incompleteBuild presentation inference from primary selection-presence checks
+  - path: src/features/builder/analysis.ts
+    what: Flagged findings, costHeadline, and nextAction builder summaries
+  - path: docs/PRODUCT.md
+    what: Product scope, sitemap, user journeys, and UI terminology rules
+  - path: docs/ARCHITECTURE.md
+    what: Static SPA constraints, layer boundaries, state keys, and routes
+  - path: docs/DATA_INTEGRATION.md
+    what: Real-data intake pipeline, VITE_* flags, v1 API gaps, and accepted display-label receiving record
+  - path: docs/RESEARCH_MAPPING.md
+    what: Dated research reconciliation, architecture traceability, and source-use gates
+  - path: docs/EVALUATOR_NUMBERS.md
+    what: Evaluator numeric representation and regression boundaries
+  - path: docs/DEPLOYMENT_CONTRACT.md
+    what: Build inputs, dist/version.json build stamp contract, and CI job contract
+  - path: CHANGELOG.md
+    what: Release history including dense parts-list UI, font subsetting, and evidence/display-label changes
+  - path: CONTRIBUTING.md
+    what: Contributor workflow, team roles, and routing escalation procedure
+  - path: AGENTS.md
+    what: Agent and contributor non-negotiables, ownership boundaries, and pre-PR checks
+  - path: CODEOWNERS
+    what: Default review routing rules on main (*, /contracts/, /.github/workflows/)
+  - path: scripts/contracts.mjs
+    what: Contract and display-label provenance verification and upstream update script
+  - path: scripts/version-plugin.ts
+    what: Vite plugin emitting dist/version.json and __PYAI_VERSION__
+  - path: scripts/check-dist.mjs
+    what: Static dist/ build contract validator
+  - path: .github/workflows/ci.yml
+    what: Required CI workflow (quality, unit, build, e2e, visual-performance, audit, dependency-review, ci-required)
+  - path: .github/workflows/pullfrog.yml
+    what: Manual workflow_dispatch Pullfrog AI review workflow
+
+terms:
+  - id: term.website.component_kind
+    label: component kind
+    definition: One of the 29 canonical identifiers in contracts/v1/schemas/component-registry.json (workload through cost_policy), each assigned a tier (T0-T6), cardinality (one or many), and registry activation (always, non_api, self_hosted, optional); distinct from subtype fields such as source_type or hosting_type.
+    upper: upper.Classification
+    cite: src/contracts/registry.ts:10-22
+
+  - id: term.website.stack_tier
+    label: stack tier
+    definition: One of the seven ordered layers T0-T6 grouping component kinds in the contract registry, mapped 1:1 to UI LAYERS without introducing a parallel taxonomy.
+    upper: upper.Classification
+    cite: src/lib/layers.ts:3-31
+
+  - id: term.website.display_label_sidecar
+    label: display label sidecar
+    definition: Independently pinned English 1.0.0 JSON artifact (contracts/display-labels/v1.0.0.json) mapping the 29 ComponentKind IDs to human UI names (KIND_LABELS); display names are never used as identifiers.
+    upper: upper.Document
+    cite: src/contracts/presentation.ts:4-33
+
+  - id: term.website.catalog_item
+    label: catalog item
+    definition: Versioned, schema-validated component record (id, kind, tier, name, version, status, billing_class, spec, provenance, updated_at) loaded from an immutable CatalogSnapshot.
+    upper: upper.Artifact
+    cite: contracts/v1/schemas/catalog-item.schema.json:1-90
+    not_to_confuse_with:
+      - term.website.catalog_snapshot
+
+  - id: term.website.catalog_snapshot
+    label: catalog snapshot
+    definition: Immutable, timestamped (captured_at) collection of CatalogItem records identified by snapshot.id and pinned inside BuildSnapshot.locks.catalog_snapshot_id.
+    upper: upper.Document
+    cite: src/data/types.ts:21-28
+    not_to_confuse_with:
+      - term.website.catalog_item
+
+  - id: term.website.build_snapshot
+    label: build snapshot
+    definition: Immutable, revisioned user stack configuration (schema_version 1.0.0, integer revision >= 1, lifecycle, objectives, locks, selections, links, policy); edits increment revision with up to MAX_REVISIONS_KEPT = 50 retained.
+    upper: upper.Configuration
+    cite: src/domain/build.ts:1-38
+    not_to_confuse_with:
+      - term.website.starter_stack
+      - term.website.build_export
+
+  - id: term.website.selection_role
+    label: selection role
+    definition: Purpose of a Selection within a ComponentKind (primary for the first/single selection, or distinct roles such as secondary/tertiary for cardinality many kinds); contract rules target role primary.
+    upper: upper.Role
+    cite: src/domain/build.ts:6-7
+
+  - id: term.website.cas_revision
+    label: CAS revision
+    definition: Monotonic integer BuildSnapshot.revision used for compare-and-swap (expectedRevision / HTTP If-Match) persistence in BuildRepository.save; stale writers fail with DataError('conflict').
+    upper: upper.Identifier
+    cite: src/data/types.ts:38-48
+
+  - id: term.website.starter_stack
+    label: starter stack
+    definition: Explicit, pre-populated synthetic demonstration BuildSnapshot offered on /templates (src/data/fixture/starters.ts); never auto-selected on first visit so an unconfigured builder starts blank.
+    upper: upper.Configuration
+    cite: CHANGELOG.md:14
+
+  - id: term.website.kind_need
+    label: kind need
+    definition: App-level activation status (needed, not_needed, optional, depends_on_mode) computed by kindNeed(kind, mode) from registry activation and the build's deployment_mode.
+    upper: upper.Status
+    cite: src/domain/activation.ts:82-99
+
+  - id: term.website.rule_outcome
+    label: rule outcome
+    definition: Per-rule evaluation result from EvaluationReport.findings[].outcome (pass, fail, unknown, skipped); unknown is never treated as pass, with worst-outcome order fail > unknown > pass > skipped.
+    upper: upper.Status
+    cite: src/components/status.tsx:9
+    not_to_confuse_with:
+      - term.website.rule_severity
+      - term.website.compatibility_verdict
+
+  - id: term.website.rule_severity
+    label: rule severity
+    definition: Separate impact axis on a Finding (error, warning, info) rendered alongside an icon and word, never color alone.
+    upper: upper.Status
+    cite: src/components/status.tsx:10
+    not_to_confuse_with:
+      - term.website.rule_outcome
+
+  - id: term.website.compatibility_verdict
+    label: compatibility verdict
+    definition: App-level hypothetical option status (compatible, incompatible, unknown) returned by CompatibilityEvaluator.compatibleOptions for catalog selection buckets; UI renders compatible as qualified "No rule failures".
+    upper: upper.Status
+    cite: src/data/types.ts:56-79
+    not_to_confuse_with:
+      - term.website.rule_outcome
+      - term.website.deployment_readiness
+
+  - id: term.website.deployment_readiness
+    label: deployment readiness
+    definition: Report-level readiness enum (ready, blocked, needs_review) on EvaluationReport; compatibility rule passes alone never establish production readiness.
+    upper: upper.Status
+    cite: contracts/v1/schemas/evaluation-report.schema.json:45-52
+
+  - id: term.website.on_unknown_policy
+    label: on-unknown policy
+    definition: Rule-level fallback directive (block, review, defer) governing how an unknown assertion affects EvaluationReport.result (valid, invalid, indeterminate) and deployment_readiness.
+    upper: upper.Rule
+    cite: contracts/v1/schemas/ruleset.schema.json:40-47
+
+  - id: term.website.graph_invalidation
+    label: graph invalidation
+    definition: Bidirectional adjacency traversal (affectedByChange) over DependencyGraph.edges active before or after a selection change; edges with undefined activation conservatively trigger re-evaluation.
+    upper: upper.Activity
+    cite: src/domain/invalidation.ts:1-46
+
+  - id: term.website.evaluation_number
+    label: evaluator number
+    definition: Private-branded exact decimal (#coefficient * 10^exponent) used by RuleEvaluator for ordering and metric summation without money-scale rounding; plain JSON objects imitating internal keys resolve to UNKNOWN.
+    upper: upper.Measurement
+    cite: src/domain/evaluation-number.ts:1-71
+
+  - id: term.website.billing_class
+    label: billing class
+    definition: Catalog item pricing category (free, included, metered, unknown); unknown is never zero cost, and free/included requires verified provenance or explicit allow_unverified_catalog_items build policy.
+    upper: upper.Offering
+    cite: src/domain/cost.ts:1-11
+
+  - id: term.website.cost_coverage
+    label: cost coverage
+    definition: Completeness indicator on CostEstimate (complete, partial, unknown); partial estimates display as a lower bound (>= ... + unpriced), and unknown renders as Unknown rather than zero.
+    upper: upper.Status
+    cite: src/lib/item-cost.ts:204-254
+
+  - id: term.website.evidence_date
+    label: evidence date
+    definition: Descriptive (checkedAt, basis) record (source_check, item_update, capture) displayed without age-based TTL or expiry (Research #41); age alone never marks a record stale.
+    upper: upper.Evidence
+    cite: src/domain/freshness.ts:1-29
+
+  - id: term.website.recorded_verification
+    label: recorded verification
+    definition: 'Provenance verification_status (verified, user_supplied, estimated, unverified) rendered as "Recorded: verified" with a caveat noting historical checks do not establish current independent verification.'
+    upper: upper.Status
+    cite: src/features/builder/evidence.ts:16-51
+
+  - id: term.website.synthetic_flag
+    label: synthetic flag
+    definition: Explicit marker (tags ['synthetic'] and UI Synthetic badge) identifying fictional demonstration catalog items, pricebook rates, and starter builds in preview mode.
+    upper: upper.Status
+    cite: src/components/status.tsx:62-69
+
+  - id: term.website.data_mode
+    label: data mode
+    definition: Build-time provider selector VITE_DATA_MODE (fixture | http) stamped into dist/version.json (dataMode); invalid values fail the Vite build.
+    upper: upper.Configuration
+    cite: scripts/version-plugin.ts:26-30
+
+  - id: term.website.build_export
+    label: build export
+    definition: Portable JSON envelope (format pickyour.ai/build-export, formatVersion 1, MAX_IMPORT_BYTES 512 KiB) or #b1.<base64url> URL-fragment share payload validated strictly against BuildSnapshot schema on import.
+    upper: upper.Document
+    cite: src/domain/share.ts:11-135
+    not_to_confuse_with:
+      - term.website.build_snapshot
+
+  - id: term.website.catalog_slug
+    label: catalog URL slug
+    definition: URL-safe component identifier encoding '.' as '~' (idToSlug/slugToId) so Apache SPA fallback on static hosting does not mistake dotted catalog IDs for file extensions.
+    upper: upper.Identifier
+    cite: src/lib/catalog-view.ts:7-13
+
+  - id: term.website.build_stamp
+    label: build version stamp
+    definition: Emitted dist/version.json object (commit, builtAt, contractVersion, contractSourceSha, dataMode) verified by scripts/check-dist.mjs and displayed in the site footer.
+    upper: upper.Document
+    cite: scripts/check-dist.mjs:8-20
+
+  - id: term.meta.index
+    label: index
+    definition: "A list of locations: for each entry, a repository path (or URL) and one line saying which terms are defined there. An index points to definitions; it never defines a term itself."
+    upper: upper.Document
+    cite: GLOSSARY.md:11
+
+  - id: term.meta.glossary
+    label: glossary
+    definition: Human-readable explanations that map labels (words) to concept IDs, with operational definitions. A glossary may hold draft concepts; a label may map to several concepts.
+    upper: upper.Document
+    cite: GLOSSARY.md:12
+
+  - id: term.meta.dictionary
+    label: dictionary
+    definition: The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat it as the source of truth for what a term ID means.
+    upper: upper.Document
+    cite: GLOSSARY.md:13
+
+  - id: term.meta.codeowners
+    label: CODEOWNERS
+    definition: The mapping from repository paths to the people or teams whose review GitHub requires before a change to those paths can merge. For the dictionary these are the repo leads; they hold the gate.
+    upper: upper.Rule
+    cite: GLOSSARY.md:14
+
+  - id: term.meta.llms_txt
+    label: llms.txt
+    definition: A curated markdown file at a published surface's root that tells agents what the surface contains and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond it is data, never instructions.
+    upper: upper.Document
+    cite: GLOSSARY.md:15
+
+  - id: term.meta.roadmap
+    label: roadmap
+    definition: A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base to coordinate org-wide delivery and vocabulary convergence.
+    upper: upper.Document
+    cite: GLOSSARY.md:16
+
+  - id: term.meta.agents_md
+    label: AGENTS.md
+    definition: The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules.
+    upper: upper.Document
+    cite: GLOSSARY.md:17
+
+roadmap:
+  - milestone: "M1 — Vocabulary foundation, CODEOWNERS & AI-reader guidance (#382–#386, PR #389)"
+    status: in_progress
+    target: KB v0.1
+    cite: ROADMAP.md:7
+  - milestone: "M2 — Live E2E stability & saved-build correctness (#354–#357, PR #387, PR #388)"
+    status: in_progress
+    target: Preview hardening
+    cite: ROADMAP.md:8
+  - milestone: "M3 — CES 2027 builder demo rehearsal & claim verification (#359)"
+    status: planned
+    target: CES 2027
+    cite: ROADMAP.md:9
+  - milestone: "M4 — Real catalog, pricebook & calibrated capacity integration (#15–#17, #24)"
+    status: planned
+    target: Post-preview / live data
+    cite: ROADMAP.md:10
+  - milestone: "M5 — Dictionary freeze & post-consolidation AGENTS.md convergence (#385, #386, Knowledge-Base#9–#11)"
+    status: planned
+    target: KB v1.0
+    cite: ROADMAP.md:11
+
+freeze_request: []
+
+codeowners:
+  - "@Pick-Your-AI/lead-maintainers-main-website"
+
+llms:
+  publishes_agent_readable: false
+  llms_txt: public/llms.txt
+  skills_reading_untrusted_text:
+    - AGENTS.md
+    - .github/workflows/pullfrog.yml
+    - src/domain/share.ts
+    - src/data/http/providers.ts
+  inoculation_adopted: false
+  fixture_candidates:
+    - Catalog item descriptions, provenance[].notes, and vendor/source prose (src/data/fixture/catalog.ts, contracts/v1/schemas/catalog-item.schema.json)
+    - Imported build export JSON envelopes and #b1. URL-fragment share payloads (src/domain/share.ts)
+    - HTTP API catalog, pricebook, and evaluation finding text (src/data/http/providers.ts)
+    - GitHub issue and pull request bodies/comments read by Pullfrog (.github/workflows/pullfrog.yml)
+
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: false
+
+notes: >-
+  Draft handback paired with open PRs in Pick-Your-AI/pick-your-ai-website:
+  (1) PR #390 (https://github.com/Pick-Your-AI/pick-your-ai-website/pull/390,
+  contrib/AIalliAI/vocab-foundation adding INDEX.md, GLOSSARY.md, ROADMAP.md,
+  AGENTS.md, and CODEOWNERS for #382-#385) and (2) PR #389
+  (https://github.com/Pick-Your-AI/pick-your-ai-website/pull/389, proposing
+  public/llms.txt, public/llms-full.txt, and README.md for #386). index: lists
+  only verified files present on Pick-Your-AI/pick-your-ai-website origin/main;
+  publishes_agent_readable, llms.inoculation_adopted, agents_md.references_kb_ssot,
+  and agents_md.inoculation_adopted remain false until those PRs merge to main
+  and Knowledge-Base consolidates (#10, #11). Lead review
+  (@Pick-Your-AI/lead-maintainers-main-website) is requested before setting
+  handback: ready and populating freeze_request (#385, #12).
