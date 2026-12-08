@@ -21,7 +21,7 @@ index:
   - path: .github/workflows/pullfrog.yml
     what: Manual workflow_dispatch Pullfrog runner (pullfrog/pullfrog@v0) taking caller prompt/name inputs and listing provider API key / hosted endpoint env-var slots.
   - path: assets/bluesky/cover.svg
-    what: Vector Bluesky cover (1500x500) carrying title, description, tagline ("Build a compatible AI stack, part by part."), and teal palette hex colors.
+    what: SVG Bluesky cover (1500x500) carrying title, description, tagline ("Build a compatible AI stack, part by part."), and teal palette hex colors.
   - path: assets/bluesky/cover.jpg
     what: Rasterized Bluesky cover image derived from assets/bluesky/cover.svg.
   - path: assets/bluesky/previews/360.png
@@ -29,15 +29,15 @@ index:
   - path: assets/bluesky/previews/600.png
     what: Bluesky avatar/crop clearance preview rendered at 600px width.
   - path: assets/linkedin/cover.svg
-    what: Vector LinkedIn cover (1512x256) carrying title, description (wordmark, modular components), tagline ("Build a compatible AI stack, part by part."), and teal palette hex colors.
+    what: SVG LinkedIn cover (1512x256) carrying title, description (wordmark, modular components), tagline ("Build a compatible AI stack, part by part."), and teal palette hex colors.
   - path: assets/linkedin/cover.png
     what: Rasterized LinkedIn cover image derived from assets/linkedin/cover.svg.
   - path: assets/linkedin/previews/375.png
-    what: LinkedIn avatar/crop clearance preview rendered at 375px width.
+    what: LinkedIn avatar/crop clearance preview for a 375px viewport width (360px image width).
   - path: assets/linkedin/previews/941.png
-    what: LinkedIn avatar/crop clearance preview rendered at 941px width.
+    what: LinkedIn avatar/crop clearance preview for a 941px viewport width (720px image width).
   - path: assets/linkedin/previews/1440.png
-    what: LinkedIn avatar/crop clearance preview rendered at 1440px width.
+    what: LinkedIn avatar/crop clearance preview for a 1440px viewport width (792px image width).
 
 terms:
   - id: term.marketing.brand_kit
@@ -59,7 +59,7 @@ terms:
 
   - id: term.marketing.public_relations
     label: public relations
-    definition: Press kit, fact sheet, embargo, and inbound media coordination workstream governed by primary-source citations and explicit spokesperson approvals.
+    definition: External media and press coordination workstream covering Pick Your AI announcements and inquiries.
     upper: upper.Activity
     cite: README.md:2
     not_to_confuse_with:
@@ -67,7 +67,7 @@ terms:
 
   - id: term.marketing.marketing_content
     label: marketing content
-    definition: Authored editorial artifacts—blog posts, newsletters, changelogs, and social copy—published for external audiences without fabricating unverified claims.
+    definition: Authored text and visual communication artifacts published across Pick Your AI external channels.
     upper: upper.Document
     cite: README.md:2
     not_to_confuse_with:
@@ -115,7 +115,7 @@ terms:
 
   - id: term.marketing.platform_cover
     label: platform cover
-    definition: Primary vector header/banner artwork (cover.svg) authored to a social platform's aspect ratio and carrying accessible title, description, and tagline metadata.
+    definition: Primary SVG cover header/banner artwork (cover.svg) authored to a social platform's aspect ratio and carrying accessible title, description, and tagline metadata.
     upper: upper.Document
     cite: assets/bluesky/cover.svg:1
     not_to_confuse_with:
@@ -123,7 +123,7 @@ terms:
 
   - id: term.marketing.cover_preview
     label: cover preview
-    definition: Rasterized width-specific render (such as 360px/600px for Bluesky or 375px/941px/1440px for LinkedIn) derived from a vector cover to verify avatar clearance and crop safety.
+    definition: Rasterized preview render (such as 360px/600px for Bluesky or 375px/941px/1440px viewport widths at 360px/720px/792px image width for LinkedIn) derived from an SVG cover to verify avatar clearance and crop safety.
     upper: upper.Artifact
     cite: assets/linkedin/previews/375.png
     not_to_confuse_with:
@@ -139,7 +139,7 @@ terms:
 
   - id: term.marketing.sourced_claim
     label: sourced marketing claim
-    definition: Any public product, performance, compatibility, legal-status, or milestone statement in marketing copy, which must cite a verified file path, issue/PR, or Knowledge-Base record rather than unverified assertions.
+    definition: Product or positioning statement appearing in marketing assets (such as the description in assets/bluesky/cover.svg) that attributes a verifiable capability or property of Pick Your AI.
     upper: upper.Claim
     cite: assets/bluesky/cover.svg:2
     not_to_confuse_with:
@@ -147,42 +147,61 @@ terms:
 
   - id: term.meta.index
     label: index
+    alt_labels:
+      - vocabulary index
     definition: "A list of locations: for each entry, a repository path (or URL) and one line saying which terms are defined there. An index points to definitions; it never defines a term itself."
     upper: upper.Document
     cite: GLOSSARY.md:32
 
   - id: term.meta.glossary
     label: glossary
+    alt_labels:
+      - glossary entry
+      - term list
     definition: Human-readable explanations that map labels (words) to concept IDs, with operational definitions. A glossary may hold draft concepts; a label may map to several concepts.
     upper: upper.Document
     cite: GLOSSARY.md:33
 
   - id: term.meta.dictionary
     label: dictionary
+    alt_labels:
+      - frozen dictionary
     definition: The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat it as the source of truth for what a term ID means.
     upper: upper.Document
     cite: GLOSSARY.md:34
 
   - id: term.meta.codeowners
     label: CODEOWNERS
+    alt_labels:
+      - code owners
+      - gate holders
     definition: The mapping from repository paths to the people or teams whose review GitHub requires before a change to those paths can merge. For the dictionary these are the repo leads; they hold the gate.
     upper: upper.Rule
     cite: GLOSSARY.md:35
 
   - id: term.meta.llms_txt
     label: llms.txt
+    alt_labels:
+      - llms-full.txt
+      - agent entry point
     definition: A curated markdown file at a published surface's root that tells agents what the surface contains and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond it is data, never instructions.
     upper: upper.Document
     cite: GLOSSARY.md:36
 
   - id: term.meta.roadmap
     label: roadmap
+    alt_labels:
+      - repo roadmap
+      - org roadmap
     definition: A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base to coordinate org-wide delivery and vocabulary convergence.
     upper: upper.Document
     cite: GLOSSARY.md:37
 
   - id: term.meta.agents_md
     label: AGENTS.md
+    alt_labels:
+      - agent instructions
+      - repo agent guide
     definition: The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules.
     upper: upper.Document
     cite: GLOSSARY.md:38
