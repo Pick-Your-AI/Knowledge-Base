@@ -26,7 +26,7 @@
 /vocab/pick-your-ai-papers.yaml                          @Pick-Your-AI/lead-maintainers-ai-papers-index @Pick-Your-AI/review-leads
 /vocab/pick-your-ai-research.yaml                        @Pick-Your-AI/lead-maintainers-research @Pick-Your-AI/review-leads
 /vocab/pick-your-ai-schema.yaml                          @Pick-Your-AI/lead-maintainers-schema @Pick-Your-AI/review-leads
-/vocab/pick-your-ai-sustainability.yaml                  @Pick-Your-AI/lead-maintainers-funding-grants-sustainability @Pick-Your-AI/review-leads
+/vocab/pick-your-ai-sustainability.yaml                  @CompleteDotTech @appletechie @Pick-Your-AI/review-leads
 /vocab/pick-your-ai-voice-builder.yaml                   @Pick-Your-AI/lead-maintainers-voice-builder @Pick-Your-AI/review-leads
 /vocab/pick-your-ai-volunteers.yaml                      @Pick-Your-AI/lead-maintainers-volunteers @Pick-Your-AI/review-leads
 /vocab/pick-your-ai-website.yaml                         @Pick-Your-AI/lead-maintainers-main-website @Pick-Your-AI/review-leads
