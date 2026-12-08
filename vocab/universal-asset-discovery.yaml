@@ -486,7 +486,7 @@ terms:
 
   - id: term.uad.hardware_revision
     label: hardware revision
-    alt_labels: [revision, uad-hw-rev]
+    alt_labels: [hardware revision id, uad-hw-rev]
     definition: Evidenced variant of a hardware product keyed by uad-hw-rev:*; revisions preserve independent specifications rather than merging conflicting values.
     upper: upper.Artifact
     cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:59-68
@@ -510,7 +510,7 @@ terms:
 
   - id: term.uad.hardware_alias
     label: hardware alias
-    alt_labels: [alias]
+    alt_labels: [hardware product alias]
     definition: Alternate hardware product name in hardware_catalog keyed by uad-hw-als:*, unique case-insensitively per vendor.
     upper: upper.Identifier
     cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:91-99
@@ -582,7 +582,7 @@ terms:
 
   - id: term.uad.taxonomy_revision
     label: taxonomy revision
-    alt_labels: [revision]
+    alt_labels: [taxonomy version]
     definition: Versioned snapshot key (such as 1.0.0 or 1.1.0) inside schemas/hardware-catalog/hardware-taxonomy/taxonomy.v1.json.
     upper: upper.Identifier
     cite: schemas/hardware-catalog/hardware-taxonomy/taxonomy.v1.json:21-70
@@ -590,7 +590,7 @@ terms:
 
   - id: term.uad.entity_role
     label: entity_role
-    alt_labels: [constituent_component, chassis_or_device, unclassified]
+    alt_labels: [constituent_component, composite_chassis_or_device, unclassified]
     definition: Structural role assigned to each hardware taxonomy class (constituent_component, chassis_or_device, or unclassified).
     upper: upper.Role
     cite: schemas/hardware-catalog/hardware-taxonomy/taxonomy.v1.json:27-62
@@ -636,7 +636,7 @@ terms:
 
   - id: term.uad.software_alias
     label: software alias
-    alt_labels: [alias, software_product_aliases]
+    alt_labels: [software product alias, software_product_aliases]
     definition: Ecosystem-scoped alternate name for a software_product; identical alias strings in different ecosystems remain distinct rows.
     upper: upper.Identifier
     cite: database/software_catalog/tables/software_catalog_tables.sql:34-39
@@ -780,7 +780,7 @@ terms:
 
   - id: term.uad.adapter_outcome
     label: adapter outcome
-    alt_labels: [supported, denied, unknown]
+    alt_labels: [supported, denied, outcome unknown]
     definition: Three-valued capability outcome on every adapter operating-limit row (supported, denied, or unknown).
     upper: upper.Status
     cite: docs/sources/integration-matrix.md:25-28
@@ -882,4 +882,4 @@ agents_md:
   references_kb_ssot: false
   inoculation_adopted: false
 
-notes: "Hand-back for Pick-Your-AI/universal-asset-discovery (#2194-#2198), verified against UAD main bba7efa6 and root llms.txt. Maintainers: please verify @Pick-Your-AI/lead-maintainers-universal-asset-discovery team handle (also configured in Knowledge-Base/.github/CODEOWNERS). AGENTS.md propagation (references_kb_ssot / inoculation_adopted) awaits post-consolidation Knowledge-Base#10/#11 rollout."
+notes: "Hand-back for Pick-Your-AI/universal-asset-discovery (#2194-#2198), verified against UAD main 41efd2f8 and root llms.txt. Maintainers: please verify @Pick-Your-AI/lead-maintainers-universal-asset-discovery team handle in Knowledge-Base/.github/CODEOWNERS. AGENTS.md propagation (references_kb_ssot / inoculation_adopted) awaits post-consolidation Knowledge-Base#10/#11 rollout."
