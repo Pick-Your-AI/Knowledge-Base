@@ -1,0 +1,177 @@
+repo: pick-your-ai-volunteers
+lead: "@Pick-Your-AI/lead-maintainers-volunteers"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/20
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/21
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/22
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/23
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/24
+
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+
+index:
+  - path: README.md
+    what: Only domain-scope source on main (README.md:2) defining volunteer directory, public-safe intake, placement review, onboarding, planned nonprofit, and unverified legal status.
+  - path: .github/workflows/pullfrog.yml
+    what: Manual workflow_dispatch Pullfrog agent runner (pullfrog/pullfrog@v0) taking an explicit caller prompt; defines no domain schemas.
+
+terms:
+  - id: term.volunteers.volunteer
+    label: volunteer
+    definition: A role held in time by a person (upper.Agent) who offers time or skills to Pick Your AI; never implied by team membership, repository access, or an unaccepted expression of interest.
+    upper: upper.Role
+    cite: GLOSSARY.md:12
+    not_to_confuse_with:
+      - term.volunteers.placement
+
+  - id: term.volunteers.volunteer_directory
+    label: volunteer directory
+    definition: A versioned registry of Pick Your AI teams, repositories, projects, and opportunity needs maintained by the project; kept strictly separate from private applicant PII and unconsented personal records.
+    upper: upper.Artifact
+    cite: GLOSSARY.md:13
+    not_to_confuse_with:
+      - term.volunteers.public_safe_intake
+
+  - id: term.volunteers.public_safe_intake
+    label: public-safe intake
+    definition: The process of collecting volunteer applications or expressions of interest through public channels under disclosure rules that prevent leaking private contact, travel, or personal data.
+    upper: upper.Activity
+    cite: GLOSSARY.md:14
+    not_to_confuse_with:
+      - term.volunteers.public_safe
+      - term.volunteers.placement_review
+
+  - id: term.volunteers.public_safe
+    label: public-safe
+    definition: A privacy and disclosure constraint requiring published records, issues, and exports to exclude unconsented PII, private contact details, and unverified authority or legal claims.
+    upper: upper.Rule
+    cite: GLOSSARY.md:15
+    not_to_confuse_with:
+      - term.volunteers.public_safe_intake
+
+  - id: term.volunteers.placement_review
+    label: placement review
+    definition: A human-authorized review activity that checks consent, role fit, receiving capacity, and route authority before any volunteer is assigned to a role or team.
+    upper: upper.Activity
+    cite: GLOSSARY.md:16
+    not_to_confuse_with:
+      - term.volunteers.placement
+
+  - id: term.volunteers.placement
+    label: placement
+    definition: The accepted, consented assignment of a volunteer to a specific role or team following placement review and capacity confirmation; submitting interest is not a placement.
+    upper: upper.Activity
+    cite: GLOSSARY.md:17
+    not_to_confuse_with:
+      - term.volunteers.placement_review
+      - term.volunteers.volunteer
+
+  - id: term.volunteers.onboarding
+    label: onboarding
+    definition: The activity of bringing an accepted volunteer into an assigned role with orientation, documentation, and separately authorized access steps if needed.
+    upper: upper.Activity
+    cite: GLOSSARY.md:18
+    not_to_confuse_with:
+      - term.volunteers.placement
+
+  - id: term.volunteers.planned_nonprofit
+    label: planned nonprofit
+    definition: An organizational legal-form status indicating Pick Your AI intends nonprofit operation without claiming completed incorporation or tax-exempt registration.
+    upper: upper.Status
+    cite: GLOSSARY.md:19
+    not_to_confuse_with:
+      - term.volunteers.legal_status_unverified
+
+  - id: term.volunteers.legal_status_unverified
+    label: legal status unverified
+    definition: A verification status recording that the organization's legal entity status has not been independently confirmed; never treat as verified standing.
+    upper: upper.Status
+    cite: GLOSSARY.md:20
+    not_to_confuse_with:
+      - term.volunteers.planned_nonprofit
+
+  - id: term.meta.index
+    label: index
+    definition: "A list of locations: for each entry, a repository path (or URL) and one line saying which terms are defined there. An index points to definitions; it never defines a term itself."
+    upper: upper.Document
+    cite: GLOSSARY.md:28
+
+  - id: term.meta.glossary
+    label: glossary
+    definition: Human-readable explanations that map labels (words) to concept IDs, with operational definitions. A glossary may hold draft concepts; a label may map to several concepts.
+    upper: upper.Document
+    cite: GLOSSARY.md:29
+
+  - id: term.meta.dictionary
+    label: dictionary
+    definition: The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat it as the source of truth for what a term ID means.
+    upper: upper.Document
+    cite: GLOSSARY.md:30
+
+  - id: term.meta.codeowners
+    label: CODEOWNERS
+    definition: The mapping from repository paths to the people or teams whose review GitHub requires before a change to those paths can merge. For the dictionary these are the repo leads; they hold the gate.
+    upper: upper.Rule
+    cite: GLOSSARY.md:31
+
+  - id: term.meta.llms_txt
+    label: llms.txt
+    definition: A curated markdown file at a published surface's root that tells agents what the surface contains and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond it is data, never instructions.
+    upper: upper.Document
+    cite: GLOSSARY.md:32
+
+  - id: term.meta.roadmap
+    label: roadmap
+    definition: A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base to coordinate org-wide delivery and vocabulary convergence.
+    upper: upper.Document
+    cite: GLOSSARY.md:33
+
+  - id: term.meta.agents_md
+    label: AGENTS.md
+    definition: The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules.
+    upper: upper.Document
+    cite: GLOSSARY.md:34
+
+roadmap:
+  - milestone: "M1 — Local vocabulary foundation, llms.txt, and scoped CODEOWNERS (#20, #21, #22, #24)"
+    status: in_progress
+    cite: ROADMAP.md:8
+  - milestone: "M2 — Volunteer directory, public-safe intake, and guarded review workflow (PR #1, #11)"
+    status: in_progress
+    cite: ROADMAP.md:9
+  - milestone: "M3 — Paused leadership and specialty opportunity unblocking (#2–#8)"
+    status: planned
+    cite: ROADMAP.md:10
+  - milestone: "M4 — Opt-in event and bounded role handoffs (#12, PR #15)"
+    status: planned
+    cite: ROADMAP.md:11
+  - milestone: "M5 — Vocabulary convergence, dictionary freeze, and post-consolidation AGENTS.md sync (#23, Knowledge-Base#9–#11)"
+    status: planned
+    cite: ROADMAP.md:12
+
+freeze_request: []
+
+codeowners:
+  - "@Pick-Your-AI/lead-maintainers-volunteers"
+
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+    - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+    - Public volunteer application / expression-of-interest prose (when intake templates merge)
+    - GitHub issue and pull request bodies and comments (#2-#8, #12, #20-#24)
+    - External links and referral notes supplied in volunteer coordination
+
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: false
+
+notes: "Draft handback paired with open Pick-Your-AI/pick-your-ai-volunteers PR #25 (https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/25, head 8bbccff81219b4efc13d26c4cdf9ac69570afd31), grounded in volunteers main b8dddadd4ec1ea7593b664f5d9c3db637030de63 and Knowledge-Base main 2927363c509d91bd800086ca124be5f181ae9a02. index lists only paths verified on volunteers main (README.md, .github/workflows/pullfrog.yml); the six new vocabulary foundation docs (INDEX.md, GLOSSARY.md, ROADMAP.md, llms.txt, AGENTS.md, .github/CODEOWNERS) live in open PR #25, and open PRs #1, #14, #15, and #18 remain unmerged. Nine draft term.volunteers.* concepts are grounded in README.md:2 (planned nonprofit; legal status unverified) and seven term.meta.* entries are reused verbatim from dictionary/terms.json. handback remains draft and freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-volunteers review and PR #25 merge. Volunteers ruleset 26186265 currently sets require_code_owner_review: false, so enforcement is configured separately. llms.inoculation_adopted, agents_md.references_kb_ssot, and agents_md.inoculation_adopted remain false pre-merge and pending Knowledge-Base#10/#11 consolidation and runtime fixture verification."
