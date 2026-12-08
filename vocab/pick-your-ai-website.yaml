@@ -189,13 +189,13 @@ terms:
     label: selection role
     definition: Purpose of a Selection within a ComponentKind (primary for the first/single selection, or distinct roles such as secondary/tertiary for cardinality many kinds); contract rules target role primary.
     upper: upper.Role
-    cite: src/domain/build.ts:6-8
+    cite: src/domain/build.ts:6-8,119-127
 
   - id: term.website.cas_revision
     label: CAS revision
     definition: Monotonic integer BuildSnapshot.revision used for compare-and-swap (expectedRevision / HTTP If-Match) persistence in BuildRepository.save; stale writers fail with DataError('conflict').
     upper: upper.Identifier
-    cite: src/data/types.ts:42-48
+    cite: src/data/types.ts:42-46
 
   - id: term.website.starter_stack
     label: starter stack
@@ -213,7 +213,7 @@ terms:
     label: rule outcome
     definition: Per-rule evaluation result from EvaluationReport.findings[].outcome (pass, fail, unknown, skipped); unknown is never treated as pass, and UI worstOutcome orders findings fail > unknown > pass > skipped.
     upper: upper.Status
-    cite: src/components/status.tsx:46-52
+    cite: src/components/status.tsx:12-17,45-52
     not_to_confuse_with:
       - term.website.rule_severity
       - term.website.compatibility_verdict
@@ -239,7 +239,7 @@ terms:
     label: deployment readiness
     definition: Report-level readiness enum on EvaluationReport; the contract schema allows ready, blocked, and needs_review, while the website RuleEvaluator emits only blocked or needs_review (compatibility passes alone never emit ready).
     upper: upper.Status
-    cite: src/domain/evaluator.ts:360-363
+    cite: src/domain/evaluator.ts:360-364
 
   - id: term.website.on_unknown_policy
     label: on-unknown policy
@@ -263,7 +263,7 @@ terms:
     label: billing class
     definition: Catalog item pricing category (free, included, metered, unknown); unknown is never zero cost, and free/included requires verified provenance or explicit allow_unverified_catalog_items build policy.
     upper: upper.Offering
-    cite: src/domain/cost.ts:5-10
+    cite: src/domain/cost.ts:151-169
 
   - id: term.website.cost_coverage
     label: cost coverage
@@ -281,7 +281,7 @@ terms:
     label: recorded verification
     definition: 'Provenance verification_status (verified, user_supplied, estimated, unverified) rendered as "Recorded: verified" with a caveat noting historical checks do not establish current independent verification.'
     upper: upper.Status
-    cite: src/features/builder/evidence.ts:16-28
+    cite: src/features/builder/evidence.ts:16-21,42-52
 
   - id: term.website.synthetic_flag
     label: synthetic flag
