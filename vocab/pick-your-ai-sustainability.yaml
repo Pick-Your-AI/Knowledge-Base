@@ -92,7 +92,7 @@ terms:
     basis: "extracted"
   - id: "term.status.work"
     label: "work status"
-    definition: "Delivery state of an issue: Backlog, Ready, In Progress, In Review, Blocked, Done or Not Pursuing. Independent of the opportunity lifecycle."
+    definition: "Delivery state of a GitHub Project issue: Backlog, Ready, In Progress, In Review, Blocked, Done, or Not Pursuing. The current opportunity register uses Blocked, Done, and Ready in `work_status`. Opportunity lifecycle and disposition are separate fields."
     upper: "upper.Status"
     cite: "docs/workflow-and-authorization.md:11"
     status: "draft"
@@ -141,7 +141,7 @@ terms:
     basis: "defined"
   - id: "term.funding.priority"
     label: "priority"
-    definition: "P0 to P3 (schema enum) with written rules; a justified research or record priority, not a funding probability. No score threshold maps to it."
+    definition: "The opportunity register's priority field accepts P0 through P3. The priority rules also define the separate Not Pursuing disposition. Foundational tasks can have a priority with no applicable score. No numerical score threshold determines priority."
     upper: "upper.Classification"
     cite: "docs/scoring-and-qualification.md:26"
     status: "draft"
@@ -251,6 +251,6 @@ llms:
     - "templates/examples/opportunity-record.synthetic.json (shape for synthetic fixtures)"
 agents_md:
   path: AGENTS.md
-  references_kb_ssot: false
-  inoculation_adopted: true
+  references_kb_ssot: false  # Full consolidated reference rollout is pending.
+  inoculation_adopted: false  # The repo guide carries local untrusted-text rules.
 notes: "There is no database layer or separate typed model. The schema has one enum (priority); the other status fields are plain strings whose values are listed in the docs. All terms are draft. basis: defined = the repo states the meaning; named = the repo uses the word without defining it; planned = only in open work; extracted = read from a field or file name. For reused seed IDs the definition is the Knowledge-Base seed text, not this repo's."
