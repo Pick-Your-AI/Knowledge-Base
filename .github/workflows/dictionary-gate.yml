@@ -1,10 +1,9 @@
 name: dictionary-gate
 on:
   pull_request:
-    paths: ["dictionary/**", "vocab/**", "scripts/check_dictionary.py", ".github/workflows/dictionary-gate.yml"]
   push:
     branches: [main]
-    paths: ["dictionary/**", "vocab/**", "scripts/check_dictionary.py"]
+    paths: ["dictionary/**", "vocab/**", "scripts/check_dictionary.py", ".github/workflows/dictionary-gate.yml"]
 permissions:
   contents: read
 jobs:
