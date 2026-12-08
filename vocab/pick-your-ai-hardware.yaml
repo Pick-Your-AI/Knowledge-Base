@@ -68,7 +68,7 @@ terms:
   label: device VRAM
   definition: Dedicated memory on one accelerator device.
   upper: upper.Measurement
-  cite: accelerator-specs/PROPOSAL.md:21
+  cite: accelerator-specs/PROPOSAL.md:38
   not_to_confuse_with:
   - term.memory.unified_gb
   - term.memory.total_selected_vram_gb
@@ -133,7 +133,7 @@ terms:
     unified and system; vendor records allow dedicated, unified and on_chip_only. These two draft schemes
     are not interchangeable: on_chip_only is not host system RAM, and unified is not dedicated VRAM.'
   upper: upper.Classification
-  cite: accelerator-specs/PROPOSAL.md:19
+  cite: accelerator-specs/PROPOSAL.md:37
 - id: term.hardware.gpu_addressable_memory_gb
   label: GPU addressable memory limit
   definition: The bounded portion of a unified or host-memory pool that an accelerator may address, in
@@ -148,7 +148,7 @@ terms:
     peak specification is not sustained workload throughput; bus width and per-pin data rate retain their
     own units.
   upper: upper.Measurement
-  cite: accelerator-specs/PROPOSAL.md:20
+  cite: accelerator-specs/PROPOSAL.md:43
 - id: term.hardware.throughput
   label: accelerator operation throughput
   definition: An operation rate in TFLOPS or TOPS scoped by precision, pipeline, accumulation precision,
