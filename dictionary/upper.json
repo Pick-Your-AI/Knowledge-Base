@@ -1,0 +1,120 @@
+{
+  "dictionary_version": "0.1.0-draft",
+  "status": "draft",
+  "license": "CC0-1.0",
+  "notes": "Upper (merged) ontology layer. Proposed in Knowledge-Base#5 from the org-wide vocabulary run. Every term.* concept reaches exactly one upper.* class through broader.",
+  "concepts": [
+    {
+      "id": "upper.Agent",
+      "pref_label": "Agent",
+      "definition": "A party that can act or be held responsible: organization, person, account or software agent. Identified by a stable ID, not a login or name (lb:15).",
+      "alignment": "prov:Agent; schema:Organization / schema:Person",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Role",
+      "pref_label": "Role",
+      "definition": "A function an Agent or component holds in one context (event, build, policy, escalation). It is never implied by membership or permission (gh:111, ca:91).",
+      "alignment": "prov:Role; schema:Role",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Artifact",
+      "pref_label": "Artifact",
+      "definition": "A catalogued thing that exists independently of any offer or user choice: model, software, hardware, dataset, benchmark.",
+      "alignment": "prov:Entity; schema:Product, schema:SoftwareApplication, schema:Dataset",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Offering",
+      "pref_label": "Offering",
+      "definition": "The terms under which an Agent makes an Artifact or service obtainable, including price, meter and billing. A GPU is an Artifact and a g6e instance is an Offering (res:134).",
+      "alignment": "schema:Offer, schema:UnitPriceSpecification, schema:MonetaryAmount",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Configuration",
+      "pref_label": "Configuration",
+      "definition": "A user-authored composition: build or stack, selections, objectives, workload or need. It holds no catalog facts (res:136, web:126).",
+      "alignment": "none obvious (app-specific)",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Rule",
+      "pref_label": "Rule",
+      "definition": "A machine-checkable condition, permission or obligation evaluated against data, with a defined behaviour on unknown.",
+      "alignment": "SHACL shapes for constraints; ODRL Policy/Permission for rights and consent",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Claim",
+      "pref_label": "Claim",
+      "definition": "One scoped assertion: subject + field path + value (or explicit unknown) + unit + scope + evidence (cp:25, app:39).",
+      "alignment": "schema:Claim; rdf:Statement",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Evidence",
+      "pref_label": "Evidence",
+      "definition": "A dated record that supports or grades a Claim: source, observation, receipt, provenance entry, evidence class.",
+      "alignment": "prov:Entity + prov:wasDerivedFrom; dcterms:source",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Measurement",
+      "pref_label": "Measurement",
+      "definition": "A value with a unit, a method and conditions. Covers specs, estimates, benchmark results and metric definitions.",
+      "alignment": "qudt:QuantityValue, qudt:Unit; sosa:Observation",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Activity",
+      "pref_label": "Activity",
+      "definition": "A dated occurrence that creates or changes records: review, ingest, release, withdrawal, evaluation run, deployment, escalation.",
+      "alignment": "prov:Activity; schema:Event",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Status",
+      "pref_label": "Status",
+      "definition": "A value from one named, closed scheme on one axis: epistemic, verification, lifecycle, outcome, rights, publication, work.",
+      "alignment": "skos:ConceptScheme (one per axis)",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Document",
+      "pref_label": "Document",
+      "definition": "A versioned information object: contract or specification, record, snapshot, manifest, report, note, scholarly work.",
+      "alignment": "schema:CreativeWork; foaf:Document; FRBR levels (pap:101)",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Classification",
+      "pref_label": "Classification",
+      "definition": "A concept scheme used to type or group things: tier, component kind, taxonomy, modality, category.",
+      "alignment": "skos:ConceptScheme / skos:Concept",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Identifier",
+      "pref_label": "Identifier",
+      "definition": "A string that names exactly one thing at one stated level (work, release, revision…), with namespace or issuer and version.",
+      "alignment": "dcterms:identifier; schema:PropertyValue",
+      "status": "draft"
+    },
+    {
+      "id": "upper.Scope",
+      "pref_label": "Scope",
+      "definition": "A qualifier that bounds a Claim, price or result: time (as-of, validity, observed vs ingested), place or region, platform, version pin.",
+      "alignment": "time:Instant / time:Interval; dcterms:temporal, dcterms:spatial; schema:Place",
+      "status": "draft"
+    },
+    {
+      "id": "upper.WorkItem",
+      "pref_label": "WorkItem",
+      "definition": "Planning and governance objects outside the product domain: program, epic, work package, Project field, escalation stage. A separate module that the product checks do not load.",
+      "alignment": "none (separate module)",
+      "status": "draft"
+    }
+  ]
+}

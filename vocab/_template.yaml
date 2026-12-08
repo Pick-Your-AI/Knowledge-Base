@@ -1,0 +1,75 @@
+# Hand-back file: copy to vocab/<repo-name>.yaml and open a PR to Knowledge-Base.
+# Bottom-up hierarchy:
+#   1. Each repository owns its local Index, Glossary, and Roadmap (`local_docs` below).
+#   2. Repo leads consolidate and hand them back here via `vocab/<repo>.yaml` (`handback: ready`),
+#      merging into Knowledge-Base as the single source of truth (index, frozen dictionary, org roadmap).
+#   3. Once consolidated and frozen, every repo's root `AGENTS.md` across the entire org references
+#      the Knowledge-Base single source of truth (`agents_md` below).
+#
+# Setting `handback: ready` and merging it "checks the ball back": the handback workflow ticks your repo
+# on the tracker (Knowledge-Base#5) and comments on the epics.
+# Put "Closes Pick-Your-AI/<repo>#<n>" for your repo issues in the PR body.
+repo: pick-your-ai-example          # must equal the file name
+lead: "@Pick-Your-AI/lead-maintainers-example"
+handback: draft                     # draft | ready
+issues:                             # your repo's hand-off issues
+  index: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/1
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/2
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/3
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/4
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-example/issues/5
+
+# Local repo docs (bottom-up layer): repo-relative paths for this repo's Index, Glossary, and Roadmap.
+# These are authored/maintained in the repo and consolidated here in Knowledge-Base.
+local_docs:
+  index: INDEX.md                   # repo-local index of vocabulary & source-of-truth files
+  glossary: GLOSSARY.md             # repo-local glossary mapped to term.* and upper.* IDs
+  roadmap: ROADMAP.md               # repo-local roadmap (e.g. ROADMAP.md or docs/roadmap.md)
+
+# Index: where this repo's vocabulary and source-of-truth files live.
+index:
+  - path: schemas/component.schema.json
+    what: JSON Schema for catalog components (field names = terms)
+
+# Glossary: terms this repo uses, each attached to an upper class from dictionary/upper.json.
+# Reuse an existing term.* ID when the meaning is the same; propose a new one only for a new meaning.
+terms:
+  - id: term.example.thing
+    label: thing
+    alt_labels: [thingy]
+    definition: Operational definition (unit, datatype, how it is measured).
+    unit: tokens                    # optional
+    upper: upper.Artifact
+    cite: README.md:12
+    not_to_confuse_with: []         # optional term IDs
+
+# Roadmap: milestones rolled up from this repo's local roadmap into the consolidated Knowledge-Base roadmap.
+roadmap:
+  - milestone: Local index, glossary, and roadmap published
+    status: planned                 # planned | in_progress | done
+    target: v1.0                    # optional target release/quarter
+    cite: ROADMAP.md                # repo-relative path or issue URL
+
+# Dictionary: term IDs you want frozen (published, meaning never changes) in the next dictionary version.
+freeze_request: []
+
+# CODEOWNERS: who must review changes to this file and to your terms.
+codeowners:
+  - "@Pick-Your-AI/lead-maintainers-example"
+
+# llms.txt + prompt-injection inoculation (data-quality#9, Knowledge-Base#11)
+llms:
+  publishes_agent_readable: false   # site, API, data files or docs that agents read
+  llms_txt: ""                      # path or URL of this repo's llms.txt (or planned)
+  skills_reading_untrusted_text: [] # paths of skills/bots/prompts that read outside text
+  inoculation_adopted: false
+  fixture_candidates: []            # files/records that could carry injected text
+
+# Post-consolidation AGENTS.md propagation (Knowledge-Base#10, Knowledge-Base#11):
+# Once Knowledge-Base is consolidated & frozen, every repo's AGENTS.md across the org references it.
+agents_md:
+  path: AGENTS.md                   # repo-relative path to this repo's AGENTS.md
+  references_kb_ssot: false         # true once AGENTS.md cites Knowledge-Base index/glossary/dictionary/roadmap
+  inoculation_adopted: false        # true once AGENTS.md adopts/links the shared prompt-injection inoculation rule
+
+notes: ""

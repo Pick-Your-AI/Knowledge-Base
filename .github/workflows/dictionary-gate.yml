@@ -1,0 +1,31 @@
+name: dictionary-gate
+on:
+  pull_request:
+    paths: ["dictionary/**", "vocab/**", "scripts/check_dictionary.py", ".github/workflows/dictionary-gate.yml"]
+  push:
+    branches: [main]
+    paths: ["dictionary/**", "vocab/**", "scripts/check_dictionary.py"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Structure, hand-back files and frozen-concept check
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="origin/${{ github.base_ref }}"
+          else
+            base="${{ github.event.before }}"
+            git cat-file -e "$base" 2>/dev/null || base=""
+          fi
+          python3 scripts/check_dictionary.py ${base:+--base "$base"} | tee "$RUNNER_TEMP/out.txt"
+          { echo '```'; cat "$RUNNER_TEMP/out.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          grep -q '^PASS$' "$RUNNER_TEMP/out.txt"
