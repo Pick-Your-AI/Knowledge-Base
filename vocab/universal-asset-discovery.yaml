@@ -882,4 +882,4 @@ agents_md:
   references_kb_ssot: false
   inoculation_adopted: false
 
-notes: "Hand-back for Pick-Your-AI/universal-asset-discovery (#2194-#2198), verified against UAD main 41efd2f8 and root llms.txt. Maintainers: please verify @Pick-Your-AI/lead-maintainers-universal-asset-discovery team handle in Knowledge-Base/.github/CODEOWNERS. AGENTS.md propagation (references_kb_ssot / inoculation_adopted) awaits post-consolidation Knowledge-Base#10/#11 rollout."
+notes: "Hand-back for Pick-Your-AI/universal-asset-discovery (#2194-#2198), verified against UAD main 41efd2f8 and root llms.txt. AGENTS.md propagation (references_kb_ssot / inoculation_adopted) awaits post-consolidation Knowledge-Base#10/#11 rollout."
