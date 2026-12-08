@@ -34,7 +34,7 @@ terms:
     basis: "named"
   - id: "term.db.seed_data"
     label: "seed and test data"
-    definition: "Data kept in this repo to populate or test the database. The README names it in scope and gives no further definition."
+    definition: "Data intended to populate or test the catalog database. The README lists it under this repository's scope."
     upper: "upper.Document"
     cite: "README.md:10"
     status: "draft"
@@ -96,8 +96,8 @@ terms:
     status: "draft"
     basis: "planned"
   - id: "term.price.currency"
-    label: "currency"
-    definition: "Planned catalog entity for a currency. Named in the open work; not defined yet."
+    label: "currency code"
+    definition: "Proposed identifier for the currency in which a price is denominated. The currency entity and identifier format remain open in the schema work."
     upper: "upper.Identifier"
     cite: "README.md:19"
     status: "draft"
@@ -105,16 +105,16 @@ terms:
 roadmap:
   - milestone: "Choose one ID scheme for every repo"
     status: planned
-    cite: README.md
+    cite: ROADMAP.md
   - milestone: "Decide normalized tables vs. JSON snapshots"
     status: planned
-    cite: README.md
+    cite: ROADMAP.md
   - milestone: "Add organization, license, region and currency entities"
     status: planned
-    cite: README.md
+    cite: ROADMAP.md
   - milestone: "Split models into family, release and artifact"
     status: planned
-    cite: README.md
+    cite: ROADMAP.md
   - milestone: "Local index, glossary and roadmap published"
     status: planned
     cite: ROADMAP.md
@@ -126,11 +126,11 @@ llms:
   llms_txt: llms.txt
   skills_reading_untrusted_text:
     - .github/workflows/pullfrog.yml
-  inoculation_adopted: false
+  inoculation_adopted: false  # Shared rule adoption is pending in the Pullfrog workflow.
   fixture_candidates:
     - "README.md"
 agents_md:
   path: AGENTS.md
-  references_kb_ssot: false
-  inoculation_adopted: true
-notes: "No DDL, migrations, seed data, enums or type definitions exist in this repo yet. Shared JSON Schemas, the OpenAPI spec and component types are defined in pick-your-ai-research contracts/v1, not here. All terms are draft. basis: defined = the repo states the meaning; named = the repo uses the word without defining it; planned = only in open work; extracted = read from a field or file name. For reused seed IDs the definition is the Knowledge-Base seed text, not this repo's."
+  references_kb_ssot: false  # Full consolidated reference rollout is pending.
+  inoculation_adopted: false  # The repo guide carries local untrusted-text rules.
+notes: "The README scopes future DDL, migrations, and seed and test data to this repo. The submitted repository tree contains documentation and tooling. Shared JSON Schemas, the OpenAPI spec and component types are defined in pick-your-ai-research contracts/v1, not here. All terms are draft. basis: defined = the repo states the meaning; named = the repo uses the word without defining it; planned = only in open work; extracted = read from a field or file name. For reused seed IDs the definition is the Knowledge-Base seed text, not this repo's."
