@@ -1,6 +1,6 @@
 repo: pick-your-ai-research
 lead: '@Pick-Your-AI/lead-maintainers-research'
-handback: ready
+handback: draft
 issues:
   index: https://github.com/Pick-Your-AI/pick-your-ai-research/issues/547
   glossary: https://github.com/Pick-Your-AI/pick-your-ai-research/issues/548
@@ -61,7 +61,7 @@ index:
 - path: contracts/v1/docs/PRICING_AND_GATES.md
   what: Conditions for quoting costs, estimating capacity and interpreting quality.
 - path: research/T1-model-selection/model-family-contract-proposal.md
-  what: Proposed identity and composition boundaries for models and their artifacts.
+  what: T1-TAX1 proposal for task-specific limits and artifact composition; not model-family definitions.
 - path: docs/market-research/research-methodology.md
   what: Definitions of market evidence grades, confidence, scoring and acceptance.
 terms:
@@ -70,19 +70,25 @@ terms:
   definition: A named line of models from one provider sharing architecture lineage (e.g. Qwen3). Has no weights
     or context window of its own.
   upper: upper.Classification
-  cite: research/T1-model-selection/model-family-contract-proposal.md
+  cite: https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/terms.json#L117-L133
+  notes: Inherited Knowledge-Base draft, not a frozen Research definition. Local scope and supporting Research sources
+    are in GLOSSARY.md#model-identity-mapping; lead reconciliation is pending.
 - id: term.model.release
   label: model release
   definition: One specific published model within a family, with fixed parameter count and context window (e.g.
     Qwen3-32B). Capabilities such as context window belong here.
   upper: upper.Artifact
-  cite: research/T1-model-selection/model-family-contract-proposal.md
+  cite: https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/terms.json#L136-L154
+  notes: Inherited Knowledge-Base draft, not a frozen Research definition. Local scope and supporting Research sources
+    are in GLOSSARY.md#model-identity-mapping; lead reconciliation is pending.
 - id: term.model.artifact
   label: model artifact
   definition: A concrete downloadable file set of a release in one format and precision (e.g. Qwen3-32B Q4_K_M GGUF).
     Size and VRAM need are properties of the artifact, not the release.
   upper: upper.Artifact
-  cite: research/T1-model-selection/model-family-contract-proposal.md
+  cite: https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/terms.json#L157-L177
+  notes: Inherited Knowledge-Base draft, not a frozen Research definition. Local scope and supporting Research sources
+    are in GLOSSARY.md#model-identity-mapping; lead reconciliation is pending.
 - id: term.context.window_tokens
   label: context window
   definition: The maximum number of tokens (prompt plus generated output) a model release accepts in a single request,
@@ -363,7 +369,10 @@ llms:
   - prompts/mobile/SHARED.md
   - prompts/ORGANIZATION.md
   - .github/workflows/pullfrog.yml
-  inoculation_adopted: true
+  inoculation_adopted: false
+  adoption_status: partial
+  local_prompts_adopted: true
+  hosted_pullfrog_adoption: pending_operator_confirmation
   fixture_candidates:
   - catalog/proposals/
   - pricing/proposals/
@@ -374,6 +383,8 @@ agents_md:
   path: AGENTS.md
   references_kb_ssot: true
   inoculation_adopted: true
-notes: Freeze request for lead review. Readiness assumes the companion Research documentation is merged first. The
-  input allowance and the combined request have separate IDs. Prompt guidance is repository-scoped; hosted bot adherence
-  has not been tested.
+notes: Draft hand-back pending the companion Research merge, lead review and hosted Pullfrog adoption confirmation.
+  Repository shared prompts and AGENTS.md adopt the block locally; the llms boolean remains false because adoption
+  is not confirmed for every listed reader. Hosted runtime handling has not been tested. The three model identity
+  definitions cite inherited Knowledge-Base drafts; GLOSSARY.md records the limited local mapping and Research support.
+  The input allowance and combined request have separate IDs. Freeze requests are proposals; the five issues remain open.
