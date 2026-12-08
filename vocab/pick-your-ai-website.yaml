@@ -189,13 +189,13 @@ terms:
     label: selection role
     definition: Purpose of a Selection within a ComponentKind (primary for the first/single selection, or distinct roles such as secondary/tertiary for cardinality many kinds); contract rules target role primary.
     upper: upper.Role
-    cite: src/domain/build.ts:6-7
+    cite: src/domain/build.ts:6-8
 
   - id: term.website.cas_revision
     label: CAS revision
     definition: Monotonic integer BuildSnapshot.revision used for compare-and-swap (expectedRevision / HTTP If-Match) persistence in BuildRepository.save; stale writers fail with DataError('conflict').
     upper: upper.Identifier
-    cite: src/data/types.ts:38-48
+    cite: src/data/types.ts:42-48
 
   - id: term.website.starter_stack
     label: starter stack
@@ -211,9 +211,9 @@ terms:
 
   - id: term.website.rule_outcome
     label: rule outcome
-    definition: Per-rule evaluation result from EvaluationReport.findings[].outcome (pass, fail, unknown, skipped); unknown is never treated as pass, with worst-outcome order fail > unknown > pass > skipped.
+    definition: Per-rule evaluation result from EvaluationReport.findings[].outcome (pass, fail, unknown, skipped); unknown is never treated as pass, and UI worstOutcome orders findings fail > unknown > pass > skipped.
     upper: upper.Status
-    cite: src/components/status.tsx:9
+    cite: src/components/status.tsx:46-52
     not_to_confuse_with:
       - term.website.rule_severity
       - term.website.compatibility_verdict
@@ -222,7 +222,7 @@ terms:
     label: rule severity
     definition: Separate impact axis on a Finding (error, warning, info) rendered alongside an icon and word, never color alone.
     upper: upper.Status
-    cite: src/components/status.tsx:10
+    cite: src/components/status.tsx:10,19-23
     not_to_confuse_with:
       - term.website.rule_outcome
 
@@ -237,9 +237,9 @@ terms:
 
   - id: term.website.deployment_readiness
     label: deployment readiness
-    definition: Report-level readiness enum (ready, blocked, needs_review) on EvaluationReport; compatibility rule passes alone never establish production readiness.
+    definition: Report-level readiness enum on EvaluationReport; the contract schema allows ready, blocked, and needs_review, while the website RuleEvaluator emits only blocked or needs_review (compatibility passes alone never emit ready).
     upper: upper.Status
-    cite: contracts/v1/schemas/evaluation-report.schema.json:45-52
+    cite: src/domain/evaluator.ts:360-363
 
   - id: term.website.on_unknown_policy
     label: on-unknown policy
@@ -251,7 +251,7 @@ terms:
     label: graph invalidation
     definition: Bidirectional adjacency traversal (affectedByChange) over DependencyGraph.edges active before or after a selection change; edges with undefined activation conservatively trigger re-evaluation.
     upper: upper.Activity
-    cite: src/domain/invalidation.ts:1-46
+    cite: src/domain/invalidation.ts:21-46
 
   - id: term.website.evaluation_number
     label: evaluator number
@@ -263,25 +263,25 @@ terms:
     label: billing class
     definition: Catalog item pricing category (free, included, metered, unknown); unknown is never zero cost, and free/included requires verified provenance or explicit allow_unverified_catalog_items build policy.
     upper: upper.Offering
-    cite: src/domain/cost.ts:1-11
+    cite: src/domain/cost.ts:5-10
 
   - id: term.website.cost_coverage
     label: cost coverage
     definition: Completeness indicator on CostEstimate (complete, partial, unknown); partial estimates display as a lower bound (>= ... + unpriced), and unknown renders as Unknown rather than zero.
     upper: upper.Status
-    cite: src/lib/item-cost.ts:204-254
+    cite: src/lib/item-cost.ts:215-254
 
   - id: term.website.evidence_date
     label: evidence date
     definition: Descriptive (checkedAt, basis) record (source_check, item_update, capture) displayed without age-based TTL or expiry (Research #41); age alone never marks a record stale.
     upper: upper.Evidence
-    cite: src/domain/freshness.ts:1-29
+    cite: src/domain/freshness.ts:7-29
 
   - id: term.website.recorded_verification
     label: recorded verification
     definition: 'Provenance verification_status (verified, user_supplied, estimated, unverified) rendered as "Recorded: verified" with a caveat noting historical checks do not establish current independent verification.'
     upper: upper.Status
-    cite: src/features/builder/evidence.ts:16-51
+    cite: src/features/builder/evidence.ts:16-28
 
   - id: term.website.synthetic_flag
     label: synthetic flag
@@ -307,7 +307,7 @@ terms:
     label: catalog URL slug
     definition: URL-safe component identifier encoding '.' as '~' (idToSlug/slugToId) so Apache SPA fallback on static hosting does not mistake dotted catalog IDs for file extensions.
     upper: upper.Identifier
-    cite: src/lib/catalog-view.ts:7-13
+    cite: src/lib/catalog-view.ts:12-13
 
   - id: term.website.build_stamp
     label: build version stamp
