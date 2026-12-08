@@ -1,0 +1,885 @@
+repo: universal-asset-discovery
+lead: "@Pick-Your-AI/lead-maintainers-universal-asset-discovery"
+handback: ready
+issues:
+  index: https://github.com/Pick-Your-AI/universal-asset-discovery/issues/2194
+  glossary: https://github.com/Pick-Your-AI/universal-asset-discovery/issues/2195
+  codeowners: https://github.com/Pick-Your-AI/universal-asset-discovery/issues/2196
+  dictionary: https://github.com/Pick-Your-AI/universal-asset-discovery/issues/2197
+  llms: https://github.com/Pick-Your-AI/universal-asset-discovery/issues/2198
+
+local_docs:
+  index: docs/architecture/implementation-map.md
+  glossary: docs/architecture/three-collections.md
+  roadmap: docs/release/roadmap.md
+
+index:
+  - path: AGENTS.md
+    what: Mandatory three-collection, passive-discovery, and privacy agent instructions
+  - path: llms.txt
+    what: Curated LLM/agent entry point with authoritative entrypoints and data-quality#9 inoculation block
+  - path: docs/architecture/three-collections.md
+    what: Three independent PostgreSQL schemas (user_data, hardware_catalog, software_catalog) and shared envelope rules
+  - path: docs/architecture/discovery.md
+    what: Trust zones (TZ-0..TZ-7, TZ-EXEC), consent gate, and phased passive discovery data flow
+  - path: docs/architecture/deployment-topology.md
+    what: Trust zones, component placement, one-way mTLS egress, and staging boundaries
+  - path: docs/architecture/implementation-map.md
+    what: Monorepository directory index mapping collectors, packages, schemas, database, services, apps, and deploy
+  - path: docs/adrs/0001-separate-collections.md
+    what: ADR 0001 requiring three independent PostgreSQL schemas and immutable provenance
+  - path: docs/adrs/0002-passive-source-contract.md
+    what: ADR 0002 separating passive discovery from explicit compute participation opt-in
+  - path: docs/adrs/0003-open-decisions.md
+    what: ADR 0003 alpha/pilot/raw-storage/retention/seed/approval gates (1A-6A) and Python 3.12+ floor
+  - path: docs/adrs/0004-m2-daemon-spike-evaluation.md
+    what: ADR 0004 M2+ endpoint collector daemon spike (Go vs Rust thresholds and SPDX 2.3 SBOM)
+  - path: docs/data-model/README.md
+    what: Canonical data-model index (user data, hardware catalog, software catalog, source provenance)
+  - path: docs/data-model/hardware-relationships/hardware-links.json
+    what: Device slot and hardware link resolution scenarios (resolved, partial, unresolved_unknown)
+  - path: docs/security/consent.md
+    what: Consent state machine, passive_discovery vs compute_participation capabilities, resource_limits, and StopDirective
+  - path: docs/sources/integration-matrix.md
+    what: Source pins and operating limits for boinc, foldingathome, fleet, and osquery adapters
+  - path: docs/planning/e04/gpu-capability.md
+    what: BOINC GPU capability claims and byte-denominated VRAM terms
+  - path: docs/release/alpha.md
+    what: Restricted synthetic alpha checklist, open blockers (BLK-ALPHA-01..05), and unknown vs unsupported rules
+  - path: docs/release/roadmap.md
+    what: Delivery milestones M0-M6 and evidence disposition states
+  - path: project/platform-matrix.yaml
+    what: Platform capability matrix and 8 closed platform status values
+  - path: schemas/observations/v1.json
+    what: JSON Schema Draft 2020-12 for observation envelope v1 (schema_version 1.0.0)
+  - path: schemas/observations/observation-envelope/envelope.schema.json
+    what: JSON Schema for tenant-qualified observation envelope v2 (clock quality, consent, raw_ref)
+  - path: schemas/hardware-catalog/hardware-taxonomy/taxonomy.v1.json
+    what: Canonical hw.class.* taxonomy, entity_role enum, and Decision 5A rights-cleared license states
+  - path: services/api/openapi/spec/openapi-v1.json
+    what: OpenAPI 1.0.0 specification for tenant private endpoints and tenant-free catalog endpoints
+  - path: database/architecture/storage/storage.sql
+    what: Core PostgreSQL 16 NOLOGIN roles, three schemas, RLS policies, and base tables
+  - path: database/user_data/tables/user_data_tables.sql
+    what: Tenant-scoped user_data tables (members, associations, lifecycle, identifiers, variables, installations, consent_events)
+  - path: database/hardware_catalog/tables/hardware_catalog_tables.sql
+    what: Hardware catalog tables (vendors, products, revisions, identifiers, aliases, specifications) and no-unit-columns event trigger
+  - path: database/software_catalog/tables/software_catalog_tables.sql
+    what: Software catalog tables (products, aliases, editions, release_versions, platforms, packages, licenses, release_licenses)
+  - path: database/migrations/consolidated/0005_expand_raw_and_retention.sql
+    what: Encrypted raw_observations, retention_policies, consents, legal_holds, retention_tombstones, and retention_audit_counts DDL
+  - path: database/migrations/consolidated/0006_expand_runtime_and_outbox.sql
+    what: Runtime enrollments, collector_credentials, user_profiles, raw_receipts, outbox, dead_letters, backfill, and replay DDL
+  - path: database/migrations/consolidated/0007_expand_history_records.sql
+    what: Bitemporal append-only user_data.observation_history and observation_history_as_of function
+  - path: database/migrations/consolidated/0008_expand_partitioned_history.sql
+    what: Monthly range-partitioned user_data.observation_history_monthly DDL
+  - path: database/migrations/consolidated/0009_expand_catalog_updates.sql
+    what: Controlled staged_updates and append-only applied_updates for hardware_catalog and software_catalog
+  - path: database/migrations/consolidated/0012_expand_invariants.sql
+    what: Cross-schema FK ban, PostgreSQL ENUM type ban (explicit unknown CHECK lists), and temporal invariant triggers
+  - path: database/migrations/consolidated/enumerations.json
+    what: Registry classifying every IN-list CHECK across 0001..0012 as observational (with explicit unknown) or closed
+  - path: docs/architecture/contracts/e12-09-matching-hardware.md
+    what: Hardware ingest matcher contract, allowlisted queries, and revision separation rules
+  - path: docs/architecture/contracts/e12-11-matching-conflicts.md
+    what: Deterministic claim conflict resolution (confidence_tier, source_authority, precision, freshness)
+  - path: services/pg/connection.py
+    what: PostgreSQL psycopg v3 role allowlist (PgRole) and tenant transaction manager
+  - path: services/pg/api_repos.py
+    what: Tenant-scoped read repositories and tenant-free catalog/retention repositories
+  - path: services/pg/ingest_repos.py
+    what: PostgreSQL observation sink, durable outbox, and projection repositories
+  - path: services/runtime/http_server.py
+    what: Pure-stdlib HTTP router enforcing RequestContext, OIDC auth, policy engine, and RFC 9457 ProblemDocument
+  - path: services/runtime/oidc_jwks.py
+    what: Ephemeral RS256/ES256 JWKS stub and fail-closed OIDC JWT verifier
+  - path: services/runtime/live_lab.py
+    what: Alpha Live-Lab orchestration, 5A catalog seeder, worker, observability guard, and 4A DR drill
+  - path: apps/dashboard_bff/server.py
+    what: Server-rendered Dashboard BFF separating Private Tenant Inventory from Shared Public Catalog
+  - path: packages/uad_runtime/manifest.py
+    what: Reference Python 3.12+ collector manifest and resource budget contract
+  - path: daemon/cmd/uad-collector
+    what: Pure-Go M2+ passive collector daemon spike entrypoint
+
+terms:
+  - id: term.uad.user_data_collection
+    label: user_data
+    alt_labels: [user data collection, private tenant schema]
+    definition: Independent PostgreSQL schema holding tenant identities, enrollments, platform-generated device UUIDs, unit-specific observations, raw envelopes, software installations, consent events, and retention tombstones under tenant RLS.
+    upper: upper.Classification
+    cite: database/architecture/storage/storage.sql:40-48
+    not_to_confuse_with: [term.uad.hardware_catalog_collection, term.uad.software_catalog_collection]
+
+  - id: term.uad.hardware_catalog_collection
+    label: hardware_catalog
+    alt_labels: [universal hardware catalog, hardware catalog schema]
+    definition: Independent tenant-free PostgreSQL schema describing hardware vendors, products, evidenced or unresolved revisions, governed identifiers, aliases, and normalized specifications; never stores physical unit serials, device IDs, tenant IDs, or raw payloads.
+    upper: upper.Classification
+    cite: database/architecture/storage/storage.sql:41-49
+    not_to_confuse_with: [term.uad.user_data_collection, term.uad.software_catalog_collection]
+
+  - id: term.uad.software_catalog_collection
+    label: software_catalog
+    alt_labels: [universal software catalog, software catalog schema]
+    definition: Independent tenant-free PostgreSQL schema describing software products, ecosystem-scoped aliases, editions, release versions, release platforms, PURL packages, and SPDX/LicenseRef licenses; individual installations remain in user_data.
+    upper: upper.Classification
+    cite: database/architecture/storage/storage.sql:42-50
+    not_to_confuse_with: [term.uad.user_data_collection, term.uad.hardware_catalog_collection]
+
+  - id: term.uad.tenant
+    label: tenant
+    alt_labels: [tenant boundary]
+    definition: Isolation boundary identified by a UUID (uad.tenant_id) that owns devices, enrollments, observations, and consent policy, enforced via PostgreSQL FORCE ROW LEVEL SECURITY on every user_data table.
+    upper: upper.Agent
+    cite: database/architecture/storage/storage.sql:58-61
+    not_to_confuse_with: [term.uad.tenant_member]
+
+  - id: term.uad.tenant_isolation
+    label: tenant isolation
+    alt_labels: [tenant_isolation, tenant RLS]
+    definition: Mandatory PostgreSQL row-level security and composite tenant_id foreign-key boundary ensuring queries without a matching uad.tenant_id return zero rows and catalog endpoints reject any tenant_id parameter.
+    upper: upper.Rule
+    cite: database/architecture/storage/storage.sql:114-138
+    not_to_confuse_with: [term.uad.tenant]
+
+  - id: term.uad.tenant_member
+    label: tenant_member
+    alt_labels: [tenant member]
+    definition: Account or person belonging to a tenant with an effective-dated role (owner, admin, or member).
+    upper: upper.Agent
+    cite: database/user_data/tables/user_data_tables.sql:20-27
+    not_to_confuse_with: [term.uad.tenant, term.uad.tenant_role]
+
+  - id: term.uad.tenant_role
+    label: tenant role
+    alt_labels: [owner, admin, member]
+    definition: Closed role scheme assigned to a tenant_member inside a tenant (owner, admin, or member).
+    upper: upper.Role
+    cite: database/user_data/tables/user_data_tables.sql:23
+    not_to_confuse_with: [term.uad.device_association_role, term.uad.entity_role]
+
+  - id: term.uad.device_unit
+    label: device
+    alt_labels: [device unit, hardware unit]
+    definition: Single physical or virtual unit tracked privately in user_data under a platform-generated device_id UUID; never published into hardware_catalog or software_catalog.
+    upper: upper.Artifact
+    cite: database/architecture/storage/storage.sql:63-68
+    not_to_confuse_with: [term.uad.hardware_product, term.uad.hardware_chassis_role, term.compute.accelerator]
+
+  - id: term.uad.device_association
+    label: device_association
+    alt_labels: [device association]
+    definition: Effective-dated relationship linking a tenant_member to a device within the same tenant under a closed association role.
+    upper: upper.Rule
+    cite: database/user_data/tables/user_data_tables.sql:30-41
+    not_to_confuse_with: [term.uad.device_unit]
+
+  - id: term.uad.device_association_role
+    label: device association role
+    alt_labels: [primary_user, shared_user, administrator]
+    definition: Closed role scheme characterizing a tenant_member's relationship to a device (primary_user, shared_user, administrator).
+    upper: upper.Role
+    cite: database/user_data/tables/user_data_tables.sql:35
+    not_to_confuse_with: [term.uad.tenant_role, term.uad.entity_role]
+
+  - id: term.uad.device_lifecycle_event
+    label: device_lifecycle_event
+    alt_labels: [device lifecycle event]
+    definition: Append-only lifecycle event on a device in user_data with closed event values enrolled, credential_revoked, transferred_out, or retired.
+    upper: upper.Activity
+    cite: database/user_data/tables/user_data_tables.sql:45-54
+    not_to_confuse_with: [term.uad.software_lifecycle_state, term.uad.retention_tombstone]
+
+  - id: term.uad.device_identifier
+    label: device_identifier
+    alt_labels: [source device identifier]
+    definition: Source-specific identifier for a device (such as a BOINC host ID), unique per (tenant_id, namespace, identifier) in user_data.
+    upper: upper.Identifier
+    cite: database/user_data/tables/user_data_tables.sql:58-67
+    not_to_confuse_with: [term.uad.hardware_identifier_namespace]
+
+  - id: term.uad.device_variable
+    label: device_variable
+    alt_labels: [device variable]
+    definition: Append-only named attribute observed on a device in user_data, linked to its raw_envelope and timestamps.
+    upper: upper.Evidence
+    cite: database/user_data/tables/user_data_tables.sql:71-83
+    not_to_confuse_with: [term.uad.hardware_specification]
+
+  - id: term.uad.raw_envelope
+    label: raw_envelope
+    alt_labels: [raw envelope, immutable source payload]
+    definition: Immutable source payload as received in user_data with payload_sha256 digest, source_id, source_record_id, observed_at, and ingested_at.
+    upper: upper.Evidence
+    cite: database/architecture/storage/storage.sql:72-87
+    not_to_confuse_with: [term.uad.observation_envelope, term.uad.raw_observation]
+
+  - id: term.uad.raw_observation
+    label: raw_observation
+    alt_labels: [encrypted raw observation]
+    definition: Append-only encrypted raw payload record (postgres_inline ciphertext or object_store URI) in user_data supporting authorized redaction via redact_raw_observation.
+    upper: upper.Evidence
+    cite: database/migrations/consolidated/0005_expand_raw_and_retention.sql:11-41
+    not_to_confuse_with: [term.uad.raw_envelope, term.uad.observation_envelope]
+
+  - id: term.uad.observation_envelope
+    label: observation envelope
+    alt_labels: [observation, observation_envelope, envelope v1, envelope v2]
+    definition: Normalized, source-bound fact held in user_data conforming to schemas/observations/v1.json (1.0.0) or envelope.schema.json (2.0.0), preserving raw_value, normalized_value, timestamps, catalog reference, and quality state.
+    upper: upper.Evidence
+    cite: schemas/observations/v1.json:2-28
+    not_to_confuse_with: [term.uad.raw_envelope, term.uad.conflict_claim]
+
+  - id: term.uad.observation_history
+    label: observation_history
+    alt_labels: [bitemporal observation history, observation_history_monthly]
+    definition: Append-only bitemporal history of device attribute revisions keyed by (tenant_id, source_id, source_record_id, attribute, revision) supporting as-of queries and monthly range partitioning.
+    upper: upper.Document
+    cite: database/migrations/consolidated/0007_expand_history_records.sql:7-32
+    not_to_confuse_with: [term.uad.observation_envelope]
+
+  - id: term.uad.observation_source_id
+    label: source_id
+    alt_labels: [observation source, source UUID]
+    definition: UUID identifying the producing data source or collector adapter on an observation envelope or raw envelope.
+    upper: upper.Identifier
+    cite: schemas/observations/v1.json:9
+    not_to_confuse_with: [term.uad.catalog_evidence_source, term.uad.source_authority, term.uad.collector_adapter]
+
+  - id: term.uad.source_record_id
+    label: source_record_id
+    alt_labels: [source record key]
+    definition: Source-assigned record key (1-256 characters) paired with tenant_id and source_id for ingestion idempotency.
+    upper: upper.Identifier
+    cite: schemas/observations/v1.json:10
+    not_to_confuse_with: [term.uad.observation_source_id]
+
+  - id: term.uad.observed_at
+    label: observed_at
+    alt_labels: [observation timestamp]
+    definition: UTC date-time when an observation occurred at the source; nullable in v2 envelopes and device_variables when source clocks are absent and never back-filled from ingested_at.
+    upper: upper.Scope
+    cite: schemas/observations/observation-envelope/envelope.schema.json:18
+    not_to_confuse_with: [term.uad.ingested_at]
+
+  - id: term.uad.ingested_at
+    label: ingested_at
+    alt_labels: [ingestion timestamp]
+    definition: UTC date-time when UAD persisted a raw envelope or observation, bounded between 2020-01-01T00:00:00Z and now() + 5 minutes.
+    upper: upper.Scope
+    cite: database/migrations/consolidated/0012_expand_invariants.sql:59-67
+    not_to_confuse_with: [term.uad.observed_at]
+
+  - id: term.uad.collector_version
+    label: collector_version
+    alt_labels: [collector version]
+    definition: Version string of the collector adapter that produced an observation envelope.
+    upper: upper.Identifier
+    cite: schemas/observations/v1.json:16
+    not_to_confuse_with: [term.uad.schema_version, term.uad.software_release, term.uad.consent_version]
+
+  - id: term.uad.schema_version
+    label: schema_version
+    alt_labels: [envelope schema version]
+    definition: Semver string identifying the observation envelope contract version (1.0.0 in v1.json, 2.0.0 in envelope.schema.json).
+    upper: upper.Identifier
+    cite: schemas/observations/v1.json:15
+    not_to_confuse_with: [term.uad.collector_version, term.uad.software_release]
+
+  - id: term.uad.raw_value
+    label: raw_value
+    alt_labels: [raw payload value]
+    definition: Original unnormalized payload or field value captured from a source; retained in user_data and treated as untrusted text for prompt-injection checks.
+    upper: upper.Evidence
+    cite: schemas/observations/v1.json:17
+    not_to_confuse_with: [term.uad.normalized_value, term.uad.catalog_evidence]
+
+  - id: term.uad.normalized_value
+    label: normalized_value
+    alt_labels: [normalized value]
+    definition: Canonicalized observation payload derived from raw_value while preserving raw_value and source lineage.
+    upper: upper.Measurement
+    cite: schemas/observations/v1.json:18
+    not_to_confuse_with: [term.uad.raw_value]
+
+  - id: term.uad.catalog_id
+    label: catalog_id
+    alt_labels: [catalog reference UUID, catalog_subject_id]
+    definition: Stable UUID (or text catalog_subject_id paired with catalog_kind) referencing a hardware_catalog or software_catalog entry without a cross-schema foreign key; NULL when unmatched.
+    upper: upper.Identifier
+    cite: database/architecture/storage/storage.sql:102-104
+    not_to_confuse_with: [term.uad.device_unit]
+
+  - id: term.uad.catalog_kind
+    label: catalog_kind
+    alt_labels: [target catalog kind]
+    definition: Observational discriminator on user_data.observations naming which catalog schema catalog_subject_id resolves to (hardware_catalog, software_catalog, or unknown).
+    upper: upper.Classification
+    cite: database/migrations/consolidated/0006_expand_runtime_and_outbox.sql:10-14
+    not_to_confuse_with: [term.uad.hardware_taxonomy_class]
+
+  - id: term.uad.match_confidence
+    label: match_confidence
+    alt_labels: [match confidence score]
+    definition: Dimensionless matching confidence in [0, 1] on user_data.observations (1.0 for exact identifier match, 0.5 for alias match); constrained to NULL whenever catalog_id is NULL.
+    upper: upper.Measurement
+    cite: docs/architecture/contracts/e12-09-matching-hardware.md:33-34
+    not_to_confuse_with: [term.uad.confidence_tier, term.uad.quality_state, term.uad.verification_state]
+
+  - id: term.uad.quality_state
+    label: quality.state
+    alt_labels: [quality_state, observation quality]
+    definition: Observational status scheme for an observation envelope with closed values observed, partial, unknown, or conflicting; never coerced to false or 0.
+    upper: upper.Status
+    cite: schemas/observations/v1.json:21-22
+    not_to_confuse_with: [term.uad.match_confidence, term.uad.confidence_tier, term.uad.verification_state]
+
+  - id: term.uad.quality_reasons
+    label: quality_reasons
+    alt_labels: [quality reasons]
+    definition: Array of non-empty reason codes explaining why an observation has a partial, unknown, or conflicting quality_state.
+    upper: upper.Evidence
+    cite: database/architecture/storage/storage.sql:107
+
+  - id: term.uad.unknown_state
+    label: unknown state
+    alt_labels: [unknown, explicit unknown]
+    definition: Explicit missing-evidence token required across observational UAD enums (quality_state, value_status, lifecycle_state, verification_state, version_scheme, license_state, catalog_kind, hw.class.unknown, platform not-yet-verified) and null catalog_id/observed_at; never coerced to false, zero, or observed_pass.
+    upper: upper.Status
+    cite: database/migrations/consolidated/enumerations.json:3-6
+    not_to_confuse_with: [term.uad.unresolved_state]
+
+  - id: term.uad.unresolved_state
+    label: unresolved state
+    alt_labels: [unresolved]
+    definition: Explicit status token indicating an evidenced hardware revision is not yet determinable (revision_status unresolved), a software release license cannot be determined (license_state unresolved), or a hardware slot link did not resolve (unresolved_unknown); distinct from missing-evidence unknown.
+    upper: upper.Status
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:63-71
+    not_to_confuse_with: [term.uad.unknown_state]
+
+  - id: term.uad.software_installation
+    label: software_installation
+    alt_labels: [software installation]
+    definition: Private tenant-scoped observation in user_data recording that a software release was observed on a device, optionally referencing software_catalog_id without a cross-schema FK.
+    upper: upper.Evidence
+    cite: database/user_data/tables/user_data_tables.sql:87-105
+    not_to_confuse_with: [term.uad.software_release, term.uad.software_product]
+
+  - id: term.uad.consent_event
+    label: consent_event
+    alt_labels: [consent event]
+    definition: Append-only grant or revoke record in user_data per tenant_member and purpose; revocations append new rows rather than mutating history.
+    upper: upper.Activity
+    cite: database/user_data/tables/user_data_tables.sql:108-119
+    not_to_confuse_with: [term.uad.consent_purpose, term.uad.consent_decision]
+
+  - id: term.uad.passive_discovery
+    label: passive_discovery
+    alt_labels: [passive discovery, passive-discovery-only]
+    definition: Read-only inventory collection capability that inspects permitted local or enrolled endpoints without attaching projects, fetching work units, running benchmarks, or mutating host state.
+    upper: upper.Rule
+    cite: docs/security/consent.md:11-23
+    not_to_confuse_with: [term.uad.compute_participation]
+
+  - id: term.uad.compute_participation
+    label: compute_participation
+    alt_labels: [compute participation]
+    definition: Separately gated opt-in capability authorizing BOINC or Folding@home compute workload execution within mandatory resource_limits on an isolated TZ-EXEC boundary; off by default and unreachable from passive_discovery.
+    upper: upper.Rule
+    cite: docs/security/consent.md:12-25
+    not_to_confuse_with: [term.uad.passive_discovery, term.uad.hardware_taxonomy_class]
+
+  - id: term.uad.consent_purpose
+    label: consent purpose
+    alt_labels: [capability, consent capability]
+    definition: Closed purpose axis on user_data.consent_events distinguishing passive_discovery from compute_participation, each carrying an independent monotonic consent_version.
+    upper: upper.Classification
+    cite: docs/security/consent.md:13-25
+    not_to_confuse_with: [term.uad.consent_decision]
+
+  - id: term.uad.consent_version
+    label: consent_version
+    alt_labels: [consent version]
+    definition: Independent monotonic integer version per (tenant_id, device_id, capability) incremented when re-enabling consent after revocation.
+    upper: upper.Identifier
+    cite: docs/security/consent.md:34-52
+    not_to_confuse_with: [term.uad.schema_version, term.uad.collector_version, term.uad.software_release]
+
+  - id: term.uad.consent_decision
+    label: consent decision
+    alt_labels: [granted, revoked]
+    definition: Closed decision scheme on user_data.consent_events recording granted or revoked.
+    upper: upper.Status
+    cite: database/user_data/tables/user_data_tables.sql:113
+    not_to_confuse_with: [term.uad.consent_purpose]
+
+  - id: term.uad.resource_limits
+    label: resource_limits
+    alt_labels: [resource bounds]
+    definition: Mandatory execution ceiling object (max_cpu_percent, max_gpu_percent, max_memory_mb, max_concurrent_tasks, allow_on_battery, max_duration_seconds) required before compute_participation dispatch; incomplete limits fail closed.
+    upper: upper.Rule
+    cite: docs/security/consent.md:56-67
+
+  - id: term.uad.trust_zone
+    label: trust zone
+    alt_labels: [TZ-0, TZ-1, TZ-2, TZ-3, TZ-4, TZ-5, TZ-6, TZ-7, TZ-8, TZ-EXEC]
+    definition: Architectural isolation zone (TZ-0 endpoint sources through TZ-8 release supply chain, plus isolated TZ-EXEC compute execution) enforcing one-way mTLS collector egress and denying collector-to-database access.
+    upper: upper.Rule
+    cite: docs/architecture/deployment-topology.md:20-80
+    not_to_confuse_with: [term.context.window_tokens]
+
+  - id: term.uad.retention_tombstone
+    label: retention_tombstone
+    alt_labels: [retention tombstone, restore-time deletion tombstone]
+    definition: Tenant-scoped deletion marker in user_data recording record_class (raw_data, projected_history, platform_backups), record_id, payload_sha256, and reason (expired_ttl or expired_consent) for backup restore reconciliation.
+    upper: upper.Evidence
+    cite: database/migrations/consolidated/0005_expand_raw_and_retention.sql:124-137
+    not_to_confuse_with: [term.uad.legal_hold, term.uad.device_lifecycle_event]
+
+  - id: term.uad.legal_hold
+    label: legal_hold
+    alt_labels: [legal hold]
+    definition: Tenant-, device-, or record-scoped hold in user_data that takes precedence over TTL and consent-expiry deletion schedules until released_at.
+    upper: upper.Rule
+    cite: database/migrations/consolidated/0005_expand_raw_and_retention.sql:113-122
+    not_to_confuse_with: [term.uad.retention_tombstone]
+
+  - id: term.uad.enrollment
+    label: enrollment
+    alt_labels: [collector enrollment]
+    definition: Tenant-scoped collector registration record binding a device_id and collector_type (osquery, fleet, boinc, foldingathome, apple_mdm, android) to a hashed token_digest and lifecycle status (issued, redeemed, expired, revoked).
+    upper: upper.Activity
+    cite: database/migrations/consolidated/0006_expand_runtime_and_outbox.sql:19-39
+
+  - id: term.uad.outbox_message
+    label: outbox message
+    alt_labels: [durable outbox, outbox]
+    definition: Tenant-scoped transactional queue entry in user_data.outbox carrying envelope_id and lease state (ready, leased, done) for asynchronous normalization and matching.
+    upper: upper.WorkItem
+    cite: database/migrations/consolidated/0006_expand_runtime_and_outbox.sql:84-105
+
+  - id: term.uad.hardware_vendor
+    label: hardware vendor
+    alt_labels: [vendor, manufacturer]
+    definition: Hardware product owner in hardware_catalog keyed by uad-hw-ven:* with non-empty rights-cleared or synthetic evidence.
+    upper: upper.Agent
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:42-46
+    not_to_confuse_with: [term.uad.software_publisher]
+
+  - id: term.uad.hardware_product
+    label: hardware product
+    alt_labels: [hardware_catalog.products, uad-hw-prod]
+    definition: Shared hardware product record in hardware_catalog keyed by uad-hw-prod:* with category in {cpu, gpu, memory, storage, motherboard, network, other}; describes a product line, never a physical unit.
+    upper: upper.Artifact
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:48-57
+    not_to_confuse_with: [term.uad.device_unit, term.uad.software_product, term.uad.hardware_revision]
+
+  - id: term.uad.hardware_model
+    label: hardware product model
+    alt_labels: [model, model_name]
+    definition: Manufacturer model designation of a hardware product (for example hardware_catalog.hardware_products.model_name); never refers to an AI/ML model.
+    upper: upper.Artifact
+    cite: database/architecture/storage/storage.sql:144-147
+    not_to_confuse_with: [term.model.family, term.model.release, term.model.artifact]
+
+  - id: term.uad.hardware_revision
+    label: hardware revision
+    alt_labels: [revision, uad-hw-rev]
+    definition: Evidenced variant of a hardware product keyed by uad-hw-rev:*; revisions preserve independent specifications rather than merging conflicting values.
+    upper: upper.Artifact
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:59-68
+    not_to_confuse_with: [term.uad.taxonomy_revision, term.uad.hardware_product]
+
+  - id: term.uad.revision_status
+    label: revision_status
+    alt_labels: [revision status]
+    definition: Observational status on hardware_catalog.revisions (evidenced or unresolved); at most one unresolved revision (with NULL revision_label) is allowed per product.
+    upper: upper.Status
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:63-71
+    not_to_confuse_with: [term.uad.unknown_state]
+
+  - id: term.uad.hardware_identifier_namespace
+    label: hardware identifier namespace
+    alt_labels: [pci, usb, smbios_product]
+    definition: Closed namespace enum for hardware matching identifiers (pci, usb, smbios_product), each enforced by regex and unique per (namespace, value).
+    upper: upper.Identifier
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:78-87
+    not_to_confuse_with: [term.uad.device_identifier, term.uad.software_package]
+
+  - id: term.uad.hardware_alias
+    label: hardware alias
+    alt_labels: [alias]
+    definition: Alternate hardware product name in hardware_catalog keyed by uad-hw-als:*, unique case-insensitively per vendor.
+    upper: upper.Identifier
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:91-99
+    not_to_confuse_with: [term.uad.software_alias]
+
+  - id: term.uad.hardware_specification
+    label: hardware specification
+    alt_labels: [specification, spec]
+    definition: Normalized technical attribute on a hardware product or revision keyed by uad-hw-spec:* with fixed unit per spec name and explicit value_status.
+    upper: upper.Measurement
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:103-125
+    not_to_confuse_with: [term.uad.device_variable]
+
+  - id: term.uad.hardware_spec_unit
+    label: hardware specification unit
+    alt_labels: [unit, spec unit]
+    definition: "Physical measurement unit bound deterministically to hardware specification names: count (cores, threads, compute_units), Hz (base_frequency, max_frequency), byte (cache_l2, cache_l3, memory_size), and W (tdp)."
+    upper: upper.Measurement
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:113-117
+    not_to_confuse_with: [term.uad.device_unit, term.uad.gpu_vram_bytes]
+
+  - id: term.uad.gpu_vram_bytes
+    label: GPU VRAM (bytes)
+    alt_labels: [available_vram_bytes, total_vram_bytes, VRAM]
+    definition: Reported GPU memory capacity from passive BOINC <coprocs> blocks measured in bytes as an unverified source-scoped claim (never converted or inferred when absent).
+    unit: bytes
+    upper: upper.Measurement
+    cite: docs/planning/e04/gpu-capability.md:23-39
+    not_to_confuse_with: [term.memory.device_vram_gb, term.memory.total_selected_vram_gb, term.memory.required_vram_gb]
+
+  - id: term.uad.value_status
+    label: value_status
+    alt_labels: [spec value status]
+    definition: Observational status on hardware_catalog.specifications (published, measured, or unknown); unknown requires value IS NULL.
+    upper: upper.Status
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:110-122
+    not_to_confuse_with: [term.uad.quality_state, term.uad.verification_state]
+
+  - id: term.uad.catalog_evidence
+    label: catalog evidence
+    alt_labels: [evidence, hardware evidence]
+    definition: Non-empty jsonb provenance array required on every hardware_catalog row containing kind, source, retrieved_at, rights (cleared or synthetic), and terms when cleared, with unit keys rejected.
+    upper: upper.Evidence
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:32-40
+    not_to_confuse_with: [term.uad.raw_value, term.uad.confidence_tier]
+
+  - id: term.uad.catalog_evidence_source
+    label: catalog evidence source
+    alt_labels: [source]
+    definition: Source locator or publisher reference inside a hardware_catalog evidence entry or staged_updates provenance object.
+    upper: upper.Evidence
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:36
+    not_to_confuse_with: [term.uad.observation_source_id, term.uad.source_authority, term.uad.collector_adapter]
+
+  - id: term.uad.evidence_kind
+    label: evidence kind
+    alt_labels: [publisher_document, measurement]
+    definition: Evidence category required to back published (publisher_document) or measured (measurement) hardware specification values.
+    upper: upper.Classification
+    cite: database/hardware_catalog/tables/hardware_catalog_tables.sql:119-121
+
+  - id: term.uad.hardware_taxonomy_class
+    label: hardware taxonomy class
+    alt_labels: [hw.class, canonical_class_id]
+    definition: Canonical hardware classification ID in taxonomy.v1.json (hw.class.compute.cpu, hw.class.compute.gpu, hw.class.memory.dram, hw.class.storage.nvme, hw.class.system.composite_appliance, hw.class.unknown, or ext.*).
+    upper: upper.Classification
+    cite: schemas/hardware-catalog/hardware-taxonomy/taxonomy.v1.json:26-120
+    not_to_confuse_with: [term.uad.compute_participation]
+
+  - id: term.uad.taxonomy_revision
+    label: taxonomy revision
+    alt_labels: [revision]
+    definition: Versioned snapshot key (such as 1.0.0 or 1.1.0) inside schemas/hardware-catalog/hardware-taxonomy/taxonomy.v1.json.
+    upper: upper.Identifier
+    cite: schemas/hardware-catalog/hardware-taxonomy/taxonomy.v1.json:21-70
+    not_to_confuse_with: [term.uad.hardware_revision]
+
+  - id: term.uad.entity_role
+    label: entity_role
+    alt_labels: [constituent_component, chassis_or_device, unclassified]
+    definition: Structural role assigned to each hardware taxonomy class (constituent_component, chassis_or_device, or unclassified).
+    upper: upper.Role
+    cite: schemas/hardware-catalog/hardware-taxonomy/taxonomy.v1.json:27-62
+    not_to_confuse_with: [term.uad.tenant_role, term.uad.device_association_role, term.uad.device_unit]
+
+  - id: term.uad.hardware_chassis_role
+    label: chassis_or_device
+    alt_labels: [composite_appliance, device class]
+    definition: Product-level taxonomy role for whole composite hardware appliances; describes a product class, never an individual tenant device unit.
+    upper: upper.Classification
+    cite: schemas/hardware-catalog/hardware-taxonomy/taxonomy.v1.json:40-44
+    not_to_confuse_with: [term.uad.device_unit]
+
+  - id: term.uad.rights_cleared_license_state
+    label: rights_cleared license state
+    alt_labels: [approved_license_states, rejected_license_states]
+    definition: Decision 5A catalog seed admissibility rules separating approved states (rights_cleared_cc0, rights_cleared_mit, rights_cleared_open_spec, rights_cleared_synthetic) from rejected states (unapproved_proprietary, unknown_license, restricted_scrape).
+    upper: upper.Rule
+    cite: schemas/hardware-catalog/hardware-taxonomy/taxonomy.v1.json:4-16
+
+  - id: term.uad.staged_catalog_update
+    label: staged_updates
+    alt_labels: [staged catalog update, applied_updates]
+    definition: Controlled catalog mutation workflow in hardware_catalog and software_catalog requiring verified verification_state, approved update_state (staged, approved, applied, rejected), rights_basis in {cleared, synthetic}, and zero unit keys before copying into append-only applied_updates.
+    upper: upper.Activity
+    cite: database/migrations/consolidated/0009_expand_catalog_updates.sql:10-45
+
+  - id: term.uad.software_product
+    label: software_product
+    alt_labels: [software product]
+    definition: Publisher's software product in software_catalog keyed uniquely by (publisher, product_name, family) NULLS NOT DISTINCT.
+    upper: upper.Artifact
+    cite: database/software_catalog/tables/software_catalog_tables.sql:16-30
+    not_to_confuse_with: [term.uad.hardware_product, term.uad.software_installation]
+
+  - id: term.uad.software_publisher
+    label: software publisher
+    alt_labels: [publisher]
+    definition: Owner or publisher name recorded on a software_catalog.software_products row.
+    upper: upper.Agent
+    cite: database/software_catalog/tables/software_catalog_tables.sql:18
+    not_to_confuse_with: [term.uad.hardware_vendor]
+
+  - id: term.uad.software_alias
+    label: software alias
+    alt_labels: [alias, software_product_aliases]
+    definition: Ecosystem-scoped alternate name for a software_product; identical alias strings in different ecosystems remain distinct rows.
+    upper: upper.Identifier
+    cite: database/software_catalog/tables/software_catalog_tables.sql:34-39
+    not_to_confuse_with: [term.uad.hardware_alias]
+
+  - id: term.uad.software_edition
+    label: software_edition
+    alt_labels: [software edition, edition]
+    definition: Named variant of a software_product (unique per product_id and edition_name).
+    upper: upper.Artifact
+    cite: database/software_catalog/tables/software_catalog_tables.sql:41-51
+
+  - id: term.uad.software_release
+    label: software release
+    alt_labels: [software_release_versions, version]
+    definition: Specific version and optional build of a software_edition uniquely identified by (edition_id, version_scheme, version, build) NULLS NOT DISTINCT.
+    upper: upper.Artifact
+    cite: database/software_catalog/tables/software_catalog_tables.sql:56-74
+    not_to_confuse_with: [term.uad.schema_version, term.uad.collector_version, term.uad.consent_version, term.uad.software_installation]
+
+  - id: term.uad.version_scheme
+    label: version_scheme
+    alt_labels: [version scheme]
+    definition: Observational version comparison scheme on software_release_versions (semver, calver, custom, or unknown).
+    upper: upper.Status
+    cite: database/software_catalog/tables/software_catalog_tables.sql:60-61
+
+  - id: term.uad.release_platform
+    label: release platform
+    alt_labels: [platform, software_release_platforms]
+    definition: Target operating system and CPU architecture pair supported by a software release.
+    upper: upper.Scope
+    cite: database/software_catalog/tables/software_catalog_tables.sql:76-81
+    not_to_confuse_with: [term.uad.platform_support_status]
+
+  - id: term.uad.cpu_architecture
+    label: CPU architecture
+    alt_labels: [architecture, arch]
+    definition: Target processor instruction set architecture (e.g., x86-64, arm64) on software_release_platforms.
+    upper: upper.Classification
+    cite: database/software_catalog/tables/software_catalog_tables.sql:79
+
+  - id: term.uad.software_package
+    label: software_package
+    alt_labels: [canonical_purl, PURL]
+    definition: Package manager distribution record in software_catalog uniquely identified by a canonical Package URL (canonical_purl).
+    upper: upper.Identifier
+    cite: database/software_catalog/tables/software_catalog_tables.sql:86-105
+    not_to_confuse_with: [term.uad.hardware_identifier_namespace]
+
+  - id: term.uad.software_ecosystem
+    label: software ecosystem
+    alt_labels: [ecosystem]
+    definition: Package or distribution namespace scoping software_product_aliases so identical names across ecosystems are never merged.
+    upper: upper.Scope
+    cite: database/software_catalog/tables/software_catalog_tables.sql:34-38
+
+  - id: term.uad.software_license
+    label: software_license
+    alt_labels: [license, spdx_id, license_ref]
+    definition: Normalized software license record keyed by SPDX identifier (spdx_id) or LicenseRef (license_ref).
+    upper: upper.Rule
+    cite: database/software_catalog/tables/software_catalog_tables.sql:110-117
+
+  - id: term.uad.license_state
+    label: license_state
+    alt_labels: [license state]
+    definition: Observational evidence state of a release's license (declared, inferred, unknown, or unresolved).
+    upper: upper.Status
+    cite: database/software_catalog/tables/software_catalog_tables.sql:124-125
+
+  - id: term.uad.software_lifecycle_state
+    label: lifecycle_state
+    alt_labels: [software lifecycle]
+    definition: Observational lifecycle state on software_products and software_release_versions (active, eol, preview, or unknown).
+    upper: upper.Status
+    cite: database/software_catalog/tables/software_catalog_tables.sql:21-22
+    not_to_confuse_with: [term.uad.device_lifecycle_event]
+
+  - id: term.uad.verification_state
+    label: verification_state
+    alt_labels: [verification state]
+    definition: Observational catalog verification status across software_catalog tables and staged_updates (verified, unverified, or unknown).
+    upper: upper.Status
+    cite: database/software_catalog/tables/software_catalog_tables.sql:23-24
+    not_to_confuse_with: [term.uad.quality_state, term.uad.match_confidence, term.uad.confidence_tier]
+
+  - id: term.uad.confidence_tier
+    label: confidence_tier
+    alt_labels: [confidence tier]
+    definition: Primary ordinal ranking criterion in matching conflict arbitration (verified > public_spec > evidence_backed > unknown).
+    upper: upper.Status
+    cite: docs/architecture/contracts/e12-11-matching-conflicts.md:17
+    not_to_confuse_with: [term.uad.match_confidence, term.uad.quality_state, term.uad.verification_state]
+
+  - id: term.uad.source_authority
+    label: source_authority
+    alt_labels: [source authority]
+    definition: Secondary ordinal ranking criterion in matching conflict arbitration (user_correction > mdm > fleet/osquery > boinc/fah).
+    upper: upper.Rule
+    cite: docs/architecture/contracts/e12-11-matching-conflicts.md:18
+    not_to_confuse_with: [term.uad.observation_source_id, term.uad.catalog_evidence_source]
+
+  - id: term.uad.conflict_claim
+    label: conflict claim
+    alt_labels: [claim, claim_id]
+    definition: Append-only, reversible source assertion about a matched field stored in MatchingConflictStore for deterministic conflict arbitration.
+    upper: upper.Claim
+    cite: docs/architecture/contracts/e12-11-matching-conflicts.md:14-42
+    not_to_confuse_with: [term.uad.observation_envelope, term.uad.hardware_link]
+
+  - id: term.uad.claim_precision
+    label: claim precision
+    alt_labels: [precision]
+    definition: Tertiary ordinal ranking criterion in matching conflict arbitration (exact > rounded > unknown).
+    upper: upper.Status
+    cite: docs/architecture/contracts/e12-11-matching-conflicts.md:19
+
+  - id: term.uad.hardware_slot
+    label: hardware slot
+    alt_labels: [slot]
+    definition: Topological position identifier on a device (such as pci:0000:01:00.0) keeping identical multi-GPU or multi-component cards distinct.
+    upper: upper.Identifier
+    cite: docs/data-model/hardware-relationships/hardware-links.json:13
+
+  - id: term.uad.hardware_link
+    label: hardware link
+    alt_labels: [hardware-link]
+    definition: Slot-scoped device-to-catalog association with explicit resolution status (resolved, partial, or unresolved_unknown/needs_review).
+    upper: upper.Claim
+    cite: docs/data-model/hardware-relationships/hardware-links.json:13-44
+    not_to_confuse_with: [term.uad.conflict_claim]
+
+  - id: term.uad.collector_adapter
+    label: collector adapter
+    alt_labels: [source adapter, boinc, foldingathome, fleet, osquery]
+    definition: Source-pinned passive read-only collector (boinc, foldingathome, fleet, osquery, or scoped OS/MDM adapter) emitting schemas/observations/v1.json envelopes to user_data.
+    upper: upper.Agent
+    cite: docs/sources/integration-matrix.md:36-43
+    not_to_confuse_with: [term.uad.observation_source_id, term.uad.catalog_evidence_source]
+
+  - id: term.uad.adapter_outcome
+    label: adapter outcome
+    alt_labels: [supported, denied, unknown]
+    definition: Three-valued capability outcome on every adapter operating-limit row (supported, denied, or unknown).
+    upper: upper.Status
+    cite: docs/sources/integration-matrix.md:25-28
+    not_to_confuse_with: [term.uad.adapter_probe_state, term.uad.platform_support_status]
+
+  - id: term.uad.adapter_probe_state
+    label: adapter probe state
+    alt_labels: [absent, stopped, unavailable, permission_denied, unsupported_version, not_collected]
+    definition: Runtime probe outcome reported when an adapter inspects a local or remote read surface (absent, stopped, unavailable, permission_denied, unsupported_version, not_collected).
+    upper: upper.Status
+    cite: docs/sources/integration-matrix.md:50-58
+    not_to_confuse_with: [term.uad.adapter_outcome]
+
+  - id: term.uad.platform_support_status
+    label: platform support status
+    alt_labels: [fully-supported, partially-supported, os-permission-limited, requires-mdm, requires-enterprise-enrollment, requires-additional-collector, unsupported, not-yet-verified]
+    definition: Closed 8-value platform capability status scheme in project/platform-matrix.yaml keeping unverified targets explicit as not-yet-verified.
+    upper: upper.Status
+    cite: project/platform-matrix.yaml:2-11
+    not_to_confuse_with: [term.uad.release_platform, term.uad.adapter_outcome]
+
+roadmap:
+  - milestone: M0 Foundation and Architecture (three-schema model, observation envelope, ADRs, consolidated PG16 migrations)
+    status: in_progress
+    target: Alpha
+    cite: docs/release/roadmap.md:5
+  - milestone: M1 BOINC and Folding@home passive discovery adapters and loopback drivers
+    status: in_progress
+    target: Alpha
+    cite: docs/release/roadmap.md:6
+  - milestone: M2 Fleet and osquery passive integration and M2+ collector daemon spike
+    status: in_progress
+    target: M2
+    cite: docs/adrs/0004-m2-daemon-spike-evaluation.md:1-48
+  - milestone: M3 Unified repository, three-collection PostgreSQL repos, and Alpha Live-Lab loopback stack
+    status: in_progress
+    target: Alpha
+    cite: docs/release/alpha.md:1-15
+  - milestone: M4 Mobile and extended platform coverage (native F3 host qualification)
+    status: planned
+    target: Beta
+    cite: docs/release/roadmap.md:9
+  - milestone: M5 Versioned OpenAPI, OIDC JWT verifier, and accessible Dashboard BFF
+    status: in_progress
+    target: Alpha
+    cite: docs/release/roadmap.md:10
+  - milestone: M6 Security, retention/DR drills, SBOM, and 6A human operational approval
+    status: planned
+    target: Production
+    cite: docs/release/roadmap.md:11
+
+freeze_request:
+  - term.uad.user_data_collection
+  - term.uad.hardware_catalog_collection
+  - term.uad.software_catalog_collection
+  - term.uad.passive_discovery
+  - term.uad.compute_participation
+  - term.uad.observation_envelope
+  - term.uad.raw_envelope
+  - term.uad.tenant_isolation
+  - term.uad.unknown_state
+  - term.uad.unresolved_state
+  - term.uad.retention_tombstone
+  - term.uad.device_unit
+  - term.uad.hardware_model
+  - term.uad.hardware_revision
+  - term.uad.software_release
+  - term.uad.match_confidence
+
+codeowners:
+  - "@Pick-Your-AI/lead-maintainers-universal-asset-discovery"
+
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+    - prompts/roles/
+    - collectors/
+    - services/ingest/
+  inoculation_adopted: true
+  fixture_candidates:
+    - user_data.raw_envelopes.raw_value
+    - user_data.raw_observations
+    - user_data.observations.normalized_value
+    - user_data.device_variables.value
+    - collectors/boinc/
+    - collectors/foldingathome/
+    - collectors/fleet/
+    - collectors/osquery/
+    - hardware_catalog.products.title
+    - hardware_catalog.aliases.alias
+    - hardware_catalog.staged_updates.assertion
+    - software_catalog.software_products
+    - software_catalog.software_product_aliases
+    - software_catalog.software_packages
+
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: false
+
+notes: "Hand-back for Pick-Your-AI/universal-asset-discovery (#2194-#2198), verified against UAD main bba7efa6 and root llms.txt. Maintainers: please verify @Pick-Your-AI/lead-maintainers-universal-asset-discovery team handle (also configured in Knowledge-Base/.github/CODEOWNERS). AGENTS.md propagation (references_kb_ssot / inoculation_adopted) awaits post-consolidation Knowledge-Base#10/#11 rollout."
