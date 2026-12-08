@@ -1,0 +1,323 @@
+repo: pick-your-ai-voice-builder
+lead: "@Pick-Your-AI/lead-maintainers-voice-builder"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/issues/9
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/issues/10
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/issues/11
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/issues/12
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/issues/13
+
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+
+index:
+  - path: INDEX.md
+    what: Verified repository-local inventory of contracts, docs, Worker proxy, scripts, workflows, and app/ files
+  - path: GLOSSARY.md
+    what: Draft Voice Builder domain glossary aligned to Knowledge-Base upper.* and term.* IDs
+  - path: ROADMAP.md
+    what: Local delivery milestones M1-M5 grounded in open issues (#2, #5, #8, #9-#13)
+  - path: llms.txt
+    what: Curated AI-reader entry point citing pinned Knowledge-Base dictionary and data-quality#9 untrusted-text rules
+  - path: AGENTS.md
+    what: Contributor/agent invariants, verification commands, privacy rules, and prompt-injection inoculation
+  - path: .github/CODEOWNERS
+    what: Scoped review ownership for vocabulary and governance files (@Pick-Your-AI/lead-maintainers-voice-builder)
+  - path: .github/workflows/ci.yml
+    what: Required PR and main CI checks (lint, format, contracts verify, offline checks, dist/worker build)
+  - path: .github/workflows/pullfrog.yml
+    what: Pullfrog automated PR/issue review workflow reading repository and GitHub issue/PR text
+  - path: contracts/PROVENANCE.json
+    what: SHA-256 integrity manifest pinning vendored contracts/v1 to pick-your-ai-research@d4bdca479f78439b3b98e7418b37acbaccbaa63c
+  - path: contracts/v1/schemas/component-registry.json
+    what: Canonical registry of 29 component kinds across tiers T0-T6 with cardinality and activation rules
+  - path: contracts/v1/schemas/common.schema.json
+    what: Shared v1 contract primitives (IDs, provenance status, units, money, rule expressions)
+  - path: contracts/v1/schemas/catalog-item.schema.json
+    what: Discriminated catalog item schema covering 29 component spec variants and billing classes
+  - path: contracts/v1/schemas/catalog-snapshot.schema.json
+    what: Immutable catalog snapshot envelope schema
+  - path: contracts/v1/schemas/selection.schema.json
+    what: Typed, version-pinned component selection schema
+  - path: contracts/v1/schemas/build.schema.json
+    what: Immutable revisioned BuildSnapshot schema with locks, selections, links, and objectives
+  - path: contracts/v1/schemas/dependency-graph.schema.json
+    what: Typed bidirectional invalidation dependency graph schema
+  - path: contracts/v1/schemas/ruleset.schema.json
+    what: Declarative compatibility rule DSL schema (applies_when, assert, on_unknown, severity)
+  - path: contracts/v1/schemas/evaluation-report.schema.json
+    what: Per-rule pass/fail/unknown/skipped compatibility evaluation report schema
+  - path: contracts/v1/schemas/resource-estimate.schema.json
+    what: Version-pinned compute capacity and VRAM/throughput estimate schema with confidence and assumptions
+  - path: contracts/v1/schemas/quality-evaluation-run.schema.json
+    what: Measured quality/benchmark evaluation run schema kept separate from compatibility
+  - path: contracts/v1/schemas/pricebook.schema.json
+    what: Sourced metered vendor rate card schema
+  - path: contracts/v1/schemas/cost-estimate.schema.json
+    what: Revision-pinned cost estimate line items, currency, taxes, and coverage schema
+  - path: contracts/v1/schemas/deployment-manifest.schema.json
+    what: Revision-pinned predeployment approvals and evidence manifest schema
+  - path: contracts/v1/schemas/event.schema.json
+    what: Idempotent secret-free integration event schema
+  - path: contracts/v1/baseline/core-ruleset.json
+    what: 45 starter cross-tier compatibility rules evaluated as data by app/canonical.js
+  - path: contracts/v1/baseline/core-dependency-graph.json
+    what: 59 starter cross-tier dependency edges
+  - path: contracts/v1/api/openapi.yaml
+    what: Reference OpenAPI 3.1.0 HTTP resource contract
+  - path: contracts/v1/sql/postgres_reference.sql
+    what: Optional PostgreSQL 15+ immutable-snapshot DDL (ai_builder schema)
+  - path: docs/SYSTEM_ARCHITECTURE.md
+    what: Browser/server/external-service split, spoken-turn pipeline, storage, privacy, and latency benchmarks
+  - path: docs/PICKER_ARCHITECTURE.md
+    what: Decision graph, slot rules, capacity model (capacity.js), and multi-route recommendation architecture
+  - path: docs/INTERACTION_MODEL.md
+    what: Generic schema-driven slot model, hearing layer, 31 generic resolution rules, and conversation loop
+  - path: docs/DATA_SOURCES.md
+    what: Catalog/offer sources, NC-rights switch (rights:"nc"), join keys, KV/placement formulas, and plausibility checks
+  - path: docs/LOAD_MODEL.md
+    what: Multi-model closed-population queueing (load.js), placement bandwidth/link formulas, and engine KV allocation
+  - path: docs/AUDIENCES.md
+    what: Decision-first routing across assistant_app, model_api, hosted_weights, own_device, own_server, rented_gpu, buy_or_colo, hybrid
+  - path: docs/CONTRACT_PROPOSAL_DRAFT.md
+    what: Draft P1-P10 upstream contract proposals for local hardware capacity and artifact records
+  - path: docs/DEPLOYMENT.md
+    what: Production runbook for voicedemo.pickyour.ai (GoDaddy static origin + Cloudflare Access + API Worker)
+  - path: worker/cloudflare.config.ts
+    what: Cloudflare Worker configuration for pickyour-voicedemo-api on voicedemo.pickyour.ai/api/*
+  - path: worker/src/index.js
+    what: Hosted API proxy handler enforcing same-origin, Access JWT, and disabled trace/dictionary writes
+  - path: worker/src/access.js
+    what: Zero-dependency RS256 JWKS verification for Cf-Access-Jwt-Assertion
+  - path: deploy/.htaccess
+    what: GoDaddy Apache security headers, CSP, HTTPS rewrite, and dotfile blocking
+  - path: scripts/check.mjs
+    what: Offline runner for all 24 app/*.check.mjs verification suites
+  - path: scripts/contracts.mjs
+    what: Vendored contracts/v1 SHA-256 verification and upstream sync script
+  - path: scripts/worker.check.mjs
+    what: Offline verification suite for Worker API proxy and RS256 Access JWT checks
+  - path: scripts/build-dist.mjs
+    what: Static GoDaddy dist/ bundle builder excluding private sessions and local dictionaries
+  - path: scripts/hub-stats.py
+    what: DuckDB HTTP-range query reading cfahlgren1/hub-stats parquet snapshots for catalog refreshes
+  - path: app/schema.json
+    what: Declarative decision slots, rule conditions, deployments group, and conversation policies
+  - path: app/catalog.json
+    what: Curated model, quantized artifact, hardware, host, engine, and usage-profile catalog with sources
+  - path: app/dictionary.json
+    what: Reviewed speech-recognition keyterms and heard->meant correction seed
+  - path: app/phrasebook.json
+    what: Templated assistant wording and variants
+  - path: app/knowledge.json
+    what: 80 explainable domain concepts with short/detail/technical levels and dated sources
+  - path: app/canonical.js
+    what: Contract rule evaluator over contracts/v1/baseline/core-ruleset.json
+  - path: app/engine.js
+    what: Generic Jev question builder, speech-act resolution, applyTurn, and narration engine
+  - path: app/estimator.js
+    what: Model placement, KV-cache sizing, and calibrated per-layer decode speed estimator
+  - path: app/hearing.js
+    what: Pure transcript echo-removal and heard->meant dictionary pipeline
+  - path: app/offers.js
+    what: Synchronous offer snapshot loader across app/offers/*.json for non-local routes
+  - path: app/rights.js
+    what: Single NC_ALLOWED gate isolating non-commercial datasets (rights:"nc")
+  - path: app/server.mjs
+    what: Loopback-only local Node server proxying ElevenLabs/TypeSafe keys and writing gitignored sessions
+
+terms:
+  - id: term.voice_builder.build_snapshot
+    label: build snapshot
+    alt_labels: [AI build snapshot]
+    definition: Immutable, revisioned configuration object (BuildSnapshot) holding typed selections, explicit links, objectives, and locks pinning catalog, ruleset, dependency graph, and pricebook revisions; every mutation increments revision and invalidates prior evaluations.
+    upper: upper.Configuration
+    cite: contracts/v1/README.md:13,50
+    not_to_confuse_with: [term.voice_builder.selection]
+  - id: term.voice_builder.selection
+    label: build selection
+    alt_labels: [component selection]
+    definition: Typed, version-pinned entry inside a BuildSnapshot binding id, kind, catalog_item_id, catalog_item_version, role, enabled, and kind-specific settings.
+    upper: upper.Configuration
+    cite: contracts/v1/docs/COMPONENTS.md:41-43
+    not_to_confuse_with: [term.voice_builder.build_snapshot, term.voice_builder.component_kind]
+  - id: term.voice_builder.component_kind
+    label: component kind
+    alt_labels: [contract component kind]
+    definition: One of the 29 canonical component types across tiers T0-T6 (workload through cost_policy) registered in component-registry.json with fixed cardinality and activation rules.
+    upper: upper.Classification
+    cite: contracts/v1/schemas/component-registry.json:3-180
+  - id: term.voice_builder.rule_outcome
+    label: rule outcome
+    alt_labels: [compatibility outcome]
+    definition: Closed four-value compatibility evaluation result (pass, fail, unknown, skipped) produced per rule by core-ruleset.json evaluators; missing or uncalibrated facts evaluate to unknown and are never treated as pass.
+    upper: upper.Status
+    cite: contracts/v1/README.md:28,137
+  - id: term.voice_builder.resource_estimate
+    label: resource estimate
+    alt_labels: [capacity estimate]
+    definition: Version-pinned capacity or placement output (ResourceEstimate) recording estimator_id, confidence (verified, calibrated, estimated, unverified), metric value with explicit unit, and disclosed assumptions.
+    upper: upper.Measurement
+    cite: docs/DATA_SOURCES.md:86
+    not_to_confuse_with: [term.voice_builder.rule_outcome]
+  - id: term.voice_builder.ui_route
+    label: UI route
+    alt_labels: [picker route]
+    definition: Interactive decision path (assistant_app, model_api, hosted_weights, own_device, own_server, rented_gpu, buy_or_colo, hybrid) controlling which decision slots are active while parking inactive route answers without discarding them; distinct from contract deployment_mode.
+    upper: upper.Configuration
+    cite: docs/AUDIENCES.md:30-43
+    not_to_confuse_with: [term.deployment.serving_mode]
+  - id: term.voice_builder.decision_slot
+    label: decision slot
+    alt_labels: [schema slot]
+    definition: Declarative decision unit in app/schema.json combining relevant/required contract expressions, catalog-backed option queries, Jev choice prompt metadata, and UI/voice rendering templates.
+    upper: upper.Configuration
+    cite: docs/INTERACTION_MODEL.md:41-62
+  - id: term.voice_builder.deployment_member
+    label: deployment member
+    alt_labels: [co-resident deployment]
+    definition: Repeatable per-model slot projection (d0, d1, up to 4 models sharing one machine's hardware and host settings) used by load.js to model concurrent multi-model memory, swapping, and bandwidth contention.
+    upper: upper.Configuration
+    cite: docs/LOAD_MODEL.md:10-29
+  - id: term.voice_builder.hearing_layer
+    label: hearing layer
+    alt_labels: [transcript cleaner]
+    definition: Pure deterministic transcript normalization stage (app/hearing.js) that removes assistant playback echo, strips filler words, and applies heard->meant corrections before Jev interpretation.
+    upper: upper.Activity
+    cite: app/hearing.js:1-60
+  - id: term.voice_builder.heard_meant_dictionary
+    label: speech dictionary
+    alt_labels: [heard-meant dictionary, ASR correction seed]
+    definition: Recognizer keyterms hints and heard->meant replacement rules split between the reviewed git-tracked seed (app/dictionary.json) and gitignored machine-local corrections (app/dictionary.local.json).
+    upper: upper.Document
+    cite: app/dictionary.json:2-32
+    not_to_confuse_with: [term.meta.dictionary, term.meta.glossary]
+  - id: term.voice_builder.speech_act
+    label: speech act
+    alt_labels: [turn intent]
+    definition: Jev-scored utterance intent (decide, ask, compare, navigate, social, other) used by generic resolution rules to prevent questions or comparisons from mutating build selections.
+    upper: upper.Classification
+    cite: docs/INTERACTION_MODEL.md:86
+  - id: term.voice_builder.session_recording
+    label: session recording
+    alt_labels: [turn trace]
+    definition: Gitignored local JSONL log (app/sessions/<id>.jsonl) capturing per-turn transcript text, Jev answers, latency timings, and before/after build state for offline replay evaluation; disabled on hosted deployments.
+    upper: upper.Evidence
+    cite: docs/SYSTEM_ARCHITECTURE.md:105-113
+  - id: term.voice_builder.decode_efficiency
+    label: decode efficiency
+    alt_labels: [bandwidth efficiency factor]
+    definition: Dimensionless fraction (0-1) of vendor-stated peak memory bandwidth achieved by an inference engine on a hardware class during autoregressive decode, calibrated from held-out benchmarks.
+    unit: ratio
+    upper: upper.Measurement
+    cite: docs/LOAD_MODEL.md:128-135
+  - id: term.voice_builder.moe_layer_overhead_us
+    label: MoE layer overhead
+    alt_labels: [moeLayerUs]
+    definition: Calibrated per-layer routing and kernel dispatch latency in microseconds (moeLayerUs) multiplied by MoE block count (moeBlocks) per decode step in app/estimator.js (superseding the older flat moeStepMs description in docs/DATA_SOURCES.md:109).
+    unit: us/layer
+    upper: upper.Measurement
+    cite: app/estimator.js:560-600
+  - id: term.voice_builder.headroom_reserve
+    label: headroom reserve
+    alt_labels: [memory headroom]
+    definition: Memory and thread reservation withheld from model placement so the host remains usable for other apps; toggled via the reserve boolean slot (app/schema.json:3617-3622) applying a catalog-assumed reserveGb, with numeric GB settings proposed in docs/CONTRACT_PROPOSAL_DRAFT.md:20,34.
+    upper: upper.Scope
+    cite: app/schema.json:3617-3622
+  - id: term.voice_builder.kv_cache_quantization
+    label: KV cache quantization
+    alt_labels: [kvCache dtype]
+    definition: Engine-documented numeric representation for stored KV-cache tensors (f16, fp8, q8_0, q4_0) and any unquantized prefix rules, determining cache memory and decode bandwidth reads.
+    upper: upper.Configuration
+    cite: docs/DATA_SOURCES.md:111
+    not_to_confuse_with: [term.precision.weight, term.memory.kv_cache_bytes]
+  - id: term.voice_builder.route_offer
+    label: route offer
+    alt_labels: [shopping offer record]
+    definition: Dated demo-only shopping record (app/offers/*.json) for non-local routes carrying source URL, checked_at date, and evidence status (sourced, inferred, unknown, vendor_states, community).
+    upper: upper.Offering
+    cite: app/offers.js:1-11
+  - id: term.voice_builder.non_commercial_rights_flag
+    label: non-commercial rights flag
+    alt_labels: [NC data flag]
+    definition: Record-level rights:"nc" license gate enforced by app/rights.js (NC_ALLOWED) keeping CC-BY-NC-4.0 / CC-BY-NC-SA-4.0 records isolatable and visibly labelled.
+    upper: upper.Rule
+    cite: app/rights.js:1-9
+  - id: term.voice_builder.access_jwt_gate
+    label: Access JWT gate
+    alt_labels: [Cloudflare Access verification]
+    definition: Fail-closed Worker authentication check (worker/src/access.js) verifying Cf-Access-Jwt-Assertion RS256 JWKS signatures alongside same-origin checks before proxying paid ElevenLabs or TypeSafe Jev calls.
+    upper: upper.Rule
+    cite: worker/src/access.js:71-182
+  - id: term.voice_builder.provenance_manifest
+    label: contract provenance manifest
+    alt_labels: [PROVENANCE.json]
+    definition: SHA-256 integrity manifest (contracts/PROVENANCE.json) pinning contracts/v1 byte-identically to Pick-Your-AI/pick-your-ai-research@d4bdca479f78439b3b98e7418b37acbaccbaa63c.
+    upper: upper.Document
+    cite: contracts/PROVENANCE.json:1-7
+
+roadmap:
+  - milestone: M1 — Vocabulary Foundation & KB Handback (INDEX.md, GLOSSARY.md, ROADMAP.md, llms.txt, AGENTS.md, CODEOWNERS)
+    status: in_progress
+    target: KB v0.1
+    cite: ROADMAP.md
+  - milestone: M2 — Prototype UX Redesign & Performance Pass
+    status: in_progress
+    target: Prototype v0.2
+    cite: https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/pull/8
+  - milestone: M3 — Voice Builder Catalog Alignment to Shared v1 Contract
+    status: in_progress
+    target: Contract v1.0
+    cite: https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/pull/2
+  - milestone: M4 — Hosted voicedemo.pickyour.ai Worker & Cloudflare Access Rollout
+    status: planned
+    target: Hosted Demo
+    cite: https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/issues/5
+  - milestone: M5 — Contract Extensions & Frozen Dictionary Promotion
+    status: planned
+    target: KB v1.0
+    cite: docs/CONTRACT_PROPOSAL_DRAFT.md
+
+freeze_request: []
+
+codeowners:
+  - "@Pick-Your-AI/lead-maintainers-voice-builder"
+
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+    - .github/workflows/pullfrog.yml
+    - app/hearing.js
+    - app/engine.js
+    - worker/src/index.js
+    - app/server.mjs
+    - scripts/hub-stats.py
+  inoculation_adopted: true
+  fixture_candidates:
+    - app/sessions/*.jsonl
+    - app/dictionary.local.json
+    - app/offers/*.json
+    - app/catalog.json
+    - app/knowledge.json
+    - GitHub issues and PRs read by Pullfrog
+
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: true
+  inoculation_adopted: true
+
+notes: >-
+  Paired open PR in Pick-Your-AI/pick-your-ai-voice-builder:
+  https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/pull/14 .
+  Note that main in Pick-Your-AI/pick-your-ai-voice-builder has progressed beyond
+  the earlier 3-file placeholder snapshot (Knowledge-Base#5#issuecomment-7499807866)
+  and now includes vendored contracts/v1/, docs/, worker/, deploy/, scripts/,
+  .github/workflows/, and app/. GLOSSARY.md also maps 34 canonical Knowledge-Base
+  term.* concepts (context, model, precision, memory, compute, engine, deployment,
+  cost, meta) alongside the 20 term.voice_builder.* entries above. Lead review
+  (@Pick-Your-AI/lead-maintainers-voice-builder) is requested before setting
+  handback: ready and populating freeze_request (#12).
