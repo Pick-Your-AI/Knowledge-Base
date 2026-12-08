@@ -26,6 +26,10 @@ index:
     what: Contributor/agent invariants, verification commands, privacy rules, and prompt-injection inoculation
   - path: .github/CODEOWNERS
     what: Scoped review ownership for vocabulary and governance files (@Pick-Your-AI/lead-maintainers-voice-builder)
+  - path: .github/workflows/ci.yml
+    what: Required PR and main CI checks (lint, format, contracts verify, offline checks, dist/worker build)
+  - path: .github/workflows/pullfrog.yml
+    what: Pullfrog automated PR/issue review workflow reading repository and GitHub issue/PR text
   - path: contracts/PROVENANCE.json
     what: SHA-256 integrity manifest pinning vendored contracts/v1 to pick-your-ai-research@d4bdca479f78439b3b98e7418b37acbaccbaa63c
   - path: contracts/v1/schemas/component-registry.json
@@ -98,6 +102,8 @@ index:
     what: Offline verification suite for Worker API proxy and RS256 Access JWT checks
   - path: scripts/build-dist.mjs
     what: Static GoDaddy dist/ bundle builder excluding private sessions and local dictionaries
+  - path: scripts/hub-stats.py
+    what: DuckDB HTTP-range query reading cfahlgren1/hub-stats parquet snapshots for catalog refreshes
   - path: app/schema.json
     what: Declarative decision slots, rule conditions, deployments group, and conversation policies
   - path: app/catalog.json
@@ -110,6 +116,10 @@ index:
     what: 80 explainable domain concepts with short/detail/technical levels and dated sources
   - path: app/canonical.js
     what: Contract rule evaluator over contracts/v1/baseline/core-ruleset.json
+  - path: app/engine.js
+    what: Generic Jev question builder, speech-act resolution, applyTurn, and narration engine
+  - path: app/estimator.js
+    what: Model placement, KV-cache sizing, and calibrated per-layer decode speed estimator
   - path: app/hearing.js
     what: Pure transcript echo-removal and heard->meant dictionary pipeline
   - path: app/offers.js
@@ -125,14 +135,14 @@ terms:
     alt_labels: [AI build snapshot]
     definition: Immutable, revisioned configuration object (BuildSnapshot) holding typed selections, explicit links, objectives, and locks pinning catalog, ruleset, dependency graph, and pricebook revisions; every mutation increments revision and invalidates prior evaluations.
     upper: upper.Configuration
-    cite: contracts/v1/schemas/build.schema.json:1-4
+    cite: contracts/v1/README.md:13,50
     not_to_confuse_with: [term.voice_builder.selection]
   - id: term.voice_builder.selection
     label: build selection
     alt_labels: [component selection]
     definition: Typed, version-pinned entry inside a BuildSnapshot binding id, kind, catalog_item_id, catalog_item_version, role, enabled, and kind-specific settings.
     upper: upper.Configuration
-    cite: contracts/v1/schemas/selection.schema.json:1-4
+    cite: contracts/v1/docs/COMPONENTS.md:41-43
     not_to_confuse_with: [term.voice_builder.build_snapshot, term.voice_builder.component_kind]
   - id: term.voice_builder.component_kind
     label: component kind
@@ -151,7 +161,7 @@ terms:
     alt_labels: [capacity estimate]
     definition: Version-pinned capacity or placement output (ResourceEstimate) recording estimator_id, confidence (verified, calibrated, estimated, unverified), metric value with explicit unit, and disclosed assumptions.
     upper: upper.Measurement
-    cite: contracts/v1/schemas/resource-estimate.schema.json:2
+    cite: docs/DATA_SOURCES.md:86
     not_to_confuse_with: [term.voice_builder.rule_outcome]
   - id: term.voice_builder.ui_route
     label: UI route
@@ -183,7 +193,7 @@ terms:
     alt_labels: [heard-meant dictionary, ASR correction seed]
     definition: Recognizer keyterms hints and heard->meant replacement rules split between the reviewed git-tracked seed (app/dictionary.json) and gitignored machine-local corrections (app/dictionary.local.json).
     upper: upper.Document
-    cite: app/dictionary.json:1-33
+    cite: app/dictionary.json:2-32
     not_to_confuse_with: [term.meta.dictionary, term.meta.glossary]
   - id: term.voice_builder.speech_act
     label: speech act
@@ -204,20 +214,19 @@ terms:
     unit: ratio
     upper: upper.Measurement
     cite: docs/LOAD_MODEL.md:128-135
-  - id: term.voice_builder.moe_step_overhead_ms
-    label: MoE step overhead
-    alt_labels: [moeStepMs]
-    definition: Fixed per-token routing and kernel dispatch latency in milliseconds added per decode step for mixture-of-experts models on a given engine class.
-    unit: ms/token
+  - id: term.voice_builder.moe_layer_overhead_us
+    label: MoE layer overhead
+    alt_labels: [moeLayerUs]
+    definition: Calibrated per-layer routing and kernel dispatch latency in microseconds (moeLayerUs) multiplied by MoE block count (moeBlocks) per decode step in app/estimator.js (superseding the older flat moeStepMs description in docs/DATA_SOURCES.md:109).
+    unit: us/layer
     upper: upper.Measurement
-    cite: docs/DATA_SOURCES.md:109
+    cite: app/estimator.js:560-600
   - id: term.voice_builder.headroom_reserve
     label: headroom reserve
     alt_labels: [memory headroom]
-    definition: Explicit GPU/unified memory, system RAM, and CPU thread reservation withheld from model placement so the user's host remains usable for other applications.
-    unit: GB
+    definition: Memory and thread reservation withheld from model placement so the host remains usable for other apps; toggled via the reserve boolean slot (app/schema.json:3617-3622) applying a catalog-assumed reserveGb, with numeric GB settings proposed in docs/CONTRACT_PROPOSAL_DRAFT.md:20,34.
     upper: upper.Scope
-    cite: docs/DATA_SOURCES.md:113-115
+    cite: app/schema.json:3617-3622
   - id: term.voice_builder.kv_cache_quantization
     label: KV cache quantization
     alt_labels: [kvCache dtype]
