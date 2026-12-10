@@ -7,4 +7,6 @@
 
 Add a document by adding a line to `manifest.py`. Don't edit the copies by hand: change the original, then rebuild.
 
+Nothing rebuilds the copies automatically, and no check compares them with their originals. When an original changes, its copy goes out of date until someone reruns `build.py` and commits the result. Each copy names the version it came from.
+
 The files in `brand/` come unchanged from [brand kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit) v1.0.1.
