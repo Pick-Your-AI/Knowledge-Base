@@ -1,0 +1,129 @@
+# Pick Your AI — Discord team access flow
+
+Download: [PDF](Pick-Your-AI-Discord-Team-Access-Flow.pdf) · [Word](Pick-Your-AI-Discord-Team-Access-Flow.docx) · [web page](Pick-Your-AI-Discord-Team-Access-Flow.html) (download and open in a browser)
+
+How to join Pick Your AI, get onto a team, take on more, and step back, all through our Discord bot.
+
+## The whole journey
+
+Anyone in the organization can follow a team's channel right away. Contributing takes two approvals: an owner lets you into our GitHub organization, then the team votes you in. Every approval or decline needs a written reason.
+
+```mermaid
+%% alt: Flowchart from joining Discord, through owner approval and the GitHub invitation, to following a team, or asking to join and being voted in
+flowchart TD
+  A["Join our Discord"] --> B["Run /join-org"]
+  B --> C{{"Owner approves?"}}
+  C -- No --> X["You get a DM<br/>with the reason"]
+  C -- Yes --> D["Accept the<br/>GitHub invitation"]
+  D --> E["Open #35;opt-in-channels"]
+  E -- Follow --> F["Read and chat<br/>right away"]
+  E -- Ask to join --> G{{"Team votes yes?"}}
+  G -- Yes --> H["You're a contributor"]
+  G -- No --> X
+  H -- Volunteer --> I{{"Each level above<br/>approves?"}}
+  I -- Yes --> J["You're a maintainer<br/>or lead"]
+  I -- No --> X
+```
+
+## Four levels
+
+| Level | What you do | How you get there |
+|----|----|----|
+| Follower | Read and chat in a team's channel | Pick it yourself |
+| Contributor | Work on issues and pull requests | The team votes |
+| Maintainer | Review and merge pull requests, triage issues | Each level above approves |
+| Lead | Set the team's direction and roadmap | Each level above approves |
+
+Following never changes anything on GitHub, and you don't need to follow a team before asking to join it.
+
+## Joining the organization
+
+1. Run `/join-org` in our Discord and select **Sign in with GitHub**.
+2. In the browser, check that both accounts are yours, then enter the code from Discord. Never enter a code someone else sent you.
+3. Back in Discord, select **Continue**. Your request goes to the organization owners.
+4. If an owner approves, accept the [GitHub invitation](https://github.com/orgs/Pick-Your-AI/invitation) within seven days.
+
+Your Discord roles arrive by themselves after that. Already in the organization? The same command links your accounts. If you're declined, you can ask again after 24 hours.
+
+## Joining a team
+
+In `#opt-in-channels`, choose **Ask to join a team**. That team's leads and maintainers vote.
+
+- **Approved:** once more than half say yes.
+- **Declined:** once a majority is no longer possible.
+- **No decision in three days:** the request goes to the owners.
+- **No leads or maintainers:** the area's leads vote. If there are none, the owners decide.
+
+Owners can settle a request at any time, and they're alerted to every decline. You get a DM with the result and the reasons, but not who voted which way.
+
+## Volunteering to maintain or lead
+
+Choose **Volunteer to maintain or lead** and say why you'd be a good fit. Your request moves up one level at a time, with the owners last. For example:
+
+| Role | Who approves, in order |
+|----|----|
+| Android maintainer | Android leads, Mobile Apps leads, owners |
+| Android lead | Mobile Apps leads, owners |
+| Mobile Apps lead | Owners |
+
+- A decline at any level ends the request.
+- A level with no leads is skipped.
+- After three days without a decision, the request goes straight to the owners.
+- One owner can settle it at any level.
+
+## Leaving or stepping down
+
+Run `/leave`, pick a role, team or channel, and confirm. It takes effect right away.
+
+Stepping down moves you one level: lead to maintainer, or maintainer to contributor. The bot then asks the team for volunteers, without saying who left.
+
+## If you go quiet
+
+Activity on our GitHub or in our Discord keeps you active. Discord activity means posting a message or using a voice channel. The bot records who and when, never what was said.
+
+```mermaid
+%% alt: Flowchart of inactivity: check-in at 30 days, down one level at 60, down another at 90, and an owner decides on removal at 120
+flowchart TD
+  A["30 days quiet<br/>Friendly check-in"] --> B["60 days<br/>Down one level"]
+  B --> C["90 days<br/>Down another level"]
+  C --> D{{"120 days<br/>Owner approves removal?"}}
+  D -- Yes --> E["Removed from<br/>the organization"]
+  D -- No --> F["You stay"]
+```
+
+- You get a warning seven days before each change. Select **I'm still here** to reset the clock.
+- Coming back doesn't restore a level you lost. Ask to join or volunteer again.
+- Owners are exempt, and they can exempt others.
+
+## Messages from the bot
+
+The bot guides you one step at a time, with a DM when you reach each one. Use `/tips off` to stop the tips. Inactivity warnings still come.
+
+| Command | What it does |
+|----|----|
+| `/join-org` | Join the organization or link your accounts |
+| `/leave` | Step down, leave a team or unfollow a channel |
+| `/meetings` | See the next meeting and set your reminders |
+| `/profile edit` | Fill in your profile for our team page |
+| `/tips off` | Stop the tips; `/tips on` brings them back |
+
+## Your @pickyour.ai mailbox
+
+Anyone on a team can ask for a mailbox with `/mail-request`. The team's leads and maintainers vote first, then an owner approves.
+
+| Command | What it does |
+|----|----|
+| `/mail-request` | Ask for a mailbox |
+| `/mail-forward` | Send a copy of your mail to another address |
+| `/mail-reset` | Get a temporary password, once a day |
+| `/mail-recovery` | Set a recovery address |
+| `/mail-address show` | Check which mailbox is yours |
+| `/mail-name` | Ask to change your display name |
+
+Leaving the organization turns the mailbox off.
+
+## What stays private
+
+Votes, reasons and requests stay in Discord and the bot's private storage, never in a public repository. See the [bot's privacy policy](https://pickyour.ai/legal#discord-bot-privacy).
+
+*Based on the bot's documentation as of December 10, 2026.*
