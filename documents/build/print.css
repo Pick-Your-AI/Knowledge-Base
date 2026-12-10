@@ -1,0 +1,5 @@
+@page{size:Letter;margin:16mm 16mm 18mm;@bottom-left{content:"Pick Your AI — TITLE";font:10px sans-serif;color:#52716e}@bottom-right{content:counter(page);font:10px sans-serif;color:#52716e}}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{background:#ffffff;font-size:13px}.wrap{padding:0;max-width:none}header{padding:26px 28px 30px;border-radius:12px}header h1{margin-top:26px;font-size:34px}nav{display:none}.cols{display:block;padding:24px 0}main{max-width:none}
+h2{font-size:22px;margin-top:30px}h3{font-size:17px;margin-top:22px}h4,h5{font-size:14px}h2,h3,h4,thead{break-after:avoid}tr,blockquote{break-inside:avoid}
+table{font-size:11px}th{font-size:11px}th,td{min-width:0;padding:7px 10px 7px 0;overflow-wrap:anywhere}.scroll{overflow:visible}pre{white-space:pre-wrap;font-size:10.5px;overflow-wrap:anywhere}pre code{overflow-wrap:anywhere}footer{font-size:11px;break-inside:avoid}
