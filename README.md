@@ -26,4 +26,8 @@
 
 ## Guides
 
-- [Best practices](best-practices/README.md): how we work together on GitHub. Also available as PDF, Word and a web page.
+Each guide is also available as PDF, Word and a web page.
+
+- [Best practices](best-practices/README.md): for everyone.
+- [Maintainer guide](best-practices/maintainers.md): for people who review and merge.
+- [Lead guide](best-practices/leads.md): for people who run a team.
