@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Applications-Discovery-Log-Template.pdf) · [Word](Pick-Your-AI-Applications-Discovery-Log-Template.docx) · [web page](Pick-Your-AI-Applications-Discovery-Log-Template.html) (download and open in a browser)
 
+*From pick-your-ai-applications. Original title: APP-C[category] — Bounded discovery campaign log*
+
 **Template only / not a candidate census or completed review.** Method: [APP-F04.02 playbook](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/DISCOVERY_PLAYBOOK.md). Product and publication counts do not change by filling in this file. Use real dates only for completed work.
 
 ## User decision and search frame

@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Research-Glossary.pdf) · [Word](Pick-Your-AI-Research-Glossary.docx) · [web page](Pick-Your-AI-Research-Glossary.html) (download and open in a browser)
 
+*From pick-your-ai-research.*
+
 Use the concept ID when a label can have multiple meanings. The dictionary records each published ID’s status. The tables below map research usage to existing dictionary concepts and proposals for lead review. [Definition sources](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/INDEX.md) · [Organization dictionary](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/dictionary)
 
 For context fit, a selection with a 6,000-token input allowance and a 2,000-token output reservation requests 8,000 tokens in total. Compare the total to a documented combined window. An endpoint with separate input and output limits requires separate checks. The v1 field named `requested_context_tokens` stores the 6,000 in this example. [Field definitions](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/research/T1-model-selection/context-window.md)

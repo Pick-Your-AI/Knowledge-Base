@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Applications-Research-Workflow.pdf) · [Word](Pick-Your-AI-Applications-Research-Workflow.docx) · [web page](Pick-Your-AI-Applications-Research-Workflow.html) (download and open in a browser)
 
+*From pick-your-ai-applications.*
+
 ## 1. Scope a real user decision
 
 Read the assigned issue, taxonomy inclusion/exclusion, overlap ownership and canonical source policies. Separate application, product family, feature, edition/plan, release, provider/operator and implementation component. A suite can have multiple application experiences; a branded feature is not automatically a standalone app. Document identity reasoning rather than maximizing counts.

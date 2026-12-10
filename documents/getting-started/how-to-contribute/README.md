@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-How-To-Contribute.pdf) · [Word](Pick-Your-AI-How-To-Contribute.docx) · [web page](Pick-Your-AI-How-To-Contribute.html) (download and open in a browser)
 
+*From Knowledge-Base.*
+
 > Status as of 2026-12-04 (code checked) · Sources: org-github-profile, pick-your-ai-leaderboard, pick-your-ai-education, pick-your-ai-volunteers, Dec 1 all-hands · Visibility: private-derived
 
 ## A plain path for newcomers

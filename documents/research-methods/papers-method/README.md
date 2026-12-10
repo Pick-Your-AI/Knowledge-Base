@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Papers-Research-Method.pdf) · [Word](Pick-Your-AI-Papers-Research-Method.docx) · [web page](Pick-Your-AI-Papers-Research-Method.html) (download and open in a browser)
 
+*From pick-your-ai-papers. Original title: Scholarly research method*
+
 This method adapts the organization's [research method](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/RESEARCH_METHOD.md), [submission workflow](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/RESEARCH_WORKFLOW.md), and [accepted source policy](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/research/T0-configuration/catalog-data-sources.md). It defines the papers repository's proposed intake. It does not alter the upstream frozen builder contract or confer scientific acceptance.
 
 ## Define the question before collecting records

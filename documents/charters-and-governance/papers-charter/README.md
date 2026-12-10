@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Papers-Charter.pdf) · [Word](Pick-Your-AI-Papers-Charter.docx) · [web page](Pick-Your-AI-Papers-Charter.html) (download and open in a browser)
 
+*From pick-your-ai-papers. Original title: Charter*
+
 ## Mission and audience
 
 Build the research and delivery foundation for a maintainable, source-linked directory of AI scholarly work. Readers should be able to discover a work, identify the exact version behind an assertion, understand the limits of that assertion, trace its related artifacts, and see later corrections and independent scrutiny.

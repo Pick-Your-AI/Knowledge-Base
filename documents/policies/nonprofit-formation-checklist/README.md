@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Formation-And-Governance-Prerequisites.pdf) · [Word](Pick-Your-AI-Formation-And-Governance-Prerequisites.docx) · [web page](Pick-Your-AI-Formation-And-Governance-Prerequisites.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability.*
+
 **Generic research checklist — jurisdiction Unknown.** Prepared on **2026-10-19 UTC** for [E01-05 / #15](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/15), under [E01 / #2](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/2). Independent findings acceptance and canonical delivery are pending. No jurisdiction, legal structure, director, officer, registered agent, governing document or filing is selected or adopted by this checklist.
 
 **Recommended disposition:** retain this as the requested generic formation checklist, complete its state worksheet only when the relevant jurisdiction facts are evidenced, and obtain independent acceptance of the actual research. The available evidence does not support a state-specific filing recommendation. Public research, source review and already authorized project engineering can continue while these organizational facts remain unresolved.

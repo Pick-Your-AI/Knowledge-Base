@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Datasets-Work-Package-Acceptance-Template.pdf) · [Word](Pick-Your-AI-Datasets-Work-Package-Acceptance-Template.docx) · [web page](Pick-Your-AI-Datasets-Work-Package-Acceptance-Template.html) (download and open in a browser)
 
+*From pick-your-ai-datasets. Original title: Work package acceptance record*
+
 - **Work package:** `DATA-NN.NN` and the issue link
 - **Pull requests:**
 - **Acceptance criteria:** for each criterion, met or not met, with evidence links

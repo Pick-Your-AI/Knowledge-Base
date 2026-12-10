@@ -1,6 +1,8 @@
-# Security policy
+# Security policy — organization files
 
-Download: [PDF](Pick-Your-AI-Security-Policy.pdf) · [Word](Pick-Your-AI-Security-Policy.docx) · [web page](Pick-Your-AI-Security-Policy.html) (download and open in a browser)
+Download: [PDF](Pick-Your-AI-Security-Policy-Organization-Files.pdf) · [Word](Pick-Your-AI-Security-Policy-Organization-Files.docx) · [web page](Pick-Your-AI-Security-Policy-Organization-Files.html) (download and open in a browser)
+
+*From .github. Original title: Security policy — Pick Your AI organization files*
 
 This repository maintains shared contribution guidance, governance files, and automation. A vulnerability here can affect multiple Pick-Your-AI repositories. Each affected repository's own security policy and evidence requirements still apply.
 

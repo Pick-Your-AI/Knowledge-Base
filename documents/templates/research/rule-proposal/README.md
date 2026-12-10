@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Research-Rule-Proposal-Template.pdf) · [Word](Pick-Your-AI-Research-Rule-Proposal-Template.docx) · [web page](Pick-Your-AI-Research-Rule-Proposal-Template.html) (download and open in a browser)
 
+*From pick-your-ai-research. Original title: Proposed compatibility rule*
+
 Issue: #NUMBER · Contract review: #40 · Status: proposed
 
 - Participating kinds, roles, and JSON pointers:

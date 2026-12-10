@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Voice-Builder-Glossary.pdf) · [Word](Pick-Your-AI-Voice-Builder-Glossary.docx) · [web page](Pick-Your-AI-Voice-Builder-Glossary.html) (download and open in a browser)
 
+*From pick-your-ai-voice-builder. Original title: Domain Glossary — pick-your-ai-voice-builder*
+
 **Status:** `draft` (repo-local glossary aligned to `Pick-Your-AI/Knowledge-Base` pinned commit `2927363c509d91bd800086ca124be5f181ae9a02`).
 
 Terms below are grounded in `contracts/v1/`, `docs/`, `worker/`, and `app/`. Canonical definitions from `Pick-Your-AI/Knowledge-Base` (`dictionary/terms.json`) are reused wherever the meaning matches; repo-specific terms use `term.voice_builder.*` IDs attached to `upper.*` classes from `dictionary/upper.json`.

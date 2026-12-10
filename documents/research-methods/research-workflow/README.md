@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Research-Submissions.pdf) · [Word](Pick-Your-AI-Research-Submissions.docx) · [web page](Pick-Your-AI-Research-Submissions.html) (download and open in a browser)
 
+*From pick-your-ai-research.*
+
 ## Start with your issue
 
 1. Read the issue's user decision and deliverable path. Use [the mapping](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/CONTRACT_MAPPING.md) to find your canonical kinds and schemas.

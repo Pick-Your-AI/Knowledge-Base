@@ -8,7 +8,7 @@ Branded copies of Pick Your AI's standard documents. Each original stays in its 
 | --- | --- | --- |
 | Contributing | [Read](community/contributing/README.md) · [PDF](community/contributing/Pick-Your-AI-Contributing.pdf) · [Word](community/contributing/Pick-Your-AI-Contributing.docx) · [Web page](community/contributing/Pick-Your-AI-Contributing.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md) |
 | Code of Conduct | [Read](community/code-of-conduct/README.md) · [PDF](community/code-of-conduct/Pick-Your-AI-Code-Of-Conduct.pdf) · [Word](community/code-of-conduct/Pick-Your-AI-Code-Of-Conduct.docx) · [Web page](community/code-of-conduct/Pick-Your-AI-Code-Of-Conduct.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/CODE_OF_CONDUCT.md) |
-| Security policy | [Read](community/security-policy/README.md) · [PDF](community/security-policy/Pick-Your-AI-Security-Policy.pdf) · [Word](community/security-policy/Pick-Your-AI-Security-Policy.docx) · [Web page](community/security-policy/Pick-Your-AI-Security-Policy.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/SECURITY.md) |
+| Security policy — organization files | [Read](community/security-policy/README.md) · [PDF](community/security-policy/Pick-Your-AI-Security-Policy-Organization-Files.pdf) · [Word](community/security-policy/Pick-Your-AI-Security-Policy-Organization-Files.docx) · [Web page](community/security-policy/Pick-Your-AI-Security-Policy-Organization-Files.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/SECURITY.md) |
 | Support and decisions | [Read](community/support/README.md) · [PDF](community/support/Pick-Your-AI-Support-And-Decisions.pdf) · [Word](community/support/Pick-Your-AI-Support-And-Decisions.docx) · [Web page](community/support/Pick-Your-AI-Support-And-Decisions.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/SUPPORT.md) |
 | Escalation and current responsibility | [Read](community/escalation/README.md) · [PDF](community/escalation/Pick-Your-AI-Escalation-And-Current-Responsibility.pdf) · [Word](community/escalation/Pick-Your-AI-Escalation-And-Current-Responsibility.docx) · [Web page](community/escalation/Pick-Your-AI-Escalation-And-Current-Responsibility.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/docs/governance/ESCALATION.md) |
 | Organization naming register | [Read](community/naming-register/README.md) · [PDF](community/naming-register/Pick-Your-AI-Organization-Naming-Register.pdf) · [Word](community/naming-register/Pick-Your-AI-Organization-Naming-Register.docx) · [Web page](community/naming-register/Pick-Your-AI-Organization-Naming-Register.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/docs/NAMING.md) |
@@ -165,7 +165,7 @@ Branded copies of Pick Your AI's standard documents. Each original stays in its 
 
 | Document | Formats | Original |
 | --- | --- | --- |
-| Cloud agents roadmap | [Read](roadmaps/cloud-agents/README.md) · [PDF](roadmaps/cloud-agents/Pick-Your-AI-Cloud-Agents-Roadmap.pdf) · [Word](roadmaps/cloud-agents/Pick-Your-AI-Cloud-Agents-Roadmap.docx) · [Web page](roadmaps/cloud-agents/Pick-Your-AI-Cloud-Agents-Roadmap.html) | [pick-your-ai-cloud-agents](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/blob/main/ROADMAP.md) |
+| Cloud agents vocabulary roadmap | [Read](roadmaps/cloud-agents/README.md) · [PDF](roadmaps/cloud-agents/Pick-Your-AI-Cloud-Agents-Vocabulary-Roadmap.pdf) · [Word](roadmaps/cloud-agents/Pick-Your-AI-Cloud-Agents-Vocabulary-Roadmap.docx) · [Web page](roadmaps/cloud-agents/Pick-Your-AI-Cloud-Agents-Vocabulary-Roadmap.html) | [pick-your-ai-cloud-agents](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/blob/main/ROADMAP.md) |
 
 ## Glossaries
 
@@ -189,7 +189,7 @@ Branded copies of Pick Your AI's standard documents. Each original stays in its 
 
 | Document | Formats | Original |
 | --- | --- | --- |
-| Hardware roadmap | [Read](roadmaps/hardware/README.md) · [PDF](roadmaps/hardware/Pick-Your-AI-Hardware-Roadmap.pdf) · [Word](roadmaps/hardware/Pick-Your-AI-Hardware-Roadmap.docx) · [Web page](roadmaps/hardware/Pick-Your-AI-Hardware-Roadmap.html) | [pick-your-ai-hardware](https://github.com/Pick-Your-AI/pick-your-ai-hardware/blob/main/ROADMAP.md) |
+| Hardware vocabulary roadmap | [Read](roadmaps/hardware/README.md) · [PDF](roadmaps/hardware/Pick-Your-AI-Hardware-Vocabulary-Roadmap.pdf) · [Word](roadmaps/hardware/Pick-Your-AI-Hardware-Vocabulary-Roadmap.docx) · [Web page](roadmaps/hardware/Pick-Your-AI-Hardware-Vocabulary-Roadmap.html) | [pick-your-ai-hardware](https://github.com/Pick-Your-AI/pick-your-ai-hardware/blob/main/ROADMAP.md) |
 
 ## Glossaries
 

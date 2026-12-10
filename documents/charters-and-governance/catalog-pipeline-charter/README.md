@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Catalog-Pipeline-Charter.pdf) · [Word](Pick-Your-AI-Catalog-Pipeline-Charter.docx) · [web page](Pick-Your-AI-Catalog-Pipeline-Charter.html) (download and open in a browser)
 
+*From pick-your-ai-catalog-pipeline.*
+
 ## Mission
 
 Provide a shared, auditable path from permitted AI research inputs to normalized, evidence-linked, reviewed and reproducible catalog releases for Pick Your AI consumers. The implementation supports the organization-wide research ecosystem rather than treating language-model listings as its permanent scope.

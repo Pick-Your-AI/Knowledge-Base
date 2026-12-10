@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Public-Benefit-Observation-Template.pdf) · [Word](Pick-Your-AI-Sustainability-Public-Benefit-Observation-Template.docx) · [web page](Pick-Your-AI-Sustainability-Public-Benefit-Observation-Template.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Public-benefit observation record*
+
 Use with the [measurement plan](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding/public-benefit-measurement-plan.md). This is a blank **public-safe summary template**, not a participant form or an approved study. Leave unobserved values **Unknown**, not zero. Store any approved private evidence only in its real authorized system; do not add participant rows, consent, linkage, private URLs or identifying hashes here.
 
 ## Scope frozen before collection

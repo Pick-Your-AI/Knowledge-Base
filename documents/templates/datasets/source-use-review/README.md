@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Datasets-Source-Use-Review-Template.pdf) · [Word](Pick-Your-AI-Datasets-Source-Use-Review-Template.docx) · [web page](Pick-Your-AI-Datasets-Source-Use-Review-Template.html) (download and open in a browser)
 
+*From pick-your-ai-datasets. Original title: Source-use review (unaccepted template)*
+
 Copy this template into a Markdown research note. Replace placeholders only with
 observed public metadata; never include credentials, signed URLs, private contacts
 or dataset contents. A blank or unknown field does not grant permission. This

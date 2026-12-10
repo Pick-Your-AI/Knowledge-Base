@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Cloud-Agents-Glossary.pdf) · [Word](Pick-Your-AI-Cloud-Agents-Glossary.docx) · [web page](Pick-Your-AI-Cloud-Agents-Glossary.html) (download and open in a browser)
 
+*From pick-your-ai-cloud-agents.*
+
 Draft mapping for [#14](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/14), grounded in the [index](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/blob/main/INDEX.md). The shared definitions below are reused verbatim from [Knowledge-Base terms at 2927363](https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363/dictionary/terms.json); upper IDs come from its [upper ontology](https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363/dictionary/upper.json). An existing frozen concept does not freeze this handback or establish its operational adoption.
 
 ## Shared documentation concepts

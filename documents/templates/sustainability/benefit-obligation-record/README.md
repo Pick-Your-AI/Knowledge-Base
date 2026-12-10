@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Benefit-Obligation-Record-Template.pdf) · [Word](Pick-Your-AI-Sustainability-Benefit-Obligation-Record-Template.docx) · [web page](Pick-Your-AI-Sustainability-Benefit-Obligation-Record-Template.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Benefit and obligation operating record*
+
 Use the [operating procedure](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/operations-and-reporting.md), [authorization record](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/application-approval.md) and [financial-control record](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/financial-control-record.md). **Blank record: Draft; no actual benefit, obligation, appointment or action is established.** Unknown is not zero. Fill Not applicable only with a reason.
 
 This is a public-safe field design. Complete real private evidence only in the verified custodian's authorized system. A public copy includes permitted metadata and safe opaque references, never private agreements, banking, donor data, credentials or access-bearing evidence links.

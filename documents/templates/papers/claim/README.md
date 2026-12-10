@@ -2,8 +2,10 @@
 
 Download: [PDF](Pick-Your-AI-Papers-Claim-Template.pdf) · [Word](Pick-Your-AI-Papers-Claim-Template.docx) · [web page](Pick-Your-AI-Papers-Claim-Template.html) (download and open in a browser)
 
-Claim ID:
-Exact work / revision / manifestation:
+*From pick-your-ai-papers. Original title: Claim record: [bounded original description]*
+
+Claim ID:  
+Exact work / revision / manifestation:  
 Source assertion type: author-reported / independent measurement / estimate / other documented class
 Scientific assessment: not assessed unless an actual scoped assessment exists
 

@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Marketing-Glossary.pdf) · [Word](Pick-Your-AI-Marketing-Glossary.docx) · [web page](Pick-Your-AI-Marketing-Glossary.html) (download and open in a browser)
 
+*From pick-your-ai-marketing. Original title: Glossary — pick-your-ai-marketing*
+
 > **Status: `draft`** (marketing domain terms are provisional and un-frozen; `README.md:1-2`, `assets/bluesky/cover.svg`, and `assets/linkedin/cover.svg` are the verified domain sources on `main`).
 > Mapped against `Pick-Your-AI/Knowledge-Base` pinned commit `2927363c509d91bd800086ca124be5f181ae9a02` (`dictionary/upper.json` and `dictionary/terms.json`).
 

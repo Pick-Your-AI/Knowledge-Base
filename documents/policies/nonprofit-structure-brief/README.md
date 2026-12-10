@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Organizational-Structure-Decision-Brief.pdf) · [Word](Pick-Your-AI-Organizational-Structure-Decision-Brief.docx) · [web page](Pick-Your-AI-Organizational-Structure-Decision-Brief.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability.*
+
 Owning issue: [E01-03 / #13](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/13) · Parent: [E01 / #2](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/2).
 
 **Prepared and primary sources inspected 2026-10-19 UTC. Status: findings independently accepted; canonical-main publication pending. Priority: P1 foundational. Recommended disposition: continue authorized community engineering and evidence preparation; keep both charitable sponsorship and noncharitable hosting available for a demonstrated administrative need; decide independent formation only from the actual purpose, authority, obligations and resource case. No organizational path is adopted by this brief.**

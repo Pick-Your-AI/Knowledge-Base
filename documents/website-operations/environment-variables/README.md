@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Website-Environment-Variables.pdf) · [Word](Pick-Your-AI-Website-Environment-Variables.docx) · [web page](Pick-Your-AI-Website-Environment-Variables.html) (download and open in a browser)
 
+*From pick-your-ai-website. Original title: Environment variable reference*
+
 ## GitHub environment `production`
 
 Deployment branch policy: `main` only. Secrets are only readable by jobs that declare `environment: production`, which means the `deploy` and `rollback` jobs.

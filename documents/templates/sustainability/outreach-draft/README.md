@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Outreach-Draft-Template.pdf) · [Word](Pick-Your-AI-Sustainability-Outreach-Draft-Template.docx) · [web page](Pick-Your-AI-Sustainability-Outreach-Draft-Template.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Outreach draft — not sent*
+
 Opportunity / canonical issue: [ID and URL]  
 Verified recipient and channel: [unresolved until independently checked]  
 Exact proposed action and approval record: [none yet]  

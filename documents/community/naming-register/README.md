@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Organization-Naming-Register.pdf) · [Word](Pick-Your-AI-Organization-Naming-Register.docx) · [web page](Pick-Your-AI-Organization-Naming-Register.html) (download and open in a browser)
 
+*From .github.*
+
 Approved naming alignment: 2026-10-29. This register defines names and links; GitHub remains authoritative for current membership, grants and issue ownership. Historical receipts and frozen snapshots retain their original names.
 
 ## Conventions

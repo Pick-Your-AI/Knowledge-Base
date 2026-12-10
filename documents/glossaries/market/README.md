@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Market-Glossary.pdf) · [Word](Pick-Your-AI-Market-Glossary.docx) · [web page](Pick-Your-AI-Market-Glossary.html) (download and open in a browser)
 
+*From pick-your-ai-market. Original title: Market & Competitive Intelligence Glossary (draft)*
+
 Draft vocabulary mapping for [`#12`](https://github.com/Pick-Your-AI/pick-your-ai-market/issues/12) and [`#14`](https://github.com/Pick-Your-AI/pick-your-ai-market/issues/14), anchored in [INDEX.md](https://github.com/Pick-Your-AI/pick-your-ai-market/blob/main/INDEX.md).
 
 - **Pinned Knowledge-Base reference:** [`dictionary/upper.json`](https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/upper.json) and [`dictionary/terms.json`](https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/terms.json) at commit `2927363c509d91bd800086ca124be5f181ae9a02`.

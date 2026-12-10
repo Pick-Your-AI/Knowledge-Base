@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Code-Of-Conduct.pdf) · [Word](Pick-Your-AI-Code-Of-Conduct.docx) · [web page](Pick-Your-AI-Code-Of-Conduct.html) (download and open in a browser)
 
+*From .github.*
+
 Pick Your AI is an open research and software project. We want it to be a place where people of any background and experience level can contribute, question, and disagree productively.
 
 ## Our standards

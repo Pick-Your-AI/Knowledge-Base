@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Applications-Trust-Assessment-Template.pdf) · [Word](Pick-Your-AI-Applications-Trust-Assessment-Template.docx) · [web page](Pick-Your-AI-Applications-Trust-Assessment-Template.html) (download and open in a browser)
 
+*From pick-your-ai-applications. Original title: Trust disclosure research note — [application/product and exact offering]*
+
 **Template only.** Not a completed product assessment, security certification or publication-approved record. References: [APP-F03.04 trust method](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/research/foundations/trust-evidence.md), [research workflow](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/RESEARCH_WORKFLOW.md), [rights policy](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/THIRD_PARTY_RIGHTS.md), [security route](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/SECURITY.md).
 
 ## User decision and scoped subject

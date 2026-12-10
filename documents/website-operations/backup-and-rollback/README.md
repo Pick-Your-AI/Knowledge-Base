@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Website-Backup-And-Rollback.pdf) · [Word](Pick-Your-AI-Website-Backup-And-Rollback.docx) · [web page](Pick-Your-AI-Website-Backup-And-Rollback.html) (download and open in a browser)
 
+*From pick-your-ai-website. Original title: Backup and rollback*
+
 ## What is retained
 
 | Item | Where | Retention |

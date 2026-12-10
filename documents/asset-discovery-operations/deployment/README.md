@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Asset-Discovery-Deployment.pdf) · [Word](Pick-Your-AI-Asset-Discovery-Deployment.docx) · [web page](Pick-Your-AI-Asset-Discovery-Deployment.html) (download and open in a browser)
 
+*From universal-asset-discovery. Original title: Operator Deployment and Rollback Walkthrough*
+
 - **Work items:** `UAD-E17-WP22-T01` ([#1342](https://github.com/Pick-Your-AI/universal-asset-discovery/issues/1342)) · parent `UAD-E17-WP22` ([#1321](https://github.com/Pick-Your-AI/universal-asset-discovery/issues/1321)) · subtask `UAD-E17-WP22-T01-ST01` ([#1364](https://github.com/Pick-Your-AI/universal-asset-discovery/issues/1364))
 - **Role / Owner:** `DEVOPS_ENGINEER`
 - **Architecture & Upstream Contracts:** [three-collections.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/architecture/three-collections.md) · [ADR 0003](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/adrs/0003-open-decisions.md) · [e14-05-migrate-releases.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/architecture/contracts/e14-05-migrate-releases.md) · [e14-16-restore-procedure.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/architecture/contracts/e14-16-restore-procedure.md) · [e13-17-versions-compat.md](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/architecture/contracts/e13-17-versions-compat.md)

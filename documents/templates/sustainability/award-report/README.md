@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Award-Report-Template.pdf) · [Word](Pick-Your-AI-Sustainability-Award-Report-Template.docx) · [web page](Pick-Your-AI-Sustainability-Award-Report-Template.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Benefit and obligation report*
+
 Use the [operating procedure](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/operations-and-reporting.md) and the linked [benefit/obligation record](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/benefit-obligation-record.md). **Default: Draft / not dispatched.** This record does not establish an award, terms acceptance, received support, completed output or permission to report.
 
 ## Scope and authority

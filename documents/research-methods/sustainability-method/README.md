@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Research-Methodology.pdf) · [Word](Pick-Your-AI-Sustainability-Research-Methodology.docx) · [web page](Pick-Your-AI-Sustainability-Research-Methodology.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Research methodology*
+
 Status: initial program method for independent review. This extends the research repository's [method](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/RESEARCH_METHOD.md), [workflow](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/RESEARCH_WORKFLOW.md) and [source policy](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/research/T0-configuration/catalog-data-sources.md), read on 2026-10-19. It does not change their schemas, owners or evidence labels.
 
 ## One record per program

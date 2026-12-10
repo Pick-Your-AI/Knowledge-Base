@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Applications-Conflict-Record-Template.pdf) · [Word](Pick-Your-AI-Applications-Conflict-Record-Template.docx) · [web page](Pick-Your-AI-Applications-Conflict-Record-Template.html) (download and open in a browser)
 
+*From pick-your-ai-applications. Original title: APP-F03.02 conflict / supersession record — [exact field and product/plan scope]*
+
 **Unfilled template.** This is not a claim of performed research, accepted rights, verification or publication eligibility. Method: [atomic attribution](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/research/foundations/claim-attribution.md), [contract](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/APPLICATION_CONTRACT.md), [review policy](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/REVIEW_POLICY.md).
 
 ## User decision and common subject

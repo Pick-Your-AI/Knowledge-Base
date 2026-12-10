@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Research-Method.pdf) · [Word](Pick-Your-AI-Research-Method.docx) · [web page](Pick-Your-AI-Research-Method.html) (download and open in a browser)
 
+*From pick-your-ai-research.*
+
 Use the [submission workflow](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/RESEARCH_WORKFLOW.md), [canonical-kind mapping](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/CONTRACT_MAPPING.md), and [research note template](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/templates/research-note.md). The frozen v1 contract supplies shared names and types; schema changes go through #40. Raw or incomplete findings do not need a complete CatalogItem yet. Never fill unknown required fields with invented values.
 
 Each component issue produces a decision record at `research/<workstream>/<component>.md` (the path is listed in the issue) with:

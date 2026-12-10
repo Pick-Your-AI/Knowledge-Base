@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Research-Market-Research-Note-Template.pdf) · [Word](Pick-Your-AI-Research-Market-Research-Note-Template.docx) · [web page](Pick-Your-AI-Research-Market-Research-Note-Template.html) (download and open in a browser)
 
+*From pick-your-ai-research. Original title: Research outcome*
+
 Issue: #NUMBER · Workstream: MR-XX · Status: draft · Access date: YYYY-MM-DD
 
 ## User decision and falsifiable question

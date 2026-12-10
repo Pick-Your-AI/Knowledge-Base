@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Market-Roadmap.pdf) · [Word](Pick-Your-AI-Market-Roadmap.docx) · [web page](Pick-Your-AI-Market-Roadmap.html) (download and open in a browser)
 
+*From pick-your-ai-market. Original title: Market & Competitive Intelligence Roadmap (draft)*
+
 Local milestones for `Pick-Your-AI/pick-your-ai-market` grounded in open issues [`#4`](https://github.com/Pick-Your-AI/pick-your-ai-market/issues/4), [`#5`](https://github.com/Pick-Your-AI/pick-your-ai-market/issues/5), and [`#11`–`#15`](https://github.com/Pick-Your-AI/pick-your-ai-market/issues/11). Status reflects documentation state only and does not assign ownership, accept research findings, or authorize outreach or deployment.
 
 | Milestone | Status | Grounded issues | Completion evidence needed |

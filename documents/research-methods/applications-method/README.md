@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Applications-Research-Method.pdf) · [Word](Pick-Your-AI-Applications-Research-Method.docx) · [web page](Pick-Your-AI-Applications-Research-Method.html) (download and open in a browser)
 
+*From pick-your-ai-applications. Original title: Research method*
+
 Version 1.0 (proposed) · Refs #67 (task #94) · Contract: [APPLICATION_CONTRACT.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/APPLICATION_CONTRACT.md) · Shared grades: research [#41](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/41)
 
 How application facts are found, checked and graded. Admission and publication are in [ADMISSION_POLICY.md](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/ADMISSION_POLICY.md).

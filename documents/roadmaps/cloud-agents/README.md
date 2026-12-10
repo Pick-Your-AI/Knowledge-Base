@@ -1,6 +1,8 @@
-# Cloud agents roadmap
+# Cloud agents vocabulary roadmap
 
-Download: [PDF](Pick-Your-AI-Cloud-Agents-Roadmap.pdf) · [Word](Pick-Your-AI-Cloud-Agents-Roadmap.docx) · [web page](Pick-Your-AI-Cloud-Agents-Roadmap.html) (download and open in a browser)
+Download: [PDF](Pick-Your-AI-Cloud-Agents-Vocabulary-Roadmap.pdf) · [Word](Pick-Your-AI-Cloud-Agents-Vocabulary-Roadmap.docx) · [web page](Pick-Your-AI-Cloud-Agents-Vocabulary-Roadmap.html) (download and open in a browser)
+
+*From pick-your-ai-cloud-agents.*
 
 Review draft for [#13–17](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/13), as of 2026-12-08. Status describes this documentation work only; it does not assign an owner, accept research or authorize provider calls.
 

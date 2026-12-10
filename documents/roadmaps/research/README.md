@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Research-Roadmap.pdf) · [Word](Pick-Your-AI-Research-Roadmap.docx) · [web page](Pick-Your-AI-Research-Roadmap.html) (download and open in a browser)
 
+*From pick-your-ai-research. Original title: Research and application delivery roadmap*
+
 Phases describe order of work, not dates. No deadlines have been set. The first three
 phases below govern research; application release gates are recorded separately.
 

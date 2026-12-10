@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Source-Reconciliation-And-Outage-Offline-Draft.pdf) · [Word](Pick-Your-AI-Source-Reconciliation-And-Outage-Offline-Draft.docx) · [web page](Pick-Your-AI-Source-Reconciliation-And-Outage-Offline-Draft.html) (download and open in a browser)
 
+*From pick-your-ai-catalog-pipeline.*
+
 This runbook documents a **synthetic-only** scan assessor for CP-11.03 (#55). `src/reconciliation/assess_scan()` accepts explicit fictitious cursor pages; it performs no requests, scheduling, retries, persistence, rights checks, publication, deletion or notifications. All outputs are marked `synthetic=true` and `publication_eligible=false`. No source is approved or live. The current predecessor gates are #53 (source-specific freshness policy) and #21 (durable, rights-aware jobs/checkpoints).
 
 ## Offline exercise

@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Hardware-Glossary.pdf) · [Word](Pick-Your-AI-Hardware-Glossary.docx) · [web page](Pick-Your-AI-Hardware-Glossary.html) (download and open in a browser)
 
+*From pick-your-ai-hardware.*
+
 Draft mapping for review, based on current records and validators. Existing IDs reuse Knowledge-Base definitions verbatim; new `term.hardware.*` IDs are proposals, not frozen concepts. Every entry attaches to an existing upper class. Local field bindings below do not change the shared contract or validate vendor claims.
 
 | Label / ID | Definition | Upper class | Source |

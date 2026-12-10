@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Website-Operations.pdf) · [Word](Pick-Your-AI-Website-Operations.docx) · [web page](Pick-Your-AI-Website-Operations.html) (download and open in a browser)
 
+*From pick-your-ai-website. Original title: Operations*
+
 How PickYour.AI is built, deployed, served and recovered. The operations workstream owns these files, together with `.github/workflows/deploy-production.yml`, `.github/workflows/e2e-live.yml`, `public/.htaccess`, `scripts/deploy/` and `tests/e2e-live/`.
 
 | Document | Use it when |

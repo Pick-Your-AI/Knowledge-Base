@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Website-Troubleshooting.pdf) · [Word](Pick-Your-AI-Website-Troubleshooting.docx) · [web page](Pick-Your-AI-Website-Troubleshooting.html) (download and open in a browser)
 
+*From pick-your-ai-website. Original title: Troubleshooting*
+
 ## Quick checks
 
 ```bash

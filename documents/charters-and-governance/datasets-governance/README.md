@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Datasets-Governance.pdf) · [Word](Pick-Your-AI-Datasets-Governance.docx) · [web page](Pick-Your-AI-Datasets-Governance.html) (download and open in a browser)
 
+*From pick-your-ai-datasets. Original title: Governance, roles and decision process*
+
 Version 0.1.0, proposed under `DATA-01.04`. Until a decision in
 [`planning/decision-register.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/decision-register.json) accepts this page, it
 records a proposal and not established authority.

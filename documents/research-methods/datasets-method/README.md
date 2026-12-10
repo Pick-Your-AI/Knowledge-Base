@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Datasets-Research-Method.pdf) · [Word](Pick-Your-AI-Datasets-Research-Method.docx) · [web page](Pick-Your-AI-Datasets-Research-Method.html) (download and open in a browser)
 
+*From pick-your-ai-datasets. Original title: Research method*
+
 ## Evidence levels
 
 | Level | Meaning |

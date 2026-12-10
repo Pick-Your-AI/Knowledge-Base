@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Application-Approval-Template.pdf) · [Word](Pick-Your-AI-Sustainability-Application-Approval-Template.docx) · [web page](Pick-Your-AI-Sustainability-Application-Approval-Template.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Concrete action approval record*
+
 Use with the [authorization procedure](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/workflow-and-authorization.md). **Default: Draft / no external action approved.** Existing project engineering authorization remains effective for its recorded scope. Reference prior authorization when it already covers the exact action; this blank form neither revokes nor creates it.
 
 This is a public-safe template. A real private packet belongs only in the actual custodian's authorized system. Use one exact action/version per decision; related actions link their distinct decisions.

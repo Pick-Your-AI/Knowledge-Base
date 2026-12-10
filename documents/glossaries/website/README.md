@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Website-Glossary.pdf) · [Word](Pick-Your-AI-Website-Glossary.docx) · [web page](Pick-Your-AI-Website-Glossary.html) (download and open in a browser)
 
+*From pick-your-ai-website. Original title: Glossary — pick-your-ai-website (draft)*
+
 > **Status: `draft`.** This glossary maps website domain, compatibility, pricing, evidence, and UI terms to the pinned `Knowledge-Base` upper ontology and shared dictionary at commit [`2927363c509d91bd800086ca124be5f181ae9a02`](https://github.com/Pick-Your-AI/Knowledge-Base/tree/2927363c509d91bd800086ca124be5f181ae9a02/dictionary). Terms marked `draft` are awaiting lead maintainer review and freeze selection in `#385`; only `term.meta.index`, `term.meta.glossary`, `term.meta.dictionary`, `term.meta.codeowners`, and `term.meta.llms_txt` are currently `frozen` upstream.
 
 ## Shared `Knowledge-Base` meta and domain terms reused by this repository

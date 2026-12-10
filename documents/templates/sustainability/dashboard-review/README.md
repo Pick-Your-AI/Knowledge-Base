@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Dashboard-Review-Template.pdf) · [Word](Pick-Your-AI-Sustainability-Dashboard-Review-Template.docx) · [web page](Pick-Your-AI-Sustainability-Dashboard-Review-Template.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Monthly sustainability dashboard review*
+
 Owner issue: [E09-06 / #72](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/72). Use with the [populated dashboard](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/dashboard.md), [operations procedure](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/operations-and-reporting.md), [freshness method](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/research-freshness.md) and [risk definitions](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/risk-indicators.md).
 
 This is an unfilled maintenance record. A monthly cadence is a proposed review procedure, not an installed automation, a source expiry rule, a deadline or a contributor appointment. **Recurring coordinator and independent reviewer: Unassigned.** Existing authorized engineering work can continue within its covered scope. Actual applications, agreements, financial activity and operating responsibilities require their own accepted authority.

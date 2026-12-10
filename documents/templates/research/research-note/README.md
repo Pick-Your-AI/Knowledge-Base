@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Research-Research-Note-Template.pdf) · [Word](Pick-Your-AI-Research-Research-Note-Template.docx) · [web page](Pick-Your-AI-Research-Research-Note-Template.html) (download and open in a browser)
 
+*From pick-your-ai-research. Original title: Component research title*
+
 Issue: #NUMBER · Contract: 1.0.0 · Kinds: `CANONICAL_KIND`
 Status: draft / ready for review · Last researched: YYYY-MM-DD
 

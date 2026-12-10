@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Freshness-Review-Template.pdf) · [Word](Pick-Your-AI-Sustainability-Freshness-Review-Template.docx) · [web page](Pick-Your-AI-Sustainability-Freshness-Review-Template.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Freshness review record*
+
 Status: [draft / reviewed with exact decision]. This is a record template; placeholders establish no observations, dates, source checks or authority.
 
 ## Review scope

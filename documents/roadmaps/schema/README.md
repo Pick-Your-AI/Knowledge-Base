@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Schema-Roadmap.pdf) · [Word](Pick-Your-AI-Schema-Roadmap.docx) · [web page](Pick-Your-AI-Schema-Roadmap.html) (download and open in a browser)
 
+*From pick-your-ai-schema. Original title: Roadmap*
+
 Draft rollup of open work already recorded for this repository. It sets no dates or owners.
 
 | Milestone | Status | Source |

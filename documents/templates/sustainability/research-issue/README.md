@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Research-Issue-Template.pdf) · [Word](Pick-Your-AI-Sustainability-Research-Issue-Template.docx) · [web page](Pick-Your-AI-Sustainability-Research-Issue-Template.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: [RESEARCH][Category] Provider — Specific program or opportunity*
+
 Planning key: [stable key]  
 Parent epic: [native relationship]  
 Canonical deliverable: [relative repository path]

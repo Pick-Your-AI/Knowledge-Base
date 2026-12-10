@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Leaderboard-Governance.pdf) · [Word](Pick-Your-AI-Leaderboard-Governance.docx) · [web page](Pick-Your-AI-Leaderboard-Governance.html) (download and open in a browser)
 
+*From pick-your-ai-leaderboard. Original title: Contribution governance and decisions*
+
 Recognition exists to make work discoverable and attributable. It is not a measure of a person's worth or a performance-management system. Activity volume, accepted outcomes and editorial recognition require different labels and evidence.
 
 The [evidence and contributor-rights policy](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/evidence-contributor-rights.md) defines source admission, voluntary consent, corrections, opt-out, appeals, retention and attributable decisions. Its adoption is separate from source activation, actual deletion and operating acceptance.

@@ -2,8 +2,10 @@
 
 Download: [PDF](Pick-Your-AI-Papers-Identity-Resolution-Template.pdf) · [Word](Pick-Your-AI-Papers-Identity-Resolution-Template.docx) · [web page](Pick-Your-AI-Papers-Identity-Resolution-Template.html) (download and open in a browser)
 
+*From pick-your-ai-papers. Original title: Identity resolution: [candidate identities]*
+
 State: proposed / accepted / disputed / superseded
-Affected stable record IDs:
+Affected stable record IDs:  
 Actual issue and reviewed commit:
 
 ## Identity question

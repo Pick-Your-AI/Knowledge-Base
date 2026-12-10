@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Papers-Research-Note-Template.pdf) · [Word](Pick-Your-AI-Papers-Research-Note-Template.docx) · [web page](Pick-Your-AI-Papers-Research-Note-Template.html) (download and open in a browser)
 
+*From pick-your-ai-papers. Original title: Research note: [original descriptive title]*
+
 Stable work-package ID: [PAPER identifier]
 Issue: [actual URL, or not created]
 Record state: incomplete research note

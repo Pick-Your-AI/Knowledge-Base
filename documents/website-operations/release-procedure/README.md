@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Website-Release-Procedure.pdf) · [Word](Pick-Your-AI-Website-Release-Procedure.docx) · [web page](Pick-Your-AI-Website-Release-Procedure.html) (download and open in a browser)
 
+*From pick-your-ai-website. Original title: Release and change procedure*
+
 ## Normal changes (site or docs)
 
 1. Branch from `main` (`feat/…`, `fix/…`, `docs/…`, `ops/…`).

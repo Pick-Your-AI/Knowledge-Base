@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Datasets-Glossary.pdf) · [Word](Pick-Your-AI-Datasets-Glossary.docx) · [web page](Pick-Your-AI-Datasets-Glossary.html) (download and open in a browser)
 
+*From pick-your-ai-datasets. Original title: Glossary — pick-your-ai-datasets (Draft)*
+
 > **Status: Draft.** Local working glossary for `Pick-Your-AI/pick-your-ai-datasets`, aligned to `Pick-Your-AI/Knowledge-Base` at pinned commit `2927363c509d91bd800086ca124be5f181ae9a02` ([`dictionary/upper.json`](https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/upper.json), [`dictionary/terms.json`](https://github.com/Pick-Your-AI/Knowledge-Base/blob/2927363c509d91bd800086ca124be5f181ae9a02/dictionary/terms.json)). Repo-specific concepts stay in `draft` until consolidated and frozen via [`Pick-Your-AI/pick-your-ai-datasets#104`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/issues/104).
 
 ---

@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Vendor-Neutrality-And-Sponsorship-Ethics-Draft.pdf) · [Word](Pick-Your-AI-Vendor-Neutrality-And-Sponsorship-Ethics-Draft.docx) · [web page](Pick-Your-AI-Vendor-Neutrality-And-Sponsorship-Ethics-Draft.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability.*
+
 Issue: [E01-08 / #18](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/18). Prepared and official sources inspected **2026-10-19 UTC**.
 
 **Status: proposed policy for independent review. Organizational adoption, legal advice, actual agreements and individual action approvals remain separate.** The recommendation is to accept this researched draft as the input to the support-model and benefits work, then resolve the adoption record below. Its proposed requirements do not claim that existing production systems already enforce them.

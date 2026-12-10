@@ -2,7 +2,7 @@
 R='pick-your-ai-'
 DOCS=[]
 def add(group,repo,path,name,title=None): DOCS.append((group,name,title,repo,path))
-for p,n,t in [('CONTRIBUTING.md','contributing','Contributing'),('CODE_OF_CONDUCT.md','code-of-conduct',None),('SECURITY.md','security-policy','Security policy'),('SUPPORT.md','support','Support and decisions'),('docs/governance/ESCALATION.md','escalation','Escalation and current responsibility'),('docs/NAMING.md','naming-register',None)]: add('community','.github',p,n,t)
+for p,n,t in [('CONTRIBUTING.md','contributing','Contributing'),('CODE_OF_CONDUCT.md','code-of-conduct',None),('SECURITY.md','security-policy','Security policy — organization files'),('SUPPORT.md','support','Support and decisions'),('docs/governance/ESCALATION.md','escalation','Escalation and current responsibility'),('docs/NAMING.md','naming-register',None)]: add('community','.github',p,n,t)
 add('getting-started','Knowledge-Base','_MeMyselfandI/START-HERE.md','start-here')
 add('getting-started','Knowledge-Base','_MeMyselfandI/community/how-to-contribute.md','how-to-contribute')
 add('getting-started',R+'volunteers','docs/volunteer-guide.md','volunteer-guide')
@@ -33,4 +33,4 @@ for k,v in T.items():
 for k in 'catalog-pipeline cloud-agents datasets hardware market marketing research schema sustainability voice-builder website'.split():
     l=k.replace('-',' ').capitalize()
     add('glossaries',R+k,'GLOSSARY.md',k,f'{l} glossary')
-    add('roadmaps',R+k,'docs/roadmap.md' if k in('research','sustainability') else 'ROADMAP.md',k,f'{l} roadmap')
+    add('roadmaps',R+k,'docs/roadmap.md' if k in('research','sustainability') else 'ROADMAP.md',k,f'{l} vocabulary roadmap' if k in ('hardware','cloud-agents') else f'{l} roadmap')

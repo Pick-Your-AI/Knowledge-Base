@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Asset-Discovery-Quickstart.pdf) · [Word](Pick-Your-AI-Asset-Discovery-Quickstart.docx) · [web page](Pick-Your-AI-Asset-Discovery-Quickstart.html) (download and open in a browser)
 
+*From universal-asset-discovery. Original title: Quickstart: Passive Discovery Walkthrough*
+
 This guide walks through the read-only inventory flow of universal-asset-discovery using only synthetic examples: BOINC and Folding@home hosts in three distinct states — **installed**, **absent**, and **unknown**. No real devices, live secrets, or workload opt-in shortcuts are involved anywhere in this guide.
 
 **Passive-only invariant: no workload starts during inventory.** Every collector observes pre-existing sources and never installs, launches, benchmarks, or controls compute. Workload (compute) participation is a separate, explicitly consented opt-in that defaults to OFF (see [workload-consent](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/planning/e05/workload-consent.md) and [consent-management](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/planning/tenant-device/consent-management.md)).

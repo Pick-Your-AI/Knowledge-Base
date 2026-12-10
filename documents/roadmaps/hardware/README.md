@@ -1,6 +1,8 @@
-# Hardware roadmap
+# Hardware vocabulary roadmap
 
-Download: [PDF](Pick-Your-AI-Hardware-Roadmap.pdf) · [Word](Pick-Your-AI-Hardware-Roadmap.docx) · [web page](Pick-Your-AI-Hardware-Roadmap.html) (download and open in a browser)
+Download: [PDF](Pick-Your-AI-Hardware-Vocabulary-Roadmap.pdf) · [Word](Pick-Your-AI-Hardware-Vocabulary-Roadmap.docx) · [web page](Pick-Your-AI-Hardware-Vocabulary-Roadmap.html) (download and open in a browser)
+
+*From pick-your-ai-hardware.*
 
 This is a review proposal for issues [#10](https://github.com/Pick-Your-AI/pick-your-ai-hardware/issues/10)–[#14](https://github.com/Pick-Your-AI/pick-your-ai-hardware/issues/14), rolling up to [Knowledge-Base #10](https://github.com/Pick-Your-AI/Knowledge-Base/issues/10).
 

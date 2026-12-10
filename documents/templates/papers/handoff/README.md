@@ -2,8 +2,10 @@
 
 Download: [PDF](Pick-Your-AI-Papers-Handoff-Template.pdf) · [Word](Pick-Your-AI-Papers-Handoff-Template.docx) · [web page](Pick-Your-AI-Papers-Handoff-Template.html) (download and open in a browser)
 
-Producer issue and stable ID:
-Consumer issue and existing owner:
+*From pick-your-ai-papers. Original title: Handoff: [producer] to [consumer]*
+
+Producer issue and stable ID:  
+Consumer issue and existing owner:  
 State: proposed / receiving review / accepted within scope / rejected / superseded
 
 ## Exact artifact

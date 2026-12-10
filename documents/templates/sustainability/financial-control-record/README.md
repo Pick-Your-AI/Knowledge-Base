@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Financial-Control-Record-Template.pdf) · [Word](Pick-Your-AI-Sustainability-Financial-Control-Record-Template.docx) · [web page](Pick-Your-AI-Sustainability-Financial-Control-Record-Template.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Financial-control record*
+
 Use with the [financial-controls procedure](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/operations/financial-controls-draft.md). This blank form is not approval, a payment instruction, a donor receipt or an account-opening request. Complete a real record only in the actual authorized system. Copy only independently cleared public fields into GitHub; never fill the private section with real private information in this repository.
 
 ## Identity and current state

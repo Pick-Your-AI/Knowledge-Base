@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Datasets-Roadmap.pdf) · [Word](Pick-Your-AI-Datasets-Roadmap.docx) · [web page](Pick-Your-AI-Datasets-Roadmap.html) (download and open in a browser)
 
+*From pick-your-ai-datasets. Original title: Roadmap — pick-your-ai-datasets*
+
 Local delivery milestones for `Pick-Your-AI/pick-your-ai-datasets`, grounded in [`docs/DELIVERY_PLAN.md`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/DELIVERY_PLAN.md), [`planning/release-manifest.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/release-manifest.json), [`planning/decision-register.json`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/planning/decision-register.json), and the vocabulary issues [`#101`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/issues/101)–[`#105`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/issues/105).
 
 | Milestone | Status | Target | Scope & Verification Gate | Cite |

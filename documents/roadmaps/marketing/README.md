@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Marketing-Roadmap.pdf) · [Word](Pick-Your-AI-Marketing-Roadmap.docx) · [web page](Pick-Your-AI-Marketing-Roadmap.html) (download and open in a browser)
 
+*From pick-your-ai-marketing. Original title: Roadmap — pick-your-ai-marketing*
+
 > Local milestones grounded in open issues and pull requests (`#1`, `#6`, `#9`–`#13`).
 > Consolidated into `Pick-Your-AI/Knowledge-Base` (`Knowledge-Base#10`). Listing a milestone does not imply unmerged PR acceptance, live social accounts, or confirmed nonprofit registration.
 

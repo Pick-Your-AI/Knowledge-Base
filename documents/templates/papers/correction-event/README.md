@@ -2,8 +2,10 @@
 
 Download: [PDF](Pick-Your-AI-Papers-Correction-Event-Template.pdf) · [Word](Pick-Your-AI-Papers-Correction-Event-Template.docx) · [web page](Pick-Your-AI-Papers-Correction-Event-Template.html) (download and open in a browser)
 
-Event ID:
-Affected work / revision / manifestation / claim / source-use scope:
+*From pick-your-ai-papers. Original title: Correction or status event: [precise description]*
+
+Event ID:  
+Affected work / revision / manifestation / claim / source-use scope:  
 Category: metadata / identity / claim / correction / withdrawal / retraction / rights / other supported event
 Report state: unconfirmed / source-checked / reviewed / applied
 

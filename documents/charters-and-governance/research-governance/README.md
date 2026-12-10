@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Research-Governance.pdf) · [Word](Pick-Your-AI-Research-Governance.docx) · [web page](Pick-Your-AI-Research-Governance.html) (download and open in a browser)
 
+*From pick-your-ai-research. Original title: Collaboration and governance*
+
 Lightweight by design: normal research contributions need one reviewer and no ceremony. Heavier steps apply only to shared contracts.
 
 ## Ownership

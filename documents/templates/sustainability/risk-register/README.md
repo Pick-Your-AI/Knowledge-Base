@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Risk-Register-Template.pdf) · [Word](Pick-Your-AI-Sustainability-Risk-Register-Template.docx) · [web page](Pick-Your-AI-Sustainability-Risk-Register-Template.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability.*
+
 Use with the canonical [indicator method](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/risk-indicators.md). This is a
 blank operating record, not evidence of an actual exposure, assigned person,
 accepted threshold or completed action. Use explicit **Unknown** or **Not

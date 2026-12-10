@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Start-Here.pdf) · [Word](Pick-Your-AI-Start-Here.docx) · [web page](Pick-Your-AI-Start-Here.html) (download and open in a browser)
 
+*From Knowledge-Base.*
+
 > Status as of 2026-12-04 (code checked) · Sources: all 24 Pick-Your-AI repos + the Dec 1 all-hands · Visibility: private-derived
 
 **Pick Your AI** is a volunteer, open-source "PCPartPicker for AI". It helps people put together a complete AI stack (models, hardware, hosting, tools and apps) and check that the parts are compatible and what they cost. The team plans to form a nonprofit (likely around Q1 2027; it does not exist yet). It is aiming to demo working iPhone and Android apps at **CES, Jan 6–9 2027**.

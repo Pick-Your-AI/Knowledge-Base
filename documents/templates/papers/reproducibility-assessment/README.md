@@ -2,9 +2,11 @@
 
 Download: [PDF](Pick-Your-AI-Papers-Reproducibility-Assessment-Template.pdf) · [Word](Pick-Your-AI-Papers-Reproducibility-Assessment-Template.docx) · [web page](Pick-Your-AI-Papers-Reproducibility-Assessment-Template.html) (download and open in a browser)
 
+*From pick-your-ai-papers. Original title: Reproducibility assessment: [exact target]*
+
 State: planned / not attempted / actual attempt with bounded outcome
-Target paper revision and claim IDs:
-Assessment actor and relationship to original authors:
+Target paper revision and claim IDs:  
+Assessment actor and relationship to original authors:  
 Actual issue and artifact references:
 
 ## Question and acceptance method

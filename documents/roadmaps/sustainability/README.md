@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Roadmap.pdf) · [Word](Pick-Your-AI-Sustainability-Roadmap.docx) · [web page](Pick-Your-AI-Sustainability-Roadmap.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Program roadmap*
+
 Status: planning sequence. The 30/60/90-day horizons begin only from an explicitly accepted program kickoff; they create no issue deadlines, assignees or application commitments.
 
 | Horizon | Intended work | Exit evidence |

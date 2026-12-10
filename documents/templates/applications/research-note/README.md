@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Applications-Research-Note-Template.pdf) · [Word](Pick-Your-AI-Applications-Research-Note-Template.docx) · [web page](Pick-Your-AI-Applications-Research-Note-Template.html) (download and open in a browser)
 
+*From pick-your-ai-applications. Original title: [Category / product] research note*
+
 Status: incomplete research note; not a publication-approved application record.
 
 ## User decision

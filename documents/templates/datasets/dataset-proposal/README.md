@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Datasets-Dataset-Proposal-Template.pdf) · [Word](Pick-Your-AI-Datasets-Dataset-Proposal-Template.docx) · [web page](Pick-Your-AI-Datasets-Dataset-Proposal-Template.html) (download and open in a browser)
 
+*From pick-your-ai-datasets. Original title: Dataset or benchmark proposal*
+
 Copy this into an issue, or use it to prepare `catalog/proposals/<record_id>.json`.
 
 - **Record ID:** `dataset.<slug>` or `benchmark.<slug>`

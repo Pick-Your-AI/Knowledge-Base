@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Contributing.pdf) · [Word](Pick-Your-AI-Contributing.docx) · [web page](Pick-Your-AI-Contributing.html) (download and open in a browser)
 
+*From .github. Original title: Contributing to Pick Your AI*
+
 This page sets the access, branch, review and merge rules for every Pick-Your-AI repository. Each repository's own CONTRIBUTING.md adds its workflow, checks and evidence rules, and links back here.
 
 ## Roles

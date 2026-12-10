@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Website-Deployment-Runbook.pdf) · [Word](Pick-Your-AI-Website-Deployment-Runbook.docx) · [web page](Pick-Your-AI-Website-Deployment-Runbook.html) (download and open in a browser)
 
+*From pick-your-ai-website. Original title: GoDaddy deployment runbook*
+
 ## What triggers a deploy
 
 | Trigger | Result |

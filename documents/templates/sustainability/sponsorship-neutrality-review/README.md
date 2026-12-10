@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Sponsorship-Neutrality-Review-Template.pdf) · [Word](Pick-Your-AI-Sustainability-Sponsorship-Neutrality-Review-Template.docx) · [web page](Pick-Your-AI-Sustainability-Sponsorship-Neutrality-Review-Template.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Sponsorship neutrality review record — template*
+
 Use with the [proposed neutrality policy](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/policies/vendor-neutrality-and-sponsorship-ethics-draft.md), [authorization record](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/application-approval.md) and [financial control record](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/financial-control-record.md). This is an unfilled review design. **No offer, approval, adoption or execution is created by completing a draft.**
 
 Keep private evidence in the actual authorized custody system. Public copies contain only independently cleared summaries and opaque references. Do not enter credentials, private identities, financial details, confidential terms, sensitive-value hashes or access-bearing links into the repository.

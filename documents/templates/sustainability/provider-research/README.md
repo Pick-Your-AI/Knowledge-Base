@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Provider-Research-Template.pdf) · [Word](Pick-Your-AI-Sustainability-Provider-Research-Template.docx) · [web page](Pick-Your-AI-Sustainability-Provider-Research-Template.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Provider research record*
+
 Opportunity ID: [stable ID]  
 Provider / specific program / round: [exact identity and aliases]  
 Canonical issue: [GitHub URL]  

@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Datasets-Charter.pdf) · [Word](Pick-Your-AI-Datasets-Charter.docx) · [web page](Pick-Your-AI-Datasets-Charter.html) (download and open in a browser)
 
+*From pick-your-ai-datasets. Original title: Charter*
+
 ## Purpose
 
 Research AI datasets and benchmarks well enough that Pick Your AI can show people the following, each with evidence:

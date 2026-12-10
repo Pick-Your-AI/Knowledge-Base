@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Financial-Controls-And-Restricted-Fund-Procedure-Draft.pdf) · [Word](Pick-Your-AI-Financial-Controls-And-Restricted-Fund-Procedure-Draft.docx) · [web page](Pick-Your-AI-Financial-Controls-And-Restricted-Fund-Procedure-Draft.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Financial controls and restricted-fund procedure*
+
 Owning issue: [E02-06 / #24](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/24). Prepared **2026-10-19 UTC** for independent review. This is a proposed operating procedure, not evidence of an adopted budget, appointed officer, account, payment or gift.
 
 **Recommendation:** accept this P1 foundational control design after independent review, then use it with the actual entity or fiscal host's accepted authority and terms for a concrete transaction. Research acceptance can be complete while the corresponding financial action remains blocked. The procedure does not establish Pick Your AI's tax status or a donor's entitlement to a deduction.

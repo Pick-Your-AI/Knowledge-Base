@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Charter.pdf) · [Word](Pick-Your-AI-Sustainability-Charter.docx) · [web page](Pick-Your-AI-Sustainability-Charter.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Program charter*
+
 Status: initial draft for independent review. Prepared 2026-10-19.
 
 ## Purpose

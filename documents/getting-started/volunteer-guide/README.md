@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Volunteer-Guide.pdf) · [Word](Pick-Your-AI-Volunteer-Guide.docx) · [web page](Pick-Your-AI-Volunteer-Guide.html) (download and open in a browser)
 
+*From pick-your-ai-volunteers.*
+
 Use the [public application form](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/issues/new?template=application.yml). Select any combination of Team, Repository, Project and Opportunity, list alternatives, or choose “Help me find where I am most useful.” These are distinct entities: joining a team is not required to express interest in a repository. You can browse all opportunities without recommendations.
 
 Describe your desired role, relevant skills, optional public work, approximate availability and mentoring needs. Do not include legal names, contact details, health information, sensitive background, passwords or customer material. A GitHub account is needed to submit. Applications and their status comments are visible to everyone, including search engines. No confidential intake or private status tracking is available. Private repositories do not provide per-applicant isolation and are not used for intake.

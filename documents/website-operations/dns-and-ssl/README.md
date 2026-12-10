@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Website-DNS-SSL-Redirects-And-Caching.pdf) · [Word](Pick-Your-AI-Website-DNS-SSL-Redirects-And-Caching.docx) · [web page](Pick-Your-AI-Website-DNS-SSL-Redirects-And-Caching.html) (download and open in a browser)
 
+*From pick-your-ai-website. Original title: DNS, SSL, redirects and caching*
+
 State verified on 2026-10-16. **Change nothing here without recording the before and after state in this file.**
 
 ## Domain and DNS

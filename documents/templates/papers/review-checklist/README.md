@@ -2,9 +2,11 @@
 
 Download: [PDF](Pick-Your-AI-Papers-Review-Checklist-Template.pdf) · [Word](Pick-Your-AI-Papers-Review-Checklist-Template.docx) · [web page](Pick-Your-AI-Papers-Review-Checklist-Template.html) (download and open in a browser)
 
-Reviewer and role:
-Reviewed commit / PR / files / record IDs:
-Review date and scope:
+*From pick-your-ai-papers. Original title: Review record: [exact proposed change]*
+
+Reviewer and role:  
+Reviewed commit / PR / files / record IDs:  
+Review date and scope:  
 Relationship/conflict disclosure:
 
 ## Observations

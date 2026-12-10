@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Asset-Discovery-Capacity-Envelope.pdf) · [Word](Pick-Your-AI-Asset-Discovery-Capacity-Envelope.docx) · [web page](Pick-Your-AI-Asset-Discovery-Capacity-Envelope.html) (download and open in a browser)
 
+*From universal-asset-discovery. Original title: Capacity Envelope and Staged Capacity Model (UAD-E17-WP20-T01)*
+
 - **Issue:** [UAD-E17-WP20-T01 (#1297)](https://github.com/Pick-Your-AI/universal-asset-discovery/issues/1297) · subtask [UAD-E17-WP20-T01-ST01 (#1320)](https://github.com/Pick-Your-AI/universal-asset-discovery/issues/1320)
 - **Parent:** [UAD-E17-WP20 (#1276)](https://github.com/Pick-Your-AI/universal-asset-discovery/issues/1276)
 - **Model & verifier:** [`ops/capacity/e17_wp20_fit_staged_capacity_model.py`](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/ops/capacity/e17_wp20_fit_staged_capacity_model.py)

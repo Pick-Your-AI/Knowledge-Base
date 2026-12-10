@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Papers-Editorial-Governance.pdf) · [Word](Pick-Your-AI-Papers-Editorial-Governance.docx) · [web page](Pick-Your-AI-Papers-Editorial-Governance.html) (download and open in a browser)
 
+*From pick-your-ai-papers. Original title: Editorial governance*
+
 The literature index needs accountable review without turning popularity, institutional affiliation or contribution volume into scientific authority. Editorial acceptance is scoped to the submitted record and its evidence. It is not a universal endorsement of the work.
 
 ## Roles and access

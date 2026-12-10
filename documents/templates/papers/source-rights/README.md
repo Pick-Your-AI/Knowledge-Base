@@ -2,10 +2,12 @@
 
 Download: [PDF](Pick-Your-AI-Papers-Source-Rights-Template.pdf) · [Word](Pick-Your-AI-Papers-Source-Rights-Template.docx) · [web page](Pick-Your-AI-Papers-Source-Rights-Template.html) (download and open in a browser)
 
+*From pick-your-ai-papers. Original title: Source/material/use assessment: [source and scope]*
+
 Assessment state: unknown / under review / scoped decision
-Source ID and exact material:
-Assessor and actual assessment date:
-Primary terms/license/permission URL:
+Source ID and exact material:  
+Assessor and actual assessment date:  
+Primary terms/license/permission URL:  
 Terms version/effective date and actual access result/date:
 
 ## Material and field scope

@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Catalog-Pipeline-Roadmap.pdf) · [Word](Pick-Your-AI-Catalog-Pipeline-Roadmap.docx) · [web page](Pick-Your-AI-Catalog-Pipeline-Roadmap.html) (download and open in a browser)
 
+*From pick-your-ai-catalog-pipeline.*
+
 Milestone rollup for [#123](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/issues/123), as of 2026-12-08. [planning/project-backlog.json](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/planning/project-backlog.json) remains the scope source and [docs/DELIVERY_PLAN.md](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/DELIVERY_PLAN.md) its generated view. This document adds vocabulary coordination, not dates or production promises.
 
 | Milestone | Status | Exit evidence and owner decision |

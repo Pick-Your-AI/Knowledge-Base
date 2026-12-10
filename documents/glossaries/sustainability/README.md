@@ -2,6 +2,8 @@
 
 Download: [PDF](Pick-Your-AI-Sustainability-Glossary.pdf) · [Word](Pick-Your-AI-Sustainability-Glossary.docx) · [web page](Pick-Your-AI-Sustainability-Glossary.html) (download and open in a browser)
 
+*From pick-your-ai-sustainability. Original title: Glossary*
+
 Draft. No term here is frozen. The hand-back copy is `vocab/pick-your-ai-sustainability.yaml` in [Knowledge-Base](https://github.com/Pick-Your-AI/Knowledge-Base).
 
 Basis: **defined** = this repository states the meaning; **named** = the word is used without a definition; **planned** = appears only in open work; **extracted** = read from a field or file name. Seed IDs carry the Knowledge-Base definition.
