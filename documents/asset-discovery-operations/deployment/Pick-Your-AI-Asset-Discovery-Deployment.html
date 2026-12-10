@@ -406,7 +406,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <thead>
 <tr>
 <th>Field</th>
-<th>Baseline (<code>N-<wbr>1</code>)</th>
+<th>Baseline (<code>N-1</code>)</th>
 <th>Candidate (<code>N</code>)</th>
 <th>Verification Rule</th>
 </tr>
@@ -414,8 +414,8 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <tbody>
 <tr>
 <td><code>release_<wbr>id</code></td>
-<td><code>0.<wbr>1.<wbr>0-<wbr>alpha.<wbr>0+synthetic</code></td>
-<td><code>0.<wbr>2.<wbr>0-<wbr>rc.<wbr>1+synthetic</code></td>
+<td><code>0.1.0-<wbr>alpha.0+synthetic</code></td>
+<td><code>0.2.0-<wbr>rc.1+synthetic</code></td>
 <td>Distinct SemVer + <code>+synthetic</code> build marker</td>
 </tr>
 <tr>
@@ -449,7 +449,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <thead>
 <tr>
 <th>Component</th>
-<th>Baseline Identity (<code>N-<wbr>1</code>)</th>
+<th>Baseline Identity (<code>N-1</code>)</th>
 <th>Candidate Identity (<code>N</code>)</th>
 <th>Runtime &amp; Digest Contract</th>
 </tr>
@@ -457,33 +457,33 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <tbody>
 <tr>
 <td><code>uad-<wbr>api</code></td>
-<td><code>uad-<wbr>api</code> <code>1.<wbr>0.<wbr>0</code> (<code>reader: 1</code>)</td>
-<td><code>uad-<wbr>api</code> <code>1.<wbr>1.<wbr>0</code> (<code>reader: 2</code>)</td>
-<td><code>deploy/<wbr>images/<wbr>api/<wbr>Containerfile</code>, <code>deploy/<wbr>api/<wbr>rollout.<wbr>yaml</code>; UID/GID <code>65532:<wbr>65532</code> (<code>nonroot</code>), read-only rootfs, tmpfs <code>/<wbr>tmp</code> &amp; <code>/<wbr>run/<wbr>uad-<wbr>api</code>, <code>127.<wbr>0.<wbr>0.<wbr>1:<wbr>8080</code>, probes <code>/<wbr>healthz</code> &amp; <code>/<wbr>readyz</code>, pinned <code>sha256:&lt;64-<wbr>hex&gt;</code> (<code>digest_<wbr>status: synthetic_<wbr>pinned_<wbr>example</code>)</td>
+<td><code>uad-<wbr>api</code> <code>1.0.0</code> (<code>reader: 1</code>)</td>
+<td><code>uad-<wbr>api</code> <code>1.1.0</code> (<code>reader: 2</code>)</td>
+<td><code>deploy/<wbr>images/<wbr>api/<wbr>Containerfile</code>, <code>deploy/<wbr>api/<wbr>rollout.<wbr>yaml</code>; UID/GID <code>65532:65532</code> (<code>nonroot</code>), read-only rootfs, tmpfs <code>/<wbr>tmp</code> &amp; <code>/<wbr>run/<wbr>uad-<wbr>api</code>, <code>127.0.0.1:8080</code>, probes <code>/<wbr>healthz</code> &amp; <code>/<wbr>readyz</code>, pinned <code>sha256:&lt;64-<wbr>hex&gt;</code> (<code>digest_<wbr>status: synthetic_<wbr>pinned_<wbr>example</code>)</td>
 </tr>
 <tr>
 <td><code>uad-<wbr>dashboard</code></td>
-<td><code>release-<wbr>a</code> (<code>cand-<wbr>a</code>, <code>1.<wbr>0.<wbr>0</code>, <code>&gt;=1.<wbr>0.<wbr>0 &lt;1.<wbr>2.<wbr>0</code>)</td>
-<td><code>release-<wbr>b</code> (<code>cand-<wbr>b</code>, <code>1.<wbr>1.<wbr>0</code>, <code>&gt;=1.<wbr>1.<wbr>0 &lt;2.<wbr>0.<wbr>0</code>)</td>
-<td><code>deploy/<wbr>images/<wbr>dashboard/<wbr>Containerfile</code>, <code>deploy/<wbr>dashboard/<wbr>rollout.<wbr>yaml</code>; UID/GID <code>65532:<wbr>65532</code> (<code>nonroot</code>), read-only rootfs, tmpfs <code>/<wbr>tmp</code> &amp; <code>/<wbr>run/<wbr>uad-<wbr>dashboard</code>, port <code>8081</code>, preview route <code>/<wbr>preview/{candidate_<wbr>id}/</code>, pinned <code>sha256:&lt;64-<wbr>hex&gt;</code></td>
+<td><code>release-<wbr>a</code> (<code>cand-<wbr>a</code>, <code>1.0.0</code>, <code>&gt;=1.0.0 &lt;1.2.0</code>)</td>
+<td><code>release-<wbr>b</code> (<code>cand-<wbr>b</code>, <code>1.1.0</code>, <code>&gt;=1.1.0 &lt;2.0.0</code>)</td>
+<td><code>deploy/<wbr>images/<wbr>dashboard/<wbr>Containerfile</code>, <code>deploy/<wbr>dashboard/<wbr>rollout.<wbr>yaml</code>; UID/GID <code>65532:65532</code> (<code>nonroot</code>), read-only rootfs, tmpfs <code>/<wbr>tmp</code> &amp; <code>/<wbr>run/<wbr>uad-<wbr>dashboard</code>, port <code>8081</code>, preview route <code>/<wbr>preview/{candidate_<wbr>id}/</code>, pinned <code>sha256:&lt;64-<wbr>hex&gt;</code></td>
 </tr>
 <tr>
 <td><code>uad-<wbr>collector</code></td>
-<td><code>uad-<wbr>collector</code> <code>1.<wbr>0.<wbr>0</code> (Wave 1 passive)</td>
-<td><code>uad-<wbr>collector</code> <code>1.<wbr>1.<wbr>0</code> (Wave 1 passive)</td>
+<td><code>uad-<wbr>collector</code> <code>1.0.0</code> (Wave 1 passive)</td>
+<td><code>uad-<wbr>collector</code> <code>1.1.0</code> (Wave 1 passive)</td>
 <td><code>deploy/<wbr>collector/<wbr>manifest.<wbr>yaml</code>; Wave 1 (<code>boinc</code>, <code>foldingathome</code>) <code>opt_<wbr>in_<wbr>eligible</code> (<code>default_<wbr>enabled: false</code>); Waves 2 &amp; 3 (<code>fleet</code>, <code>osquery</code>, <code>apple-<wbr>mdm</code>, <code>android</code>, <code>network</code>) remain <code>gated_<wbr>separate_<wbr>approval</code>; <code>compute_<wbr>opt_<wbr>in_<wbr>default: false</code></td>
 </tr>
 <tr>
 <td><code>postgres</code></td>
-<td><code>postgres:<wbr>16.<wbr>8-<wbr>alpine</code> (<code>160000..<wbr>169999</code>)</td>
-<td><code>postgres:<wbr>16.<wbr>8-<wbr>alpine</code> (<code>160000..<wbr>169999</code>)</td>
-<td><code>dev/<wbr>compose.<wbr>yaml</code> (<code>127.<wbr>0.<wbr>0.<wbr>1:<wbr>54329/<wbr>uad_<wbr>dev</code>) or isolated <code>staging_<wbr>disposable</code> / <code>uad_<wbr>restore_<wbr>test_*</code> target (<code>deploy/<wbr>postgres/<wbr>bootstrap.<wbr>sql</code>)</td>
+<td><code>postgres:16.8-<wbr>alpine</code> (<code>160000..169999</code>)</td>
+<td><code>postgres:16.8-<wbr>alpine</code> (<code>160000..169999</code>)</td>
+<td><code>dev/<wbr>compose.<wbr>yaml</code> (<code>127.0.0.1:54329/<wbr>uad_<wbr>dev</code>) or isolated <code>staging_<wbr>disposable</code> / <code>uad_<wbr>restore_<wbr>test_*</code> target (<code>deploy/<wbr>postgres/<wbr>bootstrap.<wbr>sql</code>)</td>
 </tr>
 <tr>
 <td><code>schema_<wbr>migration</code></td>
 <td><code>0001_<wbr>device_<wbr>labels</code> (<code>expand</code>, readers <code>[1]</code>)</td>
 <td><code>0002_<wbr>display_<wbr>name_<wbr>expand</code> (<code>expand</code>, readers <code>[1, 2]</code>) -&gt; <code>0003_<wbr>drop_<wbr>label_<wbr>contract</code> (<code>contract</code>, readers <code>[2]</code>)</td>
-<td><code>database/<wbr>migrate/<wbr>releases/<wbr>synthetic/</code>; release checksums <code>0001</code>: <code>sha256:<wbr>5becd63b...</code>, <code>0002</code>: <code>sha256:<wbr>da999c43...</code>, <code>0003</code>: <code>sha256:<wbr>c87883f5...</code></td>
+<td><code>database/<wbr>migrate/<wbr>releases/<wbr>synthetic/</code>; release checksums <code>0001</code>: <code>sha256:5becd63b...</code>, <code>0002</code>: <code>sha256:<wbr>da999c43...</code>, <code>0003</code>: <code>sha256:<wbr>c87883f5...</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -502,21 +502,21 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <tr>
 <td><code>dev</code> / <code>local_<wbr>lab_<wbr>synthetic</code></td>
 <td><code>config/<wbr>overlays/<wbr>dev.<wbr>json</code></td>
-<td><code>http://<wbr>127.<wbr>0.<wbr>0.<wbr>1:*</code></td>
+<td><code>http://127.0.0.1:*</code></td>
 <td><code>secretref://<wbr>local-<wbr>test/...</code></td>
 <td>Allowed (<code>default_<wbr>tenant_<wbr>id: tenant-<wbr>dev-<wbr>example</code>)</td>
 </tr>
 <tr>
 <td><code>staging</code> / <code>staging_<wbr>disposable</code></td>
 <td><code>config/<wbr>overlays/<wbr>staging.<wbr>json</code></td>
-<td><code>https://*.<wbr>staging.<wbr>uad.<wbr>example</code> (<code>TLSv1.<wbr>3</code>, mTLS)</td>
+<td><code>https://*.<wbr>staging.<wbr>uad.<wbr>example</code> (<code>TLSv1.3</code>, mTLS)</td>
 <td><code>secretref://<wbr>staging/...</code></td>
 <td>Allowed (<code>default_<wbr>tenant_<wbr>id: null</code>, synthetic only)</td>
 </tr>
 <tr>
 <td><code>production</code></td>
 <td><code>config/<wbr>overlays/<wbr>production.<wbr>json</code></td>
-<td><code>https://*.<wbr>prod.<wbr>uad.<wbr>example</code> (<code>TLSv1.<wbr>3</code>, mTLS)</td>
+<td><code>https://*.<wbr>prod.<wbr>uad.<wbr>example</code> (<code>TLSv1.3</code>, mTLS)</td>
 <td><code>secretref://<wbr>production/...</code></td>
 <td><strong>Blocked (<code>not_<wbr>supported</code>)</strong> in operator walkthrough</td>
 </tr>
@@ -576,7 +576,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 </tr>
 <tr>
 <td><strong>Safe Reversible Rollback</strong></td>
-<td><code>app_<wbr>rollback_<wbr>only</code> (<code>uad-<wbr>api</code> <code>1.<wbr>1.<wbr>0</code> -&gt; <code>1.<wbr>0.<wbr>0</code>, <code>uad-<wbr>dashboard</code> <code>release-<wbr>b</code> -&gt; <code>release-<wbr>a</code>) while <code>0002_<wbr>display_<wbr>name_<wbr>expand</code> window (<code>readers: [1, 2]</code>) is open; rolling back <code>0002</code> -&gt; <code>0001</code> <strong>only</strong> when zero <code>reader 2</code> instances remain active (<code>active_<wbr>readers == [1]</code>)</td>
+<td><code>app_<wbr>rollback_<wbr>only</code> (<code>uad-<wbr>api</code> <code>1.1.0</code> -&gt; <code>1.0.0</code>, <code>uad-<wbr>dashboard</code> <code>release-<wbr>b</code> -&gt; <code>release-<wbr>a</code>) while <code>0002_<wbr>display_<wbr>name_<wbr>expand</code> window (<code>readers: [1, 2]</code>) is open; rolling back <code>0002</code> -&gt; <code>0001</code> <strong>only</strong> when zero <code>reader 2</code> instances remain active (<code>active_<wbr>readers == [1]</code>)</td>
 <td>Preserves additive schema columns inertly; zero data loss; does not touch <code>user_<wbr>data.<wbr>raw_<wbr>envelopes</code>.</td>
 </tr>
 <tr>
@@ -634,13 +634,13 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <td><code>1</code></td>
 <td><code>schema_<wbr>expand</code></td>
 <td>Apply <code>0002_<wbr>display_<wbr>name_<wbr>expand</code> (<code>phase: expand</code>, <code>destructive: false</code>, <code>readers: [1, 2]</code>) as <code>uad_<wbr>migrator</code></td>
-<td>API <code>1.<wbr>1.<wbr>0</code> <code>/<wbr>readyz</code> fails with <code>503 old_<wbr>schema_<wbr>revision</code> or <code>pending_<wbr>migrations</code> if run before <code>0002</code></td>
+<td>API <code>1.1.0</code> <code>/<wbr>readyz</code> fails with <code>503 old_<wbr>schema_<wbr>revision</code> or <code>pending_<wbr>migrations</code> if run before <code>0002</code></td>
 </tr>
 <tr>
 <td><code>2</code></td>
 <td><code>api_<wbr>rollout</code></td>
-<td>Stage <code>uad-<wbr>api</code> <code>1.<wbr>1.<wbr>0</code> (<code>max_<wbr>unavailable: 0</code>, <code>max_<wbr>surge: 1</code>), wait for <code>/<wbr>readyz == 200</code>, drain <code>1.<wbr>0.<wbr>0</code>, verify <code>negotiate("1.<wbr>0.<wbr>0")</code> &amp; <code>negotiate("1.<wbr>1.<wbr>0")</code></td>
-<td>Unready candidate receives <code>0</code> routed requests; <code>0.<wbr>9.<wbr>0</code> (<code>sunset</code>) &amp; unknown versions refused</td>
+<td>Stage <code>uad-<wbr>api</code> <code>1.1.0</code> (<code>max_<wbr>unavailable: 0</code>, <code>max_<wbr>surge: 1</code>), wait for <code>/<wbr>readyz == 200</code>, drain <code>1.0.0</code>, verify <code>negotiate("1.0.0")</code> &amp; <code>negotiate("1.1.0")</code></td>
+<td>Unready candidate receives <code>0</code> routed requests; <code>0.9.0</code> (<code>sunset</code>) &amp; unknown versions refused</td>
 </tr>
 <tr>
 <td><code>3</code></td>
@@ -663,7 +663,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <tr>
 <td><code>6</code></td>
 <td><code>schema_<wbr>contract_<wbr>optional</code></td>
-<td><strong>Only after</strong> <code>active_<wbr>readers == [2]</code> (<code>1.<wbr>0.<wbr>0</code> drained to 0), supply content-bound token <code>up:<wbr>0003:&lt;checksum16&gt;</code> + independent approval, archive <code>label</code>, run <code>0003_<wbr>drop_<wbr>label_<wbr>contract</code></td>
+<td><strong>Only after</strong> <code>active_<wbr>readers == [2]</code> (<code>1.0.0</code> drained to 0), supply content-bound token <code>up:0003:&lt;checksum16&gt;</code> + independent approval, archive <code>label</code>, run <code>0003_<wbr>drop_<wbr>label_<wbr>contract</code></td>
 <td>Blocked by <code>GateError</code> (<code>READER_<wbr>WINDOW_<wbr>VIOLATION</code>) if <code>reader 1</code> remains active, or missing/invalid approval token</td>
 </tr>
 </tbody>
@@ -826,7 +826,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <td><code>expected_<wbr>fail_<wbr>blocked</code></td>
 <td><code>DATABASE_<wbr>ENGINEER</code></td>
 <td>Escalate to <code>RELEASE_<wbr>MANAGER</code> and <code>SRE_<wbr>ENGINEER</code>; do not bypass gate</td>
-<td>Drain <code>N-<wbr>1</code> readers or author forward-repair release <code>NNNN+1</code> + <code>DATABASE_<wbr>ENGINEER</code> &amp; <code>RELEASE_<wbr>MANAGER</code> review</td>
+<td>Drain <code>N-1</code> readers or author forward-repair release <code>NNNN+1</code> + <code>DATABASE_<wbr>ENGINEER</code> &amp; <code>RELEASE_<wbr>MANAGER</code> review</td>
 </tr>
 <tr>
 <td><code>STOP-<wbr>FAILED-<wbr>HEALTH-<wbr>CHECK</code></td>
@@ -916,7 +916,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <tr>
 <td><code>rollback_<wbr>anchor</code></td>
 <td><code>last_<wbr>compatible_<wbr>version</code>, <code>last_<wbr>compatible_<wbr>digest</code>, <code>backup</code> (<code>backup_<wbr>id</code>, <code>backup_<wbr>digest</code>, <code>verified</code>, <code>disposable</code>, <code>encryption_<wbr>verified</code>), <code>recovery_<wbr>point</code> (<code>recovery_<wbr>point_<wbr>id</code>, <code>lsn</code>, <code>captured_<wbr>at</code>, <code>verified</code>), <code>isolated_<wbr>restore_<wbr>target</code></td>
-<td><code>sha256:&lt;64-<wbr>hex&gt;</code> formats; <code>disposable == true</code>; <code>isolated_<wbr>restore_<wbr>target</code> matches <code>^uad_<wbr>restore_<wbr>test_[a-<wbr>z0-<wbr>9_]+$</code></td>
+<td><code>sha256:&lt;64-<wbr>hex&gt;</code> formats; <code>disposable == true</code>; <code>isolated_<wbr>restore_<wbr>target</code> matches <code>^uad_<wbr>restore_<wbr>test_[a-<wbr>z0-9_]+$</code></td>
 </tr>
 <tr>
 <td><code>rollback_<wbr>decision</code></td>

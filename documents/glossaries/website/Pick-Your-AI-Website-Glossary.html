@@ -480,182 +480,182 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <td>component kind</td>
 <td><code>upper.<wbr>Classification</code></td>
 <td>One of the 29 canonical identifiers in <code>contracts/<wbr>v1/<wbr>schemas/<wbr>component-<wbr>registry.<wbr>json</code> (<code>workload</code> through <code>cost_<wbr>policy</code>), each assigned a tier (<code>T0</code>–<code>T6</code>), cardinality (<code>one</code> or <code>many</code>), and registry activation (<code>always</code>, <code>non_<wbr>api</code>, <code>self_<wbr>hosted</code>, <code>optional</code>). Distinct from subtype fields (<code>source_<wbr>type</code>, <code>hosting_<wbr>type</code>, <code>accelerator_<wbr>type</code>).</td>
-<td><code>src/<wbr>contracts/<wbr>registry.<wbr>ts:<wbr>10-<wbr>22</code></td>
+<td><code>src/<wbr>contracts/<wbr>registry.<wbr>ts:10-22</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>stack_<wbr>tier</code></td>
 <td>stack tier</td>
 <td><code>upper.<wbr>Classification</code></td>
 <td>One of the seven ordered layers <code>T0</code>–<code>T6</code> grouping component kinds in the registry; mapped 1:1 to UI <code>LAYERS</code> without introducing a parallel taxonomy (<code>TIER_<wbr>LABELS</code>, <code>TIER_<wbr>SUMMARIES</code>).</td>
-<td><code>src/<wbr>lib/<wbr>layers.<wbr>ts:<wbr>3-<wbr>31</code></td>
+<td><code>src/<wbr>lib/<wbr>layers.<wbr>ts:3-31</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>display_<wbr>label_<wbr>sidecar</code></td>
 <td>display label sidecar</td>
 <td><code>upper.<wbr>Document</code></td>
-<td>The independently pinned English 1.0.0 JSON artifact (<code>contracts/<wbr>display-<wbr>labels/<wbr>v1.<wbr>0.<wbr>0.<wbr>json</code>) mapping the 29 <code>ComponentKind</code> IDs to human UI names (<code>KIND_<wbr>LABELS</code>); display names are never used as identifiers.</td>
-<td><code>src/<wbr>contracts/<wbr>presentation.<wbr>ts:<wbr>4-<wbr>33</code></td>
+<td>The independently pinned English 1.0.0 JSON artifact (<code>contracts/<wbr>display-<wbr>labels/<wbr>v1.0.0.<wbr>json</code>) mapping the 29 <code>ComponentKind</code> IDs to human UI names (<code>KIND_<wbr>LABELS</code>); display names are never used as identifiers.</td>
+<td><code>src/<wbr>contracts/<wbr>presentation.<wbr>ts:4-33</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>catalog_<wbr>item</code></td>
 <td>catalog item</td>
 <td><code>upper.<wbr>Artifact</code></td>
 <td>A versioned, schema-validated component record (<code>id</code>, <code>kind</code>, <code>tier</code>, <code>name</code>, <code>version</code>, <code>status</code>, <code>billing_<wbr>class</code>, <code>spec</code>, <code>provenance</code>, <code>updated_<wbr>at</code>) loaded from an immutable <code>CatalogSnapshot</code>.</td>
-<td><code>contracts/<wbr>v1/<wbr>schemas/<wbr>catalog-<wbr>item.<wbr>schema.<wbr>json:<wbr>1-<wbr>90</code></td>
+<td><code>contracts/<wbr>v1/<wbr>schemas/<wbr>catalog-<wbr>item.<wbr>schema.<wbr>json:1-90</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>catalog_<wbr>snapshot</code></td>
 <td>catalog snapshot</td>
 <td><code>upper.<wbr>Document</code></td>
 <td>An immutable, timestamped (<code>captured_<wbr>at</code>) collection of <code>CatalogItem</code> records identified by <code>snapshot.<wbr>id</code> and pinned inside <code>BuildSnapshot.<wbr>locks.<wbr>catalog_<wbr>snapshot_<wbr>id</code>.</td>
-<td><code>src/<wbr>data/<wbr>types.<wbr>ts:<wbr>21-<wbr>28</code></td>
+<td><code>src/<wbr>data/<wbr>types.<wbr>ts:21-28</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>build_<wbr>snapshot</code></td>
 <td>build snapshot</td>
 <td><code>upper.<wbr>Configuration</code></td>
-<td>An immutable, revisioned user stack configuration (<code>schema_<wbr>version: "1.<wbr>0.<wbr>0"</code>, integer <code>revision &gt;= 1</code>, <code>lifecycle</code>, <code>objectives</code>, <code>locks</code>, <code>selections</code>, <code>links</code>, <code>policy</code>). Every edit increments <code>revision</code>; retention keeps up to <code>MAX_<wbr>REVISIONS_<wbr>KEPT = 50</code>.</td>
-<td><code>src/<wbr>domain/<wbr>build.<wbr>ts:<wbr>1-<wbr>38</code></td>
+<td>An immutable, revisioned user stack configuration (<code>schema_<wbr>version: "1.0.0"</code>, integer <code>revision &gt;= 1</code>, <code>lifecycle</code>, <code>objectives</code>, <code>locks</code>, <code>selections</code>, <code>links</code>, <code>policy</code>). Every edit increments <code>revision</code>; retention keeps up to <code>MAX_<wbr>REVISIONS_<wbr>KEPT = 50</code>.</td>
+<td><code>src/<wbr>domain/<wbr>build.<wbr>ts:1-38</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>selection_<wbr>role</code></td>
 <td>selection role</td>
 <td><code>upper.<wbr>Role</code></td>
 <td>Purpose of a <code>Selection</code> within a <code>ComponentKind</code> (<code>primary</code> for the first/single selection, or distinct roles such as <code>secondary</code>/<code>tertiary</code> for <code>cardinality: many</code> kinds). Contract rules target <code>role: "primary"</code>.</td>
-<td><code>src/<wbr>domain/<wbr>build.<wbr>ts:<wbr>6-<wbr>8,119</code></td>
+<td><code>src/<wbr>domain/<wbr>build.<wbr>ts:6-8,119</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>cas_<wbr>revision</code></td>
 <td>CAS revision</td>
 <td><code>upper.<wbr>Identifier</code></td>
 <td>Monotonic integer <code>BuildSnapshot.<wbr>revision</code> used for compare-and-swap (<code>expectedRevision</code> / HTTP <code>If-<wbr>Match</code>) persistence in <code>BuildRepository.<wbr>save</code>; stale writers fail with <code>DataError('conflict')</code>.</td>
-<td><code>src/<wbr>data/<wbr>types.<wbr>ts:<wbr>42-<wbr>48</code></td>
+<td><code>src/<wbr>data/<wbr>types.<wbr>ts:42-48</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>starter_<wbr>stack</code></td>
 <td>starter stack</td>
 <td><code>upper.<wbr>Configuration</code></td>
 <td>An explicit, pre-populated demonstration <code>BuildSnapshot</code> offered on <code>/<wbr>templates</code> (<code>src/<wbr>data/<wbr>fixture/<wbr>starters.<wbr>ts</code>); never auto-selected on first visit so an unconfigured builder starts blank.</td>
-<td><code>CHANGELOG.<wbr>md:<wbr>14,34</code></td>
+<td><code>CHANGELOG.<wbr>md:14,34</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>kind_<wbr>need</code></td>
 <td>kind need</td>
 <td><code>upper.<wbr>Status</code></td>
 <td>App-level activation status (<code>needed</code>, <code>not_<wbr>needed</code>, <code>optional</code>, <code>depends_<wbr>on_<wbr>mode</code>) computed by <code>kindNeed(kind, mode)</code> from registry activation and the build's <code>deployment_<wbr>mode</code>.</td>
-<td><code>src/<wbr>domain/<wbr>activation.<wbr>ts:<wbr>82-<wbr>99</code></td>
+<td><code>src/<wbr>domain/<wbr>activation.<wbr>ts:82-99</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>rule_<wbr>outcome</code></td>
 <td>rule outcome</td>
 <td><code>upper.<wbr>Status</code></td>
 <td>Per-rule evaluation result from <code>EvaluationReport.<wbr>findings[].<wbr>outcome</code> (<code>pass</code>, <code>fail</code>, <code>unknown</code>, <code>skipped</code>). <code>unknown</code> is never treated as <code>pass</code>; UI <code>worstOutcome</code> orders findings <code>fail &gt; unknown &gt; pass &gt; skipped</code>.</td>
-<td><code>src/<wbr>components/<wbr>status.<wbr>tsx:<wbr>9,12-<wbr>17,46-<wbr>52</code></td>
+<td><code>src/<wbr>components/<wbr>status.<wbr>tsx:9,12-17,46-52</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>rule_<wbr>severity</code></td>
 <td>rule severity</td>
 <td><code>upper.<wbr>Status</code></td>
 <td>Separate impact axis on a <code>Finding</code> (<code>error</code>, <code>warning</code>, <code>info</code>), rendered alongside an icon and word—never color alone.</td>
-<td><code>src/<wbr>components/<wbr>status.<wbr>tsx:<wbr>10,19-<wbr>23</code></td>
+<td><code>src/<wbr>components/<wbr>status.<wbr>tsx:10,19-23</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>compatibility_<wbr>verdict</code></td>
 <td>compatibility verdict</td>
 <td><code>upper.<wbr>Status</code></td>
 <td>App-level hypothetical option status (<code>compatible</code>, <code>incompatible</code>, <code>unknown</code>) returned by <code>CompatibilityEvaluator.<wbr>compatibleOptions</code> for catalog selection buckets; UI renders <code>compatible</code> as qualified <code>"No rule failures"</code>.</td>
-<td><code>src/<wbr>data/<wbr>types.<wbr>ts:<wbr>56-<wbr>79</code></td>
+<td><code>src/<wbr>data/<wbr>types.<wbr>ts:56-79</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>deployment_<wbr>readiness</code></td>
 <td>deployment readiness</td>
 <td><code>upper.<wbr>Status</code></td>
 <td>Report-level readiness enum on <code>EvaluationReport</code>; the contract schema allows <code>ready</code>, <code>blocked</code>, and <code>needs_<wbr>review</code>, while the website's <code>RuleEvaluator</code> emits only <code>blocked</code> or <code>needs_<wbr>review</code> (compatibility passes alone never emit <code>ready</code>).</td>
-<td><code>src/<wbr>domain/<wbr>evaluator.<wbr>ts:<wbr>360-<wbr>363</code></td>
+<td><code>src/<wbr>domain/<wbr>evaluator.<wbr>ts:360-363</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>on_<wbr>unknown_<wbr>policy</code></td>
 <td>on-unknown policy</td>
 <td><code>upper.<wbr>Rule</code></td>
 <td>Rule-level fallback directive (<code>block</code>, <code>review</code>, <code>defer</code>) governing how an <code>unknown</code> assertion affects <code>EvaluationReport.<wbr>result</code> (<code>valid</code>, <code>invalid</code>, <code>indeterminate</code>) and <code>deployment_<wbr>readiness</code>.</td>
-<td><code>contracts/<wbr>v1/<wbr>schemas/<wbr>ruleset.<wbr>schema.<wbr>json:<wbr>40-<wbr>47</code></td>
+<td><code>contracts/<wbr>v1/<wbr>schemas/<wbr>ruleset.<wbr>schema.<wbr>json:40-47</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>graph_<wbr>invalidation</code></td>
 <td>graph invalidation</td>
 <td><code>upper.<wbr>Activity</code></td>
 <td>Bidirectional adjacency traversal (<code>affectedByChange</code>) over <code>DependencyGraph.<wbr>edges</code> active before or after a selection change; edges with <code>undefined</code> activation conservatively trigger re-evaluation.</td>
-<td><code>src/<wbr>domain/<wbr>invalidation.<wbr>ts:<wbr>21-<wbr>46</code></td>
+<td><code>src/<wbr>domain/<wbr>invalidation.<wbr>ts:21-46</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>evaluation_<wbr>number</code></td>
 <td>evaluator number</td>
 <td><code>upper.<wbr>Measurement</code></td>
 <td>Private-branded exact decimal (<code>#coefficient * 10^exponent</code>) used by <code>RuleEvaluator</code> for ordering and metric summation without money-scale rounding; plain JSON objects imitating internal keys resolve to <code>UNKNOWN</code>.</td>
-<td><code>src/<wbr>domain/<wbr>evaluation-<wbr>number.<wbr>ts:<wbr>1-<wbr>71</code></td>
+<td><code>src/<wbr>domain/<wbr>evaluation-<wbr>number.<wbr>ts:1-71</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>billing_<wbr>class</code></td>
 <td>billing class</td>
 <td><code>upper.<wbr>Offering</code></td>
 <td>Catalog item pricing category (<code>free</code>, <code>included</code>, <code>metered</code>, <code>unknown</code>). <code>unknown</code> is never zero cost; <code>free</code>/<code>included</code> requires verified provenance or explicit <code>allow_<wbr>unverified_<wbr>catalog_<wbr>items</code> build policy.</td>
-<td><code>src/<wbr>domain/<wbr>cost.<wbr>ts:<wbr>5-<wbr>10</code></td>
+<td><code>src/<wbr>domain/<wbr>cost.<wbr>ts:5-10</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>cost_<wbr>coverage</code></td>
 <td>cost coverage</td>
 <td><code>upper.<wbr>Status</code></td>
 <td>Completeness indicator on <code>CostEstimate</code> (<code>complete</code>, <code>partial</code>, <code>unknown</code>). <code>partial</code> estimates display as a lower bound (<code>≥ … + unpriced</code>); <code>unknown</code> renders as <code>Unknown</code>, never <code>$0</code>.</td>
-<td><code>src/<wbr>lib/<wbr>item-<wbr>cost.<wbr>ts:<wbr>215-<wbr>254</code></td>
+<td><code>src/<wbr>lib/<wbr>item-<wbr>cost.<wbr>ts:215-254</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>evidence_<wbr>date</code></td>
 <td>evidence date</td>
 <td><code>upper.<wbr>Evidence</code></td>
 <td>Descriptive <code>(checkedAt, basis)</code> record (<code>source_<wbr>check</code>, <code>item_<wbr>update</code>, <code>capture</code>) displayed without age-based TTL or expiry (<code>Research #41</code>); age alone never marks a record stale.</td>
-<td><code>src/<wbr>domain/<wbr>freshness.<wbr>ts:<wbr>7-<wbr>29</code></td>
+<td><code>src/<wbr>domain/<wbr>freshness.<wbr>ts:7-29</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>recorded_<wbr>verification</code></td>
 <td>recorded verification</td>
 <td><code>upper.<wbr>Status</code></td>
 <td>Provenance <code>verification_<wbr>status</code> (<code>verified</code>, <code>user_<wbr>supplied</code>, <code>estimated</code>, <code>unverified</code>), displayed as <code>"Recorded: verified"</code> with a caveat noting historical checks do not prove current independent verification.</td>
-<td><code>src/<wbr>features/<wbr>builder/<wbr>evidence.<wbr>ts:<wbr>16-<wbr>28,42-<wbr>51</code></td>
+<td><code>src/<wbr>features/<wbr>builder/<wbr>evidence.<wbr>ts:16-28,42-51</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>synthetic_<wbr>flag</code></td>
 <td>synthetic flag</td>
 <td><code>upper.<wbr>Status</code></td>
 <td>Explicit marker (<code>tags: ['synthetic']</code> and UI <code>Synthetic</code> badge) identifying fictional demonstration catalog items, pricebook rates, and starter builds in preview mode.</td>
-<td><code>src/<wbr>components/<wbr>status.<wbr>tsx:<wbr>62-<wbr>69</code></td>
+<td><code>src/<wbr>components/<wbr>status.<wbr>tsx:62-69</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>data_<wbr>mode</code></td>
 <td>data mode</td>
 <td><code>upper.<wbr>Configuration</code></td>
 <td>Build-time provider selector <code>VITE_<wbr>DATA_<wbr>MODE</code> (<code>fixture</code> or <code>http</code>) stamped into <code>dist/<wbr>version.<wbr>json</code> (<code>dataMode</code>); invalid values fail the Vite build.</td>
-<td><code>scripts/<wbr>version-<wbr>plugin.<wbr>ts:<wbr>26-<wbr>30</code></td>
+<td><code>scripts/<wbr>version-<wbr>plugin.<wbr>ts:26-30</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>build_<wbr>export</code></td>
 <td>build export</td>
 <td><code>upper.<wbr>Document</code></td>
 <td>Portable JSON envelope (<code>format: "pickyour.<wbr>ai/<wbr>build-<wbr>export"</code>, <code>formatVersion: 1</code>, <code>MAX_<wbr>IMPORT_<wbr>BYTES = 512 KiB</code>) or <code>#b1.&lt;base64url&gt;</code> URL-fragment share payload validated strictly against <code>BuildSnapshot</code> schema on import.</td>
-<td><code>src/<wbr>domain/<wbr>share.<wbr>ts:<wbr>11-<wbr>135</code></td>
+<td><code>src/<wbr>domain/<wbr>share.<wbr>ts:11-135</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>catalog_<wbr>slug</code></td>
 <td>catalog URL slug</td>
 <td><code>upper.<wbr>Identifier</code></td>
 <td>URL-safe component identifier encoding <code>.</code> as <code>~</code> (<code>idToSlug</code>/<code>slugToId</code>) so Apache SPA fallback on static hosting does not mistake dotted catalog IDs for file extensions.</td>
-<td><code>src/<wbr>lib/<wbr>catalog-<wbr>view.<wbr>ts:<wbr>12-<wbr>13</code></td>
+<td><code>src/<wbr>lib/<wbr>catalog-<wbr>view.<wbr>ts:12-13</code></td>
 </tr>
 <tr>
 <td><code>term.<wbr>website.<wbr>build_<wbr>stamp</code></td>
 <td>build version stamp</td>
 <td><code>upper.<wbr>Document</code></td>
 <td>Emitted <code>dist/<wbr>version.<wbr>json</code> object (<code>commit</code>, <code>builtAt</code>, <code>contractVersion</code>, <code>contractSourceSha</code>, <code>dataMode</code>) verified by <code>scripts/<wbr>check-<wbr>dist.<wbr>mjs</code> and displayed in the site footer.</td>
-<td><code>scripts/<wbr>check-<wbr>dist.<wbr>mjs:<wbr>8-<wbr>20</code></td>
+<td><code>scripts/<wbr>check-<wbr>dist.<wbr>mjs:8-20</code></td>
 </tr>
 </tbody>
 </table></div>

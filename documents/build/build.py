@@ -107,7 +107,7 @@ def one(doc):
     body=re.sub(r'<(/?)h1\b',r'<\1h2',body)
     body=re.sub(r'<table.*?</table>',lambda m:'<div class="scroll">'+m[0]+'</div>',body,flags=re.S)
     e=html.escape
-    def brk(m): return re.sub(r'(<code>)(.*?)(</code>)',lambda c:c[1]+re.sub(r'([._/:@-])(?=\w)',r'\1<wbr>',c[2])+c[3],m[0],flags=re.S)
+    def brk(m): return re.sub(r'(<code>)(.*?)(</code>)',lambda c:c[1]+re.sub(r'([._/:@-])(?=[A-Za-z_])',r'\1<wbr>',c[2])+c[3],m[0],flags=re.S)
     body=re.sub(r'<table.*?</table>',brk,body,flags=re.S)
     cols=max([len(re.findall(r'<t[hd][ >]',x)) for x in re.findall(r'<tr.*?</tr>',body,re.S)] or [0]); wide=cols>=5
     foot=f'<footer><div class="wrap"><p>Copy of <a href="{url}">{e(path)}</a> in {e(repo)}, version <code>{sha}</code>. The original is the official version.</p><p>Pick Your AI is a volunteer project that is being set up as a non-profit. <a href="https://pickyour.ai">pickyour.ai</a></p></div></footer>'
