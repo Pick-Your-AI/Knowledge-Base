@@ -97,13 +97,81 @@ To keep real problems visible:
 
 *For everyone*
 
-You don’t need conventional or signed commits unless a repository asks for them. Make the pull request title a clear instruction, such as “Add a beginner lesson on prompts”. With squash merging, it becomes the history.
+You don’t need conventional commits unless a repository asks for them. Signing is optional for now; [here’s how to get ready](#signing-your-commits). Make the pull request title a clear instruction, such as “Add a beginner lesson on prompts”. With squash merging, it becomes the history.
 
 ### Where to find it
 
 - Before merging, select the pencil beside the pull request title, rewrite it, and select **Save**.
 
   <picture><source media="(prefers-color-scheme: dark)" srcset="images/commit-1-title-dark.png"><img src="images/commit-1-title.png" alt="Pull request title being edited"></picture>
+
+## Signing your commits
+
+*For everyone*
+
+> **Not required yet.** We plan to require signed commits later, but there’s no date. If you set this up now, your work won’t get stuck when we do.
+
+Signing proves a commit really came from you. GitHub shows a **Verified** badge beside it. Setup takes a few minutes, once per computer.
+
+**Only edit files on GitHub’s website?** You’re done. GitHub signs those commits for you.
+
+### Step by step
+
+1.  Open Terminal on Mac or Linux, or Git Bash on Windows. Check that Git is version 2.34 or newer:
+
+    ``` bash
+    git --version
+    ```
+
+2.  Make a signing key. If it asks to overwrite a file, type `n`, because you already have one. A passphrase is optional, but safer.
+
+    ``` bash
+    mkdir -p ~/.ssh
+    ssh-keygen -t ed25519 -f ~/.ssh/git-signing -C "git signing"
+    ```
+
+3.  Tell Git to sign every commit with it:
+
+    ``` bash
+    git config --global gpg.format ssh
+    git config --global user.signingkey ~/.ssh/git-signing.pub
+    git config --global commit.gpgsign true
+    ```
+
+4.  Show your public key, then copy the whole line. Never share the file without `.pub`; that one is private.
+
+    ``` bash
+    cat ~/.ssh/git-signing.pub
+    ```
+
+5.  On GitHub, open [Add new SSH key](https://github.com/settings/ssh/new). Give it a title, change **Key type** to **Signing Key**, paste the key, and select **Add SSH key**.
+
+    <picture><source media="(prefers-color-scheme: dark)" srcset="images/sign-1-key-dark.png"><img src="images/sign-1-key.png" alt="Add new SSH key form with the key type set to Signing Key"></picture>
+
+6.  Commit and push something, then open your pull request’s **Commits** tab. Look for **Verified**.
+
+    <picture><source media="(prefers-color-scheme: dark)" srcset="images/sign-2-verified-dark.png"><img src="images/sign-2-verified.png" alt="Pull request commits with the Verified badge ringed"></picture>
+
+### If it doesn’t work
+
+| You see | Try this |
+|----|----|
+| Unverified | The key was probably added as an Authentication Key. Add it again as a Signing Key. |
+| Still Unverified | Run `git config user.email`. That address must be verified in your [GitHub email settings](https://github.com/settings/emails). |
+| No badge | The commit isn’t signed. Repeat step 3, then make a new commit. |
+| It works on one computer only | Repeat the steps on each computer. AI coding tools that run in the cloud need their own setup. |
+
+### When signing becomes required
+
+One unsigned commit on your branch can block the whole pull request, even with squash merging. To sign the commits already on your own branch, run:
+
+``` bash
+git fetch origin
+git rebase --force-rebase origin/main
+git push --force-with-lease
+```
+
+This rewrites the branch, so check first that nobody else is working on it. From a fork, sync the fork before you start.
 
 ## Where to talk
 
