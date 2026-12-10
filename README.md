@@ -23,3 +23,7 @@
 </div>
 
 ---
+
+## Guides
+
+- [Best practices](best-practices/README.md): how we work together on GitHub. Also available as PDF, Word and a web page.
