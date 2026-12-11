@@ -31,7 +31,7 @@ curl -sI --resolve "pickyour.ai:443:$GODADDY_HOST" https://pickyour.ai/   # expe
 | `release <sha> version.json does not match` | Artifact from a different commit | Re-run the workflow. Never upload by hand. |
 | Verify: `version.json commit '<old>' != <new>` | Activation did not complete, or a cache is serving stale JSON | Check `status` on the host. Check `cf-cache-status` (must be `DYNAMIC` or `BYPASS`). Purge that URL in Cloudflare if needed. |
 | Every path returns **500** | Broken `.htaccess` (unsupported directive) | The deploy restores automatically. Test the change in a probe sub-dir ([release-procedure.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/release-procedure.md)). |
-| Every path returns **403** | Docroot empty or not traversable | `ls -ld ~/public_html/pickyour.ai` must be `drwxr-xr-x`. `chmod 755` it, then re-run the deploy. |
+| Every path returns **403** | Docroot empty or not traversable | `ls -ld [site folder]` must be `drwxr-xr-x`. `chmod 755` it, then re-run the deploy. |
 | **403** for some visitors or regions only | Cloudflare published a range the origin lock doesn't list | Compare https://www.cloudflare.com/ips/ with the list in `public/.htaccess` and add the range in a PR. |
 | Direct `--resolve` request returns **403** | Expected: the origin lock | Test through Cloudflare instead. |
 | Deep link returns **404** | SPA fallback missing, or the route contains a dot (`/b/x.json`) | Routes must not end in `.ext`. Check that `public/.htaccess` is in `dist/`. |
@@ -45,7 +45,7 @@ curl -sI --resolve "pickyour.ai:443:$GODADDY_HOST" https://pickyour.ai/   # expe
 
 ## Known incidents
 
-- **2026-10-16, first deploy run [38921731368](https://github.com/Pick-Your-AI/pickyour.ai/actions/runs/38921731368).** Activation failed because CageFS has no `/dev/fd`, so nothing was changed. While the fix was being tested by hand, an `rsync -a` from a `mktemp` dir set the docroot directory to mode 700 and the user's own group, where it had been `750 user:nobody`. The account cannot `chgrp` back to `nobody`, so the docroot is now `755 user:user`. That is functionally equivalent, because the parent `public_html` is still `750 user:nobody`, which keeps other accounts out. Fixed in PR #8: `-rlt` only, and the mode is re-asserted after every sync.
+- **2026-10-16, first deploy run [38921731368](https://github.com/Pick-Your-AI/pickyour.ai/actions/runs/38921731368).** Activation failed because CageFS has no `/dev/fd`, so nothing was changed. While the fix was being tested by hand, an `rsync -a` from a `mktemp` dir set the docroot directory to mode 700 and the user's own group, where it had been `750 user:nobody`. The account cannot `chgrp` back to `nobody`, so the docroot is now `755 user:user`. That is functionally equivalent, because the parent `[parent folder]` is still `750 user:nobody`, which keeps other accounts out. Fixed in PR #8: `-rlt` only, and the mode is re-asserted after every sync.
 
 ---
 

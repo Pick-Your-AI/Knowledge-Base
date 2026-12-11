@@ -79,7 +79,7 @@ The CPU regression suite runs in the ordinary `npm test` CI gate. Its response e
 ## Host layout
 
 ```
-~/public_html/pickyour.ai/          live docroot (addon domain). Contains the active release plus
+[site folder]/          live docroot (addon domain). Contains the active release plus
   .well-known/  cgi-bin/            ← preserved, never written by deploys (AutoSSL uses .well-known)
 ~/pickyour-releases/
   <sha>/                            one directory per release (immutable after finalize)
@@ -90,7 +90,7 @@ The CPU regression suite runs in the ordinary `npm test` CI gate. Its response e
   .lock                             flock target
 ```
 
-Nothing outside these two paths is touched. The parent `public_html` belongs to a separate site.
+Nothing outside these two paths is touched. The parent `[parent folder]` belongs to a separate site.
 
 ## Manual operations (operator with SSH access)
 

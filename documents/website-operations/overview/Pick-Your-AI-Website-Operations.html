@@ -422,7 +422,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
                                                           ├─ site-dist artifact → commit == github.sha
                                                           ├─ rsync → ~/pickyour-releases/&lt;sha&gt;  (staged)
                                                           ├─ validate on host
-                                                          ├─ activate → public_html/pickyour.ai
+                                                          ├─ activate → [site folder]
                                                           │    (.well-known + cgi-bin preserved)
                                                           ├─ verify through Cloudflare (version.json SHA, routes, headers)
                                                           ├─ failure ⇒ restore what was live before
@@ -431,7 +431,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
                                                     E2E live (Playwright at 1440/1024/768/375)</code></pre>
 <ul>
 <li><strong>Production:</strong> <a href="https://pickyour.ai">https://pickyour.ai</a> (apex is canonical; <code>www</code> returns 301 to the apex).</li>
-<li><strong>Origin:</strong> GoDaddy cPanel "Web Hosting Ultimate" (shared, CloudLinux/CageFS, Apache). Addon docroot <code>/home/ofufzq652wn5/public_html/pickyour.ai</code>.</li>
+<li><strong>Origin:</strong> GoDaddy cPanel "Web Hosting Ultimate" (shared, CloudLinux/CageFS, Apache). Addon docroot <code>[site folder]</code>.</li>
 <li><strong>Edge:</strong> Cloudflare (proxied, SSL mode Full (strict)). The origin answers only Cloudflare's IP ranges and returns 403 to anything else (<a href="https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/dns-and-ssl.md#origin-lock-cloudflare-only">origin lock</a>).</li>
 <li><strong>Transport:</strong> SSH (rsync over ssh) with the account owner's key, stored as a GitHub environment secret.</li>
 </ul>

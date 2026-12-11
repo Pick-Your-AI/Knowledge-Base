@@ -27,7 +27,7 @@ PR ──► CI (ci.yml, required check `ci-required`) ──► merge to main (
                                                           ├─ site-dist artifact → commit == github.sha
                                                           ├─ rsync → ~/pickyour-releases/<sha>  (staged)
                                                           ├─ validate on host
-                                                          ├─ activate → public_html/pickyour.ai
+                                                          ├─ activate → [site folder]
                                                           │    (.well-known + cgi-bin preserved)
                                                           ├─ verify through Cloudflare (version.json SHA, routes, headers)
                                                           ├─ failure ⇒ restore what was live before
@@ -37,7 +37,7 @@ PR ──► CI (ci.yml, required check `ci-required`) ──► merge to main (
 ```
 
 - **Production:** https://pickyour.ai (apex is canonical; `www` returns 301 to the apex).
-- **Origin:** GoDaddy cPanel "Web Hosting Ultimate" (shared, CloudLinux/CageFS, Apache). Addon docroot `/home/ofufzq652wn5/public_html/pickyour.ai`.
+- **Origin:** GoDaddy cPanel "Web Hosting Ultimate" (shared, CloudLinux/CageFS, Apache). Addon docroot `[site folder]`.
 - **Edge:** Cloudflare (proxied, SSL mode Full (strict)). The origin answers only Cloudflare's IP ranges and returns 403 to anything else ([origin lock](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/dns-and-ssl.md#origin-lock-cloudflare-only)).
 - **Transport:** SSH (rsync over ssh) with the account owner's key, stored as a GitHub environment secret.
 

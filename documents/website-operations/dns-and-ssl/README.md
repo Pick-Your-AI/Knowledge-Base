@@ -14,7 +14,7 @@ State verified on 2026-10-16. **Change nothing here without recording the before
 
 | Name | Type | Content | Proxy |
 |---|---|---|---|
-| `pickyour.ai` | A | `107.180.118.46` (GoDaddy origin) | Proxied |
+| `pickyour.ai` | A | `[server address]` (GoDaddy origin) | Proxied |
 | `www.pickyour.ai` | CNAME | `pickyour.ai` | Proxied |
 | `_dmarc.pickyour.ai` | TXT | `v=DMARC1; p=quarantine; …` | DNS only |
 
