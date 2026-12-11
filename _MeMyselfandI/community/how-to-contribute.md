@@ -1,5 +1,7 @@
 # How to contribute
 
+**Branded copies:** [PDF, Word and web page](../../documents/getting-started/how-to-contribute/README.md)
+
 > Status as of 2026-12-04 (code checked) · Sources: org-github-profile, pick-your-ai-leaderboard, pick-your-ai-education, pick-your-ai-volunteers, Dec 1 all-hands · Visibility: private-derived
 
 ## A plain path for newcomers
