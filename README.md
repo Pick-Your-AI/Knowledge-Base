@@ -35,7 +35,6 @@ Each guide is also available as PDF, Word and a web page.
 - [Discord reporting structure](discord-reporting-structure/README.md): who is told when a team member is missing from Discord.
 - [Outreach workflows](outreach-workflows/README.md): how we approach companies, reporters and funders (proposed).
 - [CES 2027 workflow](ces-2027-workflow/README.md): the dated plan for CES (proposed).
-=======
 
 ## Community assets
 
