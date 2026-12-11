@@ -138,11 +138,16 @@ def render(svg: Path, png: Path, flip: bool, chromium: str) -> None:
         html = svg.parent / f'.render-{svg.stem}.html'
         html.write_text(page, encoding='utf-8')
         try:
-            subprocess.run([chromium, '--headless=new', '--disable-gpu', '--hide-scrollbars',
-                            '--force-device-scale-factor=1', f'--window-size={W},{H}',
-                            f'--user-data-dir={tmp}', '--allow-file-access-from-files',
-                            f'--screenshot={png}', html.as_uri()],
-                           check=True, capture_output=True, timeout=120)
+            result = subprocess.run([chromium, '--headless=new', '--disable-gpu', '--hide-scrollbars',
+                                     '--force-device-scale-factor=1', f'--window-size={W},{H}',
+                                     f'--user-data-dir={tmp}', '--allow-file-access-from-files',
+                                     f'--screenshot={png}', html.as_uri()],
+                                    capture_output=True, text=True, timeout=120)
+            if result.returncode != 0 or not png.exists():
+                # Chromium's own message is the useful part (for example a
+                # sandbox refusal when run as root in a container).
+                raise SystemExit(f'Chromium failed to render {svg.name} '
+                                 f'(exit {result.returncode}):\n{result.stderr.strip()}')
         finally:
             html.unlink(missing_ok=True)
 
