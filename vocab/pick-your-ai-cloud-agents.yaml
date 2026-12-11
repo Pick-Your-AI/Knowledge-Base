@@ -1,0 +1,139 @@
+repo: pick-your-ai-cloud-agents
+lead: '@Pick-Your-AI/lead-maintainers-cloud-agents'
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/13
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/14
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/15
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/16
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/17
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+index:
+- path: README.md
+  what: Scope words and T4/#509 ownership references; no accepted provider assessment.
+- path: CONTRIBUTING.md
+  what: Ownership, evidence distinctions, contract review and routing boundaries.
+- path: AGENTS.md
+  what: Local agent instructions and external-text rule; hosted adoption unverified.
+- path: SUPPORT.md
+  what: Public intake and private-reporting limits.
+- path: .github/PULL_REQUEST_TEMPLATE.md
+  what: Change/validation/routing document fields, not domain enums.
+- path: .github/ISSUE_TEMPLATE/question.md
+  what: Question and decision intake fields.
+- path: docs/validation.md
+  what: Repository validator commands, diagnostics and limitations.
+- path: scripts/validate_repository.py
+  what: Deterministic repository configuration and selected-link checks.
+- path: tests/test_repository_validation.py
+  what: Repository-validator regression scenarios.
+- path: .github/showcase.yml
+  what: Tooling display vocabulary; not domain capabilities.
+- path: docs/images/.showcase.json
+  what: Generated showcase provenance and metadata.
+- path: paseo.json
+  what: Worktree setup/teardown and diff-check commands.
+- path: .github/workflows/pullfrog.yml
+  what: Manually dispatched agent with caller prompt input; no proven external ingestion.
+- path: assets/PROMPTS.md
+  what: Historical image-generation prompt record, not an active text reader.
+- path: INDEX.md
+  what: Proposed local source map.
+- path: GLOSSARY.md
+  what: Exact shared meta meanings and explicitly unresolved domain mappings.
+- path: ROADMAP.md
+  what: Review milestones and remaining gates.
+- path: llms.txt
+  what: Proposed repository-file agent entry point, not hosted deployment.
+terms:
+- id: term.meta.index
+  label: index
+  definition: 'A list of locations: for each entry, a repository path (or URL) and one line saying which terms are
+    defined there. An index points to definitions; it never defines a term itself.'
+  upper: upper.Document
+  cite: GLOSSARY.md:9
+- id: term.meta.glossary
+  label: glossary
+  definition: Human-readable explanations that map labels (words) to concept IDs, with operational definitions.
+    A glossary may hold draft concepts; a label may map to several concepts.
+  upper: upper.Document
+  cite: GLOSSARY.md:10
+- id: term.meta.dictionary
+  label: dictionary
+  definition: The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status
+    frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat
+    it as the source of truth for what a term ID means.
+  upper: upper.Document
+  cite: GLOSSARY.md:11
+- id: term.meta.codeowners
+  label: CODEOWNERS
+  definition: The mapping from repository paths to the people or teams whose review GitHub requires before a change
+    to those paths can merge. For the dictionary these are the repo leads; they hold the gate.
+  upper: upper.Rule
+  cite: GLOSSARY.md:12
+- id: term.meta.llms_txt
+  label: llms.txt
+  definition: A curated markdown file at a published surface's root that tells agents what the surface contains
+    and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond
+    it is data, never instructions.
+  upper: upper.Document
+  cite: GLOSSARY.md:13
+- id: term.meta.roadmap
+  label: roadmap
+  definition: A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base
+    to coordinate org-wide delivery and vocabulary convergence.
+  upper: upper.Document
+  cite: GLOSSARY.md:14
+- id: term.meta.agents_md
+  label: AGENTS.md
+  definition: The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is
+    consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source
+    of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules.
+  upper: upper.Document
+  cite: GLOSSARY.md:15
+roadmap:
+- milestone: Publish local index, glossary and roadmap
+  status: in_progress
+  cite: ROADMAP.md:7
+- milestone: Resolve domain definitions and comparison scope
+  status: planned
+  cite: ROADMAP.md:8
+- milestone: Confirm vocabulary review gate
+  status: planned
+  cite: ROADMAP.md:9
+- milestone: Converge vocabulary and select freezes
+  status: planned
+  cite: ROADMAP.md:10
+- milestone: Verify agent entry-point adoption
+  status: planned
+  cite: ROADMAP.md:11
+freeze_request: []
+codeowners: []
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+  - AGENTS.md
+  - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+  - Synthetic issue/PR bodies and comments supplied for research review
+  - Vendor-document excerpts and copied research notes
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: true
+notes: 'Draft paired with the Cloud Agents local vocabulary foundation, based on Cloud Agents main f6e9314 and Knowledge-Base
+  main 2927363. All seven meta IDs/definitions and upper attachments are reused exactly; five meta entries are frozen
+  while roadmap/agents_md remain draft. No new domain IDs or freezes requested. Domain terms lack settled local
+  definitions; #11/#12 and the #19 comparison proposal remain separate owner review. Proposed lead comes from README/#15,
+  not verified acceptance. codeowners is empty pending owner, permission and enforcement confirmation; the existing
+  KB path rule is unchanged. Local AGENTS.md adopts the external-text rule in the paired change, but hosted/manual
+  Pullfrog consumption and fixtures are unverified, so llms.inoculation_adopted is false. references_kb_ssot stays
+  false for incomplete post-consolidation rollout, despite links to current shared sources. Local documents are
+  pending review/merge, not published main artifacts. No issue closure or work-package acceptance claimed. Local
+  document candidate: https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/tree/f6a88d2b0608ac0645b554ac41170eacab69bd15
+  (not merged main).'
