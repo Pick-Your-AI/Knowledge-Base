@@ -85,7 +85,7 @@ def one(doc):
     # Leave server addresses and hosting account paths out of the copies.
     if repo=='pick-your-ai-website':
         t=re.sub(r'\b(?:\d{1,3}\.){3}\d{1,3}\b','[server address]',t); t=re.sub(r'(?:/home/\w+|~)/public_html(?:/pickyour\.ai)?','[site folder]',t); t=re.sub(r'SHA256:\S+?(?=`)','[host key]',t)
-        t=re.sub(r'(GODADDY_USER`?\s*\|[^|\n]*\|\s*)`[^`]+`',r'\1`[account name]`',t)
+        t=re.sub(r'(GODADDY_USER(?:NAME)?`?\s*\|[^|\n]*\|\s*)`[^`]+`',r'\1`[account name]`',t)
         t=t.replace('public_html/pickyour.ai','[site folder]').replace('public_html','[parent folder]')
     t=re.sub(r'^---\n.*?\n---\n','',t,flags=re.S) if t.startswith('---\n') else t
     fences=re.split(r'(^```.*?^```[^\n]*$|^~~~.*?^~~~[^\n]*$)',t,flags=re.S|re.M)

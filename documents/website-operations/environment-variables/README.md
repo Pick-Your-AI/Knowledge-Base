@@ -14,7 +14,7 @@ Deployment branch policy: `main` only. Secrets are only readable by jobs that de
 | `GODADDY_SSH_KNOWN_HOSTS` | secret | Pinned `known_hosts` lines for `[server address]` (ed25519 `[host key]`, ecdsa `[host key]`, rsa `[host key]`) | `setup-ssh.sh` (`StrictHostKeyChecking yes`) |
 | `GODADDY_HOST` | variable | `[server address]` | `setup-ssh.sh` |
 | `GODADDY_PORT` | variable | `22` | `setup-ssh.sh` |
-| `GODADDY_USERNAME` | variable | `ofufzq652wn5` | `setup-ssh.sh` |
+| `GODADDY_USERNAME` | variable | `[account name]` | `setup-ssh.sh` |
 | `GODADDY_DEPLOY_PATH` | variable | `[site folder]` | Documentation. `remote-release.sh` hard-codes and enforces the same path as a safety rail. |
 | `PRODUCTION_URL` | variable | `https://pickyour.ai` | `verify-live.sh`, environment URL, `e2e-live.yml` |
 
