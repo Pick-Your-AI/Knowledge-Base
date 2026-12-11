@@ -33,6 +33,5 @@ Each guide is also available as PDF, Word and a web page.
 - [Lead guide](best-practices/leads.md): for people who run a team.
 - [Discord team access flow](discord-team-access-flow/README.md): how to join, get onto a team, take on more and step back.
 - [Discord reporting structure](discord-reporting-structure/README.md): who is told when a team member is missing from Discord.
-- [Education owner tasks](education-owner-tasks/README.md): settings only an organization owner can change.
 - [Outreach workflows](outreach-workflows/README.md): how we approach companies, reporters and funders (proposed).
 - [CES 2027 workflow](ces-2027-workflow/README.md): the dated plan for CES (proposed).
