@@ -2,7 +2,7 @@
 
 Download: [PDF](Pick-Your-AI-Education-Owner-Tasks.pdf) · [Word](Pick-Your-AI-Education-Owner-Tasks.docx) · [web page](Pick-Your-AI-Education-Owner-Tasks.html) (download and open in a browser)
 
-Four settings only an organization owner can change for the [Education repository](https://github.com/Pick-Your-AI/pick-your-ai-education), plus two follow-ups.
+Four settings only an organization owner can change for the [Education repository](https://github.com/Pick-Your-AI/pick-your-ai-education).
 
 ## Status
 
@@ -47,10 +47,5 @@ Wait until the Education team adds the `validate` check and it runs on every pul
 
 1. Open [Settings → Rules → Rulesets](https://github.com/Pick-Your-AI/pick-your-ai-education/settings/rules) and choose **Review required: default branch**.
 2. Tick **Require status checks to pass**, add `validate`, and save.
-
-## Other follow-ups
-
-- **Protect `main`** in the seven public repositories that have no rules yet: [pick-your-ai-market](https://github.com/Pick-Your-AI/pick-your-ai-market/settings/rules), [pick-your-ai-schema](https://github.com/Pick-Your-AI/pick-your-ai-schema/settings/rules), [pick-your-ai-hardware](https://github.com/Pick-Your-AI/pick-your-ai-hardware/settings/rules), [pick-your-ai-data-quality](https://github.com/Pick-Your-AI/pick-your-ai-data-quality/settings/rules), [pick-your-ai-marketing](https://github.com/Pick-Your-AI/pick-your-ai-marketing/settings/rules), [ai-usage-ledger-skill](https://github.com/Pick-Your-AI/ai-usage-ledger-skill/settings/rules) and [universal-asset-discovery](https://github.com/Pick-Your-AI/universal-asset-discovery/settings/rules).
-- **Turn on private reporting for the website.** Its security policy sends people there, but it's [turned off](https://github.com/Pick-Your-AI/pick-your-ai-website/settings/security_analysis).
 
 *Settings were read from GitHub on December 10, 2026.*
