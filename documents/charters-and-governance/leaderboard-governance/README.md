@@ -1,0 +1,322 @@
+# Leaderboard governance
+
+Download: [PDF](Pick-Your-AI-Leaderboard-Governance.pdf) · [Word](Pick-Your-AI-Leaderboard-Governance.docx) · [web page](Pick-Your-AI-Leaderboard-Governance.html) (download and open in a browser)
+
+*From pick-your-ai-leaderboard. Original title: Contribution governance and decisions*
+
+Recognition exists to make work discoverable and attributable. It is not a measure of a person's worth or a performance-management system. Activity volume, accepted outcomes and editorial recognition require different labels and evidence.
+
+The [evidence and contributor-rights policy](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/evidence-contributor-rights.md) defines source admission, voluntary consent, corrections, opt-out, appeals, retention and attributable decisions. Its adoption is separate from source activation, actual deletion and operating acceptance.
+
+## Ownership and policy changes
+
+GitHub Assignees own delivery work. The plan's owner roles describe required expertise; they do not assign a person. Accept an owner before work is Ready. Source repository owners retain authority over research, code and release acceptance. Leaderboard moderators cannot declare upstream deliverables complete.
+
+Version metric definitions, identity rules, line classification and eligibility policy. A proposed change needs rationale, affected metrics, before/after examples, expected historical impact, review and a reversible migration. Recompute affected windows deterministically; disclose corrections and do not silently rewrite comparisons across policy versions.
+
+## Evidence and correction
+
+Observe raw activity without inferring its quality. Review receipts when recognition requires acceptance, mentoring, design contribution, source verification or other qualitative judgment. Document the artifact, participants, roles, occurrence date, submitter, independent reviewer, policy version and public summary. Reviewers declare conflicts and cannot accept claims submitted by themselves or listing them as collaborators. Appeals and rollbacks require a reviewer who has made no earlier decision on that receipt.
+
+Provide a functioning correction and appeal route with a submission receipt. Preserve an auditable decision trail while minimizing personal data. Withdrawal, duplicate evidence and upheld corrections invalidate derived counts across affected service-controlled snapshots, exports and caches. Explain that independently downloaded copies are outside the service's deletion control. Do not promise response times until an operator accepts the commitment.
+
+## Privacy and consent
+
+Use approved public repositories and Project fields. Never publish commit emails, private issue content, security findings or inferred identities. Verified opt-out and suppression apply across all enabled service-controlled public surfaces, including historical views. Report actual payload deletion, backup expiry and remaining cleanup separately. Separate authenticated controls from public data. A source becoming private triggers suppression before later enrichment.
+
+## Counting safeguards
+
+Distinct contribution roles can share an artifact, but a repeated event or imported history is not a second delivered result. Group label toggles and relation churn under deterministic rules. Avoid rewarding raw comment or reaction volume as quality. Display time, coverage, denominator, censoring and source limitations where applicable. Do not rank descriptive ratios or response time as obligations.
+
+## Decision register
+
+The dedicated repository boundary has been selected. The [metric and recognition decision](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/metric-recognition-policy.md) and its [definition review](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/metric-definition-review.md) specify this project's policy choices; review and merge record their acceptance. The [hosting architecture](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/hosting-architecture.md) selects the runtime, ingress and persistence boundaries with a dated cost model. Each register entry retains its unresolved source, role or operating evidence. Paid provisioning, actual DNS/TLS, source installation, operating ownership and release acceptance remain separate from this repository publication.
+
+The [release-phase decision](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/release-decision.md) defines transition evidence and proposed evaluation targets. Its adoption does not establish that a phase has passed or turn a proposed role into a named operational commitment.
+
+**Id:** DEC-01
+
+**Question:** What is the product and repository boundary?
+
+**Recommended:** Dedicated pick-your-ai-leaderboard repository, public contributor site; independent ingestion/API from the static builder
+
+### Alternatives
+
+- Module in website plus separate backend
+- Scheduled static-only prototype with honestly periodic freshness
+
+**Decision role:** Organization maintainer and operations owner
+
+### Before
+
+- LB-02.01
+- LB-20.01
+
+**Status:** Repository boundary adopted; hosting-topology/v1 specifies the engineering architecture for review and merge
+
+**Decision:** Use Pick-Your-AI/pick-your-ai-leaderboard and the configured leaderboard.pickyour.ai origin. hosting-topology/v1 selects a direct nginx ingress, one Node.js 24 runtime with private persistent SQLite/checkpoint state and dedicated managed PostgreSQL 17 per isolated environment, preserving the existing website's static cPanel contract and the 48 KiB public request-target capacity. The gateway and protected host remain implementation work. Review and merge accept the engineering topology; actual operating ownership, billing, source installation, DNS/TLS, measured drain/recovery and release acceptance remain open.
+
+**Decision record:** docs/hosting-architecture.md
+
+**Id:** DEC-02
+
+**Question:** Which sources and history are public and eligible?
+
+**Recommended:** Public repositories and Projects explicitly onboarded by immutable IDs after source-specific approval; refresh the historical inventory and disclose unknown adoption boundaries
+
+### Alternatives
+
+- Explicit subset for beta
+- Separate inherited-history lens
+
+**Decision role:** Maintainers and privacy owner
+
+### Before
+
+- LB-04.02
+- LB-06.01
+
+**Status:** Source-admission policy adopted; individual source activation and history boundaries remain gated
+
+**Decision:** Apply docs/evidence-contributor-rights.md: default-deny source admission, approved event/field types, current visibility and source-use evidence, versioned capability receipts, explicit history gaps, and current suppression across enabled public surfaces. The six repository and six Project examples reviewed for LB-01.01 are candidates, not source-installation grants.
+
+**Id:** DEC-03
+
+**Question:** How should recognition rank people?
+
+**Recommended:** Independent count/sum boards with raw/qualified states, no universal weighted score; ratios and wait times descriptive
+
+### Alternatives
+
+- Optional later category composite through separately reviewed governance
+
+**Decision role:** Contributor representatives and metric owners
+
+### Before
+
+- LB-11.01
+
+**Status:** Decision specified; review and merge of LB-01.02 record acceptance
+
+**Decision:** Use recognition-governance/v1: independent observed, qualified and reviewed views, dense ties, an inclusive unranked directory and no universal weighted contributor score. Descriptive ratios, wait times, context and editorial recognition remain unranked. The per-definition review preserves all 98 meanings and source limits; runtime policy configuration and public enablement remain separate.
+
+**Decision record:** docs/metric-recognition-policy.md
+
+**Definition review:** docs/metric-definition-review.md
+
+**Id:** DEC-04
+
+**Question:** Who accepts evidence and handles disputes?
+
+**Recommended:** Named role roster with conflict-of-interest rule, evidence receipts, appeal path and measured response commitment
+
+### Alternatives
+
+- Maintainer review during small beta
+- Multi-reviewer panels for contested cases
+
+**Decision role:** Organization maintainers
+
+### Before
+
+- LB-10.03
+- LB-17.03
+
+**Status:** Authority rules specified; actual runtime roster and operating acceptance remain required
+
+**Decision:** recognition-governance/v1 defines independent evidence review, source and receiving authority, conflict handling, appeal separation and versioned correction receipts. Repository engineering authorization accepts this project's policy decision; it does not create a runtime identity/role, a source observation, contributor consent or external receiving acceptance. No named assignment or response commitment is invented.
+
+**Decision record:** docs/metric-recognition-policy.md
+
+**Id:** DEC-05
+
+**Question:** How is the service hosted and paid for?
+
+**Recommended:** DigitalOcean Droplet with direct configurable HTTPS ingress and managed PostgreSQL per separate VPC environment; preserve single-process SQLite/checkpoint coordination
+
+### Alternatives
+
+- Approved self-hosted service
+- Managed application platform
+
+**Decision role:** Operations and budget owner
+
+### Before
+
+- LB-20.01
+
+**Status:** Planning provider and cost controls specified; actual billing and operating acceptance remain required
+
+**Decision:** hosting-topology/v1 selects Frankfurt DigitalOcean: two Basic Regular 2 vCPU/4 GiB/80 GiB VMs, two Standard Basic Regular PostgreSQL 17 databases with 1 vCPU/1 GiB/10 GiB each, daily VM images and independently retained encrypted application exports. The 2026-10-19 compute/storage subtotal is USD 78.30 monthly; daily images add USD 14.40 and a provisional independent-export allowance adds USD 20, totaling USD 112.70 within a USD 200 all-in engineering planning ceiling. The Render alternative is not selected because its documented Cloudflare edge conflicts with the supported maximum-scope URL budget unless a provider-specific exception is established. Actual quote, owners, full ingress readback, connection sizing, coordinated recovery and release evidence remain required; no purchase, live service, accepted operator or achieved SLA is asserted.
+
+**Decision record:** docs/hosting-architecture.md
+
+**Id:** DEC-06
+
+**Question:** How are public identity and opt-out handled?
+
+**Recommended:** Stable public account IDs, no email display, verified optional profile preferences, suppression across projections/caches, minimized correction audit
+
+### Alternatives
+
+- Default public facts with opt-out
+- Opt-in profiles with aggregate eligible source activity
+
+**Decision role:** Privacy and contributor governance
+
+### Before
+
+- LB-04.05
+- LB-15.03
+- LB-17.03
+
+**Status:** Identity and contributor-rights policy adopted; implementation and operating acceptance remain required
+
+**Decision:** Apply docs/evidence-contributor-rights.md: eligible public facts after source admission; voluntary optional profile/external/editorial choices; verified stable-account identity without email/name inference; durable correction, opt-out and independent appeal processes; minimized attributable audit; and separate public suppression, payload deletion and backup completion evidence. Numeric retention windows and the actual operator/reviewer roster retain their own acceptance gates.
+
+**Id:** DEC-07
+
+**Question:** Which metric capabilities ship first?
+
+**Recommended:** Automatically provable basics plus clearly labeled raw triage and a bounded reviewed-evidence pilot; conditional/disabled sources exposed honestly; retained-line analysis deferred
+
+### Alternatives
+
+- Automatic-only alpha
+- Broader beta after evidence moderation is operational
+
+**Decision role:** Product and metric owners
+
+### Before
+
+- LB-19.06
+- LB-20.04
+
+**Status:** Initial presentation defaults specified; explicit enabled-capability release manifest still required
+
+**Decision:** Use the implemented, source-proven per-definition lens without substituting an unsupported state or source clock. Raw activity remains labeled; qualified/reviewed outcomes need their exact acceptance. Retained-line analysis stays deferred. Candidate UI metadata and the complete 98-definition catalog are discovery aids, not permission, live measurement or public activation. The release manifest must independently select enabled capabilities and record disabled reasons.
+
+**Decision record:** docs/metric-recognition-policy.md
+
+**Id:** DEC-08
+
+**Question:** What does live mean?
+
+**Recommended:** Proposed p95 receive-to-publication under 60 seconds with durable acknowledgment under 2 seconds; upstream lag and stale sources displayed separately
+
+### Alternatives
+
+- Scheduled preview with explicit update interval
+- Stricter targets after measured load and cost evaluation
+
+**Decision role:** Operations and product
+
+### Before
+
+- LB-19.04
+- LB-20.04
+
+**Status:** Evaluation targets specified; host-specific measurement and operating acceptance remain required
+
+**Decision:** release-gates/v1 retains proposed p95 durable acknowledgement under two seconds and receive-to-publication under sixty seconds within a declared load envelope. Report failures, unpublished/oldest-pending events, upstream lag, quiet successful collection and source disconnection separately. Review and merge adopt the evaluation policy, not measured latency or a live-service promise.
+
+**Decision record:** docs/release-decision.md
+
+**Id:** DEC-09
+
+**Question:** Which visual identity is accepted?
+
+**Recommended:** Opus-informed editorial contribution ledger within current teal/slate/amber brand; proposed name PickYour.AI Credits; clear Leaderboards navigation and equally visible contributor directory
+
+### Alternatives
+
+- Pick Your AI Contributors product name
+- Optional lightweight ASCII accent after existing website design decisions
+
+**Decision role:** Design owner and contributors
+
+### Before
+
+- LB-13.04
+
+**Status:** Concept proposed; exact Claude Opus 5.5 consulted
+
+**Id:** DEC-10
+
+**Question:** What are retention, recovery and operating commitments?
+
+**Recommended:** Evaluate 99.5% public read availability over thirty days, recovery within four hours and at most twenty-four hours of unrecovered acknowledged public source observations; preserve current privacy state before serving; separately select retention and actual operating commitments
+
+### Alternatives
+
+- Lean beta service targets
+- Higher availability after funding/owner decision
+
+**Decision role:** Operations, privacy and budget owner
+
+### Before
+
+- LB-18.03
+- LB-20.03
+- LB-20.04
+
+**Status:** Proposed availability/recovery evaluation profile specified; numeric retention, host, budget and operating acceptance remain unresolved
+
+**Decision:** release-gates/v1 defines complete observation denominators, recovery start/end and reconciliation evidence in planning/release-manifest.json and docs/release-decision.md. Missing measurements and unknown data loss cannot pass. The source-observation recovery allowance does not permit losing privacy, consent, correction or deletion restrictions. Current authoritative restrictions and independent readback precede public serving even if a time objective is missed. The actual host/cost/operator profile, backup schedule, encrypted storage/key access and retention/deletion bounds remain separate decisions.
+
+**Decision record:** docs/release-decision.md
+
+**Id:** DEC-11
+
+**Question:** What evidence permits each release phase to advance?
+
+**Recommended:** Adopt release-gates/v1: distinct concept, synthetic, shadow, beta, production and full-project gates with exact source/scope, actual receiving evidence and explicit unresolved findings
+
+### Alternatives
+
+- Keep an explicitly labeled synthetic prototype until actual source/operating inputs are accepted
+- Use an explicitly periodic static preview after its own reviewed source/privacy/release acceptance
+
+**Decision role:** Project scope authority, affected source/metric/privacy/accessibility roles and actual operations/release authority
+
+### Before
+
+- LB-19.06
+- LB-20.04
+
+**Status:** Decision specified; review and merge of LB-01.06 record gate-policy adoption
+
+**Decision:** Each transition requires the release manifest evidence and attributable receiving review. Existing mandatory and conditional work-package lists remain in force. The local phase decision can use unresolved hosting alternatives as planning input; it cannot certify source activation, appoint a person, authorize spending or substitute rendered/synthetic output for deployment, participant or operational evidence. Full project acceptance retains every in-scope package unless explicitly descoped by reviewed authority.
+
+**Decision record:** docs/release-decision.md
+
+**Id:** DEC-12
+
+**Question:** How are dependency maintenance, build fixes and accepted bug fixes represented without count inflation?
+
+**Recommended:** Optional independently reviewed positive evidence facets under maintenance-classification/v1, attached to the existing conserved merged PR/contributor unit; omission remains unknown
+
+### Alternatives
+
+- Keep generic maintenance with unknown subtypes
+- Add separately governed subtype metrics only after a later explicit scope decision
+
+**Decision role:** Project engineering scope authority and affected metric/source reviewers
+
+### Before
+
+- LB-07.05
+
+**Status:** Decision specified; review and merge adopt the bounded classification policy, not runtime source or reviewer grants
+
+**Decision:** maintenance-classification/v1 uses the current authenticated category:other intake, an explicitly selected binding and closed private source/detail/reference record. Independent review qualifies positive dependency_maintenance, build_fix and accepted_bug_fix facets; all remain one existing maintenance PR/actor unit with the merge clock. No titles, labels, paths or green-CI inference, automatic causality, human-effort estimate, new metric or source activation is introduced. Current consent, audit, amendment and fixed public projection remain required; omitted kinds stay unknown and all 98 meanings remain intact.
+
+**Decision record:** docs/maintenance-classification.md
+
+## Related policies
+
+[Contribution workflow](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/CONTRIBUTING.md) · [Metric catalog](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/METRICS.md) · [Release gates](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/OPERATIONS_PLAN.md) · [Structured decision register](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/planning/decision-register.json)
+
+---
+
+Copy of [docs/GOVERNANCE.md](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/GOVERNANCE.md) in `pick-your-ai-leaderboard`, version `f42949b`. The original is the official version.
