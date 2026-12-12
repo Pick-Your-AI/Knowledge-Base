@@ -322,7 +322,7 @@ Provide the maintainer with:
 - Test and validation evidence.
 - Any remaining limitations or tradeoffs.
 
-Wait for an explicit maintainer decision. Distinguish approval, request for changes, questions, and non-blocking comments. Do not merge while maintainer feedback is outstanding.
+Wait for an explicit maintainer decision. The approving maintainer must be someone other than the PR author, consistent with the organization-wide review rule. Distinguish approval, request for changes, questions, and non-blocking comments. If new commits are pushed after approval, obtain a fresh approval from someone other than the latest pusher. Do not merge while maintainer feedback is outstanding.
 
 # Phase 9 — Maintainer-requested changes and re-review
 
@@ -354,7 +354,7 @@ A PR is eligible for merging only when all applicable conditions are satisfied:
 - No actionable review threads remain.
 - Pullfrog adversarial review is complete and its findings are resolved.
 - The maintainer has explicitly accepted the work.
-- Required CODEOWNER and other human approvals are present.
+- Required CODEOWNER and other human approvals are present, including an approval from someone other than the PR author and renewed approval after any subsequent push, as required by organization policy.
 - The PR is mergeable under repository policy.
 
 Then:
