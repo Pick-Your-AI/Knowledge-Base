@@ -149,7 +149,7 @@ agents_md:
   inoculation_adopted: true
 notes: >-
   Data Quality PR #16 is the proposed local foundation.
-  https://github.com/Pick-Your-AI/pick-your-ai-data-quality/tree/64065e14bdde18bfc97bd54147f647df5073fb10
+  https://github.com/Pick-Your-AI/pick-your-ai-data-quality/tree/21ce323f70ea28fa4bdac9547c0c1137701d4b7b
   incorporates main a795427 and proposes the lead team in CODEOWNERS as requested in review.
   The README identifies the individual lead. The existing Knowledge-Base path also names
   review-leads. The files describe review routing only. Effective access and required
