@@ -1,5 +1,5 @@
 repo: pick-your-ai-data-quality
-lead: '@zwright8'
+lead: '@Pick-Your-AI/lead-maintainers-data-quality'
 handback: draft
 issues:
   index: https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/10
@@ -13,8 +13,7 @@ local_docs:
   roadmap: ROADMAP.md
 index:
 - path: README.md
-  what: 'Only domain-scope source on original main: second-person verification, review records, rules, coverage
-    and measurement links; historical counts are not current audits.'
+  what: Scope of catalog verification, review records, compatibility rules, coverage and measurement links.
 - path: INDEX.md
   what: Local source inventory and explicitly external owner/canonical-path map.
 - path: GLOSSARY.md
@@ -25,9 +24,25 @@ index:
 - path: AGENTS.md
   what: Local contributor instructions and source-content boundary; hosted adoption unverified.
 - path: .github/CODEOWNERS
-  what: Proposed README-lead mapping, distinct from required review enforcement.
+  what: Data Quality lead team review routing and the existing brand exception owners.
 - path: .github/workflows/pullfrog.yml
   what: Manual caller-prompt agent entry point; not domain vocabulary or demonstrated catalog ingestion.
+- path: docs/glossary-checks.md
+  what: Draft and strict check modes, accepted fixture shape and interpretation limits.
+- path: scripts/check_glossary_terms.py
+  what: Local glossary validation and field, pointer and metric resolution.
+- path: tests/fixtures/glossary_checks_sample.json
+  what: Synthetic vocabulary inputs for checking references and ambiguity.
+- path: tests/test_glossary_terms.py
+  what: Expected glossary diagnostics and regression cases.
+- path: docs/prompt-injection-inoculation.md
+  what: Standard untrusted-data instructions for agents that read external records.
+- path: scripts/check_prompt_injection_inoculation.py
+  what: Local document checker and heuristic scanner.
+- path: tests/fixtures/prompt_injection_cases.json
+  what: Synthetic examples for reviewing scanner classifications.
+- path: tests/test_prompt_injection_inoculation.py
+  what: Local scanner and instruction-document regression tests.
 terms:
 - id: term.data_quality.catalog_verification
   label: catalog verification
@@ -117,7 +132,7 @@ roadmap:
   cite: ROADMAP.md:11
 freeze_request: []
 codeowners:
-- '@zwright8'
+- '@Pick-Your-AI/lead-maintainers-data-quality'
 llms:
   publishes_agent_readable: true
   llms_txt: ''
@@ -132,16 +147,14 @@ agents_md:
   path: AGENTS.md
   references_kb_ssot: false
   inoculation_adopted: true
-notes: 'Paired local foundation is a review candidate based on Data Quality main 00b6250, not accepted implementation.
-  Four term.data_quality IDs and class attachments are proposed for review; seven existing meta definitions/upper
-  IDs are reused exactly from KB main 2927363. No new freeze or status enum. The original main contains README,
-  LICENSE and manual Pullfrog workflow only; no local domain schema, validator or test suite. Catalog review, structural
-  validation, provenance and publication qualification are distinct. README names @zwright8 as lead and current
-  write access in both repos was checked. The local CODEOWNERS candidate follows that name; KB existing path rule
-  names lead-maintainers-data-quality plus review-leads, so owner alignment and effective review enforcement remain
-  unresolved. No permission/rules changes. Local AGENTS adopts the #9 external-text rule in the paired candidate;
-  runtime consumption and fixtures remain unverified. llms_txt stays empty: canonical serving/generation belongs
-  to website/pipeline work, including Website #389, not a new Data Quality endpoint. Post-consolidation rollout
-  is incomplete. #7 consumer checks, #9 publication/adoption and KB #31 lifecycle tests remain separate; no duplicate
-  tests, issue closure or readiness claim. Local candidate source: https://github.com/Pick-Your-AI/pick-your-ai-data-quality/tree/94262bc87896297251f797bf5c43ad4b5b0829de
-  (not merged main).'
+notes: >-
+  Data Quality PR #16 is the proposed local foundation.
+  https://github.com/Pick-Your-AI/pick-your-ai-data-quality/tree/64065e14bdde18bfc97bd54147f647df5073fb10
+  incorporates main a795427 and proposes the lead team in CODEOWNERS as requested in review.
+  The README identifies the individual lead. The existing Knowledge-Base path also names
+  review-leads. The files describe review routing only. Effective access and required
+  approval settings still need confirmation.
+  Four Data Quality concepts await receiving review. Seven shared definitions retain their
+  dictionary meaning. No new freezes are requested. The local checker and synthetic tests
+  cover draft vocabulary and source handling. Hosted agent behavior, approved catalog
+  publication and the website's curated entry point remain separate decisions.
