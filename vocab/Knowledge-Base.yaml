@@ -113,16 +113,22 @@ roadmap:
   - milestone: Publish a navigable local vocabulary index and glossary draft
     status: in_progress
     cite: ROADMAP.md
-  - milestone: Review local glossary terms with the existing CODEOWNERS team; keep freeze request empty until approval
+  - milestone: Record this repository's draft vocabulary hand-back and validate it against the dictionary gate
+    status: in_progress
+    cite: ROADMAP.md
+  - milestone: Curate public agent entry points and add trusted untrusted-text handling guidance
+    status: in_progress
+    cite: ROADMAP.md
+  - milestone: Review the hand-back through the existing CODEOWNERS route without changing permissions or branch rules
     status: planned
     cite: ROADMAP.md
-  - milestone: Review the hand-back through existing CODEOWNERS without changing permissions or branch rules
+  - milestone: Review local terms with the existing CODEOWNERS team; leave freeze request empty until exact meanings and citations are approved
     status: planned
     cite: ROADMAP.md
-  - milestone: Consolidate local docs into the organization index and roadmap after review
+  - milestone: Consolidate local docs into organization-wide index and roadmap after the hand-back is reviewed
     status: planned
     cite: ROADMAP.md
-  - milestone: Roll out Knowledge-Base SSoT references after consolidation and dictionary freeze
+  - milestone: Roll out Knowledge-Base SSoT references to organization `AGENTS.md` files after consolidation and dictionary freeze
     status: planned
     cite: ROADMAP.md
 codeowners:
@@ -135,7 +141,7 @@ llms:
   inoculation_adopted: false
   fixture_candidates:
     - _MeMyselfandI/catalog/README.md
-    - _MeMyselfandI/product/api-and-contract.md
+    - _MeMyselfandI/product/catalog-pipeline.md
 agents_md:
   path: AGENTS.md
   references_kb_ssot: false
