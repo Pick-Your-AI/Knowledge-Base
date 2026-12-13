@@ -28,6 +28,13 @@ The consolidated vocabulary, index, and roadmap of Pick Your AI. Future agents a
 
 Run locally: `pip install pyyaml && python3 scripts/check_dictionary.py --base origin/main`
 
+## Knowledge-Base hand-back review
+
+Before merging `vocab/Knowledge-Base.yaml`, check that the top-level `codeowners` list matches
+the owners in its path-specific `.github/CODEOWNERS` rule. A repository maintainer confirms
+that the listed lead team has write access to Knowledge-Base and that `main` requires
+code-owner approval. [Issue #20](https://github.com/Pick-Your-AI/Knowledge-Base/issues/20) · [Ownership rules](../.github/CODEOWNERS)
+
 ## Flow
 
 1. Each repo has hand-off issues linked from the matching epics here (#6 index, #7 glossary, #8 CODEOWNERS, #9 dictionary, #11 llms.txt + `AGENTS.md`, roadmap #10).
