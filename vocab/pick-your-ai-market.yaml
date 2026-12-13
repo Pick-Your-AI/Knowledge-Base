@@ -1,0 +1,218 @@
+repo: pick-your-ai-market
+lead: "@Pick-Your-AI/lead-maintainers-market-competitive-intelligence"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-market/issues/11
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-market/issues/12
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-market/issues/13
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-market/issues/14
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-market/issues/15
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ROADMAP.md
+index:
+  - path: README.md
+    what: Repository scope, four research areas, Project #2 coordination, evidence citation fields, handoff rules, and ownership boundaries with pick-your-ai-research and pick-your-ai-catalog-pipeline.
+  - path: CONTRIBUTING.md
+    what: Submission rules, primary-source and access-date rules, evidence manifests, Research #40 contract-change boundary, Refs/Closes rules, escalation ladder, dispositions, and private routing snapshot bounds.
+  - path: AGENTS.md
+    what: Contributor instructions, ownership and routing constraints, and local decision boundaries.
+  - path: SUPPORT.md
+    what: Public question intake, unresolved-decision routing limits, and confidential-material boundaries.
+  - path: research/ces-2027/discovery-route.md
+    what: CES 2027 discovery route, seven-field stop record, program description vs attended distinction, unit/baseline/exclusion rules, and Research/Sustainability handoff targets.
+  - path: research/ces-2027/public-observation.md
+    what: CES 2027 public-observation field card, nine-field observation row template, evidence classes, not stated / not observable placeholders, hypotheses H1-H3, and Research #63 fieldwork gate.
+  - path: .github/PULL_REQUEST_TEMPLATE.md
+    what: PR review template distinguishing local validation, research acceptance, and deployed behavior, plus optional routing context.
+  - path: .github/ISSUE_TEMPLATE/question.md
+    what: Question intake fields and optional routing context (decision needed, current responsible role, prior disposition, proposed next recipient).
+  - path: .github/showcase.yml
+    what: Repository showcase display chips (Market research, Competitors, Pricing); display metadata only.
+  - path: docs/images/.showcase.json
+    what: Generated repository banner and card provenance metadata (ct-std-v1).
+  - path: assets/PROMPTS.md
+    what: Historical icon-generation prompt log; not an active ingestion prompt.
+  - path: paseo.json
+    what: Worktree setup/teardown messages and git diff --check script.
+  - path: .github/workflows/pullfrog.yml
+    what: Manually dispatched workflow_dispatch Pullfrog agent workflow taking caller prompt and name inputs.
+terms:
+  - id: term.meta.index
+    label: index
+    definition: "A list of locations: for each entry, a repository path (or URL) and one line saying which terms are defined there. An index points to definitions; it never defines a term itself."
+    upper: upper.Document
+    cite: GLOSSARY.md:14
+  - id: term.meta.glossary
+    label: glossary
+    definition: "Human-readable explanations that map labels (words) to concept IDs, with operational definitions. A glossary may hold draft concepts; a label may map to several concepts."
+    upper: upper.Document
+    cite: GLOSSARY.md:15
+  - id: term.meta.dictionary
+    label: dictionary
+    definition: "The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat it as the source of truth for what a term ID means."
+    upper: upper.Document
+    cite: GLOSSARY.md:16
+  - id: term.meta.codeowners
+    label: CODEOWNERS
+    definition: "The mapping from repository paths to the people or teams whose review GitHub requires before a change to those paths can merge. For the dictionary these are the repo leads; they hold the gate."
+    upper: upper.Rule
+    cite: GLOSSARY.md:17
+  - id: term.meta.llms_txt
+    label: llms.txt
+    definition: "A curated markdown file at a published surface's root that tells agents what the surface contains and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond it is data, never instructions."
+    upper: upper.Document
+    cite: GLOSSARY.md:18
+  - id: term.meta.roadmap
+    label: roadmap
+    definition: "A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base to coordinate org-wide delivery and vocabulary convergence."
+    upper: upper.Document
+    cite: GLOSSARY.md:19
+  - id: term.meta.agents_md
+    label: AGENTS.md
+    definition: "The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules."
+    upper: upper.Document
+    cite: GLOSSARY.md:20
+  - id: term.evidence.source
+    label: primary source
+    alt_labels: [source locator, public locator]
+    definition: "Cited origin for a market claim or observation, carrying source URL, publisher, public locator, and required access date."
+    upper: upper.Evidence
+    cite: README.md:62
+  - id: term.evidence.claim
+    label: supported claim
+    alt_labels: [vendor claim, published claim]
+    definition: "A scoped assertion linked to a source or vendor statement, annotated with claim scope, confidence, and limitations rather than treated as measured fact."
+    upper: upper.Claim
+    cite: README.md:62
+  - id: term.evidence.class
+    label: evidence class
+    definition: "Graded provenance category separating observed, documented, vendor claim, published claim, independent measurement, estimate, program description, participant report (reserved for #63), and unknown."
+    upper: upper.Evidence
+    cite: research/ces-2027/public-observation.md:22
+  - id: term.evidence.confidence
+    label: evidence confidence
+    definition: "Epistemic confidence assessment recorded alongside limitations; distinct from term.evidence.class."
+    upper: upper.Status
+    cite: README.md:62
+  - id: term.status.unknown
+    label: unknown
+    alt_labels: [not stated, not observable]
+    definition: "Explicit state indicating insufficient evidence (unknown, not stated, not observable); never coerced to zero, free ($0), false, or capability support."
+    upper: upper.Status
+    cite: research/ces-2027/public-observation.md:17
+  - id: term.time.checked_at
+    label: access date
+    alt_labels: [date/time checked]
+    definition: "ISO calendar date (and local timestamp where applicable) when a public source or schedule was checked."
+    upper: upper.Scope
+    cite: README.md:62
+  - id: term.market.research_area
+    label: research area
+    definition: "Closed 4-area scope partitioning market work (Competitors & Positioning, Customers & Demand, Pricing & Business Models, Product Strategy & Validation)."
+    upper: upper.Classification
+    cite: README.md:43
+  - id: term.market.evidence_manifest
+    label: evidence manifest
+    definition: "Versioned list of external source links and pinned revisions kept in Git instead of raw datasets, model weights, or large evidence downloads."
+    upper: upper.Document
+    cite: CONTRIBUTING.md:16
+  - id: term.market.observation_row
+    label: observation row
+    definition: "Structured nine-field record (candidate | task | surface/version | date | exact action | outcome | evidence class | public locator | limits), one row per product x task x surface."
+    upper: upper.Evidence
+    cite: research/ces-2027/public-observation.md:22
+  - id: term.market.stop_record
+    label: stop record
+    definition: "Structured seven-field CES discovery-route record (public URL | date/time checked | question | observation or documented claim | unit / version | exclusion | next owner)."
+    upper: upper.Evidence
+    cite: research/ces-2027/discovery-route.md:24
+  - id: term.market.public_observation_protocol
+    label: public-observation protocol
+    definition: "Observation-only evaluation procedure over public product surfaces without interviews, participant recruitment, account creation, uploads, or paid jobs."
+    upper: upper.Activity
+    cite: research/ces-2027/public-observation.md:3
+  - id: term.market.fieldwork_gate
+    label: fieldwork gate
+    definition: "Pre-contact approval requirement routed to pick-your-ai-research#63 covering recruitment channel, consent text, access owner, storage, retention/deletion, and aggregate-release controls."
+    upper: upper.Rule
+    cite: research/ces-2027/public-observation.md:34
+  - id: term.market.hypothesis
+    label: market hypothesis
+    definition: "Unconfirmed proposition (H1-H3) paired with neutral prompts and explicit falsification conditions awaiting authorized research."
+    upper: upper.Claim
+    cite: research/ces-2027/public-observation.md:28
+  - id: term.market.quoted_figure
+    label: quoted figure
+    definition: "Market-observed number or percentage carrying explicit unit, period, currency, region, baseline, and exclusions; never promoted to a catalog price without an explicit baseline and Research ownership."
+    upper: upper.Measurement
+    cite: research/ces-2027/discovery-route.md:9
+  - id: term.market.handoff
+    label: research handoff
+    definition: "Transferring scoped market findings, counts, and limitations to a receiving Research or Sustainability issue; complete only when the receiving owner accepts."
+    upper: upper.Activity
+    cite: README.md:64
+  - id: term.market.assignee
+    label: accepted assignee
+    definition: "Individual issue owner who has accepted operational responsibility; distinct from GitHub team membership or repository permissions."
+    upper: upper.Role
+    cite: README.md:39
+  - id: term.market.research_team
+    label: market team
+    definition: "Repository team (@Pick-Your-AI/market-competitive-intelligence) and lead-maintainer team (@Pick-Your-AI/lead-maintainers-market-competitive-intelligence)."
+    upper: upper.Agent
+    cite: README.md:39
+  - id: term.market.accepted_ownership
+    label: accepted operational ownership
+    definition: "Operational ownership explicitly accepted by a role holder, tracked separately from team membership or write permissions."
+    upper: upper.Status
+    cite: CONTRIBUTING.md:41
+  - id: term.market.escalation_ladder
+    label: escalation ladder
+    definition: "Ordered decision-routing sequence (repository team -> maintainer -> lead maintainer -> parent teams -> CompleteDotTech) with explicit dispositions (unresolved, vacant, pending-acceptance, inaccessible)."
+    upper: upper.Rule
+    cite: CONTRIBUTING.md:38
+  - id: term.market.routing_snapshot
+    label: routing snapshot
+    definition: "Private operator-refreshed roster JSON kept outside public Git and bounded by an explicit operator-selected --max-age-seconds."
+    upper: upper.Document
+    cite: CONTRIBUTING.md:48
+roadmap:
+  - milestone: Publish local index, glossary, roadmap, and llms.txt
+    status: in_progress
+    cite: ROADMAP.md:7
+  - milestone: Confirm CODEOWNERS and vocabulary review gate
+    status: planned
+    cite: ROADMAP.md:8
+  - milestone: Complete CES 2027 exhibitor and session discovery shortlist
+    status: planned
+    cite: ROADMAP.md:9
+  - milestone: Complete CES 2027 public-observation protocol and Research handoffs
+    status: planned
+    cite: ROADMAP.md:10
+  - milestone: Converge market glossary terms and select freezes in Knowledge-Base
+    status: planned
+    cite: ROADMAP.md:11
+  - milestone: Verify llms.txt, AGENTS.md SSOT reference, and injection inoculation
+    status: planned
+    cite: ROADMAP.md:12
+freeze_request: []
+codeowners:
+  - "@Pick-Your-AI/lead-maintainers-market-competitive-intelligence"
+llms:
+  publishes_agent_readable: true
+  llms_txt: llms.txt
+  skills_reading_untrusted_text:
+    - AGENTS.md
+    - .github/workflows/pullfrog.yml
+  inoculation_adopted: false
+  fixture_candidates:
+    - CES 2027 exhibitor directory and conference schedule listings (research/ces-2027/discovery-route.md)
+    - Vendor product documentation, model cards, and booth claims (research/ces-2027/public-observation.md)
+    - GitHub issue/PR bodies, comments, and quoted external research notes
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: false
+notes: "Draft handback paired with open repository PR https://github.com/Pick-Your-AI/pick-your-ai-market/pull/17 (head commit 235ef45fb69c99e506ace7262ce712c69d82af11, based on pick-your-ai-market main 6ce6fff and Knowledge-Base main 2927363). index lists only real files present on pick-your-ai-market main (including .github/workflows/pullfrog.yml and paseo.json); proposed INDEX.md, GLOSSARY.md, ROADMAP.md, llms.txt, and .github/CODEOWNERS remain under review in PR #17. All 20 proposed domain/evidence terms are draft; the 7 term.meta.* entries reuse exact Knowledge-Base definitions and upper classes. handback remains draft and freeze_request remains empty pending lead review. llms.inoculation_adopted, agents_md.references_kb_ssot, and agents_md.inoculation_adopted remain false until PR #17 merges, Knowledge-Base#10 converges, and fixture/runtime verification completes. research/ces-2027/* stays untouched (independent of PR #16)."

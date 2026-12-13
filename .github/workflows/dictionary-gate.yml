@@ -3,7 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ["dictionary/**", "vocab/**", "scripts/check_dictionary.py", ".github/workflows/dictionary-gate.yml"]
+    paths: ["dictionary/**", "vocab/**", "scripts/check_dictionary.py", "tests/**", ".github/workflows/dictionary-gate.yml"]
 permissions:
   contents: read
 jobs:
@@ -17,6 +17,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
+      - name: Test dictionary lifecycle
+        run: python3 -m unittest discover -s tests -v
       - name: Structure, hand-back files and frozen-concept check
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
