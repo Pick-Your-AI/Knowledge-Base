@@ -46,7 +46,7 @@ def visible_lines(body):
             continue
         if not in_comment:
             match = FENCE.match(raw)
-            if match:
+            if match and (match[1].startswith("~") or "`" not in raw[match.end():]):
                 fence = match[1]
                 continue
 

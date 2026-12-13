@@ -73,6 +73,18 @@ class HandbackTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 parse_rows(invalid, "Repos")
 
+    def test_backticks_in_info_do_not_open_a_backtick_fence(self):
+        for prefix in ("```example```", "  ````example````", "```see `code`"):
+            with self.subTest(prefix=prefix):
+                body = prefix + "\n## Repos\n- [x] `sample`"
+                self.assertEqual(parse_rows(body, "Repos"), [("sample", True)])
+
+    def test_fence_info_and_length_are_preserved(self):
+        for opener, closer in (("````python", "````"), ("~~~ `sample`", "~~~")):
+            with self.subTest(opener=opener):
+                body = f"## Repos\n{opener}\n```\n- [x] `hidden`\n{closer}\n- [ ] `sample`"
+                self.assertEqual(parse_rows(body, "Repos"), [("sample", False)])
+
     def test_commented_ready_row_is_missing(self):
         rows = [("draft", " "), ("sample", "x")]
         issues = [issue(5, rows), issue(6, rows)]
