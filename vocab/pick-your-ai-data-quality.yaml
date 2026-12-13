@@ -133,6 +133,7 @@ roadmap:
 freeze_request: []
 codeowners:
 - '@Pick-Your-AI/lead-maintainers-data-quality'
+- '@Pick-Your-AI/review-leads'
 llms:
   publishes_agent_readable: true
   llms_txt: ''
