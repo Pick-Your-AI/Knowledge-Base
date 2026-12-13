@@ -217,9 +217,10 @@ llms:
   - accelerator-specs/sources.json
 agents_md:
   path: AGENTS.md
-  references_kb_ssot: false
+  references_kb_ssot: true
   inoculation_adopted: true
-notes: Hardware PR 15 merged the local documents. The agent guide links draft materials pending consolidation.
+notes: Hardware PR 15 merged the local documents. The agent guide cites the Knowledge Base dictionary,
+  index and glossary guidance, and roadmap. These links do not establish completion of the organization-wide rollout.
   Local source meaning reviewed against hardware main
   3fa5a12; term reuse against Knowledge-Base 2927363. Existing dictionary definitions are reused verbatim;
   new term.hardware IDs require independent review. The extraction report predates the data now in this
