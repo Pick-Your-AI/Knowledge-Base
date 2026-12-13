@@ -82,6 +82,7 @@ def absolute(url,repo,path,img=False):
 def one(doc):
     group,name,title,repo,path=doc; src=CL/repo/path
     t=src.read_text(); sha=sh('git','-C',str(CL/repo),'log','-1','--format=%h','--',path).strip()
+    if not sha: raise ValueError(f'no committed git history for {repo}/{path}; commit the source file before building')
     # Leave server addresses, hosting account names and host keys out of the copies.
     accts=set(re.findall(r'/home/([a-z0-9]{6,})/public_html\b',t)+re.findall(r'`([a-z0-9]{8,})` (?:@|cPanel)',t))
     t=re.sub(r'\b(?!127\.|10\.|0\.|192\.168\.|192\.0\.2\.|198\.51\.100\.|203\.0\.113\.|172\.(?:1[6-9]|2\d|3[01])\.)(?:\d{1,3}\.){3}\d{1,3}\b(?!\.\d)','[server address]',t)
