@@ -422,7 +422,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
                                                           ├─ site-dist artifact → commit == github.sha
                                                           ├─ rsync → ~/pickyour-releases/&lt;sha&gt;  (staged)
                                                           ├─ validate on host
-                                                          ├─ activate → [site folder]
+                                                          ├─ activate → public_html/pickyour.ai
                                                           │    (.well-known + cgi-bin preserved)
                                                           ├─ verify through Cloudflare (version.json SHA, routes, headers)
                                                           ├─ failure ⇒ restore what was live before
@@ -430,12 +430,12 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
                                                           ▼
                                                     E2E live (Playwright at 1440/1024/768/375)</code></pre>
 <ul>
-<li><strong>Production:</strong> <a href="https://pickyour.ai">https://pickyour.ai</a> (apex is canonical; <code>www</code> returns 301 to the apex).</li>
-<li><strong>Origin:</strong> GoDaddy cPanel "Web Hosting Ultimate" (shared, CloudLinux/CageFS, Apache). Addon docroot <code>[site folder]</code>.</li>
+<li><strong>Production:</strong> <a href="https://pickyour.ai">https://pickyour.ai</a> (apex is canonical; <code>www</code> returns 301 to the apex). <code>pickyour.si</code> and <code>pickyoursi.com</code> redirect here (<a href="https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/dns-and-ssl.md#alias-domains-pickyoursi-and-pickyoursicom">alias domains</a>).</li>
+<li><strong>Origin:</strong> GoDaddy cPanel "Web Hosting Ultimate" (shared, CloudLinux/CageFS, Apache). Addon docroot: <code>public_html/pickyour.ai</code> in the hosting account's home directory.</li>
 <li><strong>Edge:</strong> Cloudflare (proxied, SSL mode Full (strict)). The origin answers only Cloudflare's IP ranges and returns 403 to anything else (<a href="https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/dns-and-ssl.md#origin-lock-cloudflare-only">origin lock</a>).</li>
 <li><strong>Transport:</strong> SSH (rsync over ssh) with the account owner's key, stored as a GitHub environment secret.</li>
 </ul>
-</main></div><footer><div class="wrap"><p>Copy of <a href="https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/README.md">docs/operations/README.md</a> in pick-your-ai-website, version <code>8a300d5</code>. The original is the official version.</p><p>Pick Your AI is a volunteer project that is being set up as a non-profit. <a href="https://pickyour.ai">pickyour.ai</a></p></div></footer><script>{const r=document.documentElement,b=document.getElementById('theme'),m=matchMedia('(prefers-color-scheme: dark)');
+</main></div><footer><div class="wrap"><p>Copy of <a href="https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/README.md">docs/operations/README.md</a> in pick-your-ai-website, version <code>5ca0c53</code>. The original is the official version.</p><p>Pick Your AI is a volunteer project that is being set up as a non-profit. <a href="https://pickyour.ai">pickyour.ai</a></p></div></footer><script>{const r=document.documentElement,b=document.getElementById('theme'),m=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches,label=()=>{b.textContent=dark()?'Switch to light mode':'Switch to dark mode'};
 try{const s=localStorage.getItem('pya-theme');if(s)r.dataset.theme=s}catch(e){}
 b.onclick=()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('pya-theme',r.dataset.theme)}catch(e){}label()};m.addEventListener('change',label);label();
