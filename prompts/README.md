@@ -14,6 +14,7 @@ This directory contains reusable, version-controlled prompts for agent-assisted 
 2. Supply the exact repository in `owner/name` form.
 3. Set optional parameters explicitly when needed. For the repository orchestrator, `FAN_OUT` defaults to false; set it to true to have the receiving agent coordinate one worker per actionable issue or standalone PR.
 4. Follow the target repository's ownership, branch, review, validation, and merge rules. This template does not grant permissions or override repository policy.
+5. Expect the agent to pick its contribution path from its verified permissions: contributors with write access branch directly in the repository, and those without it work from a fork and open cross-repository PRs.
 
 ## Security and trust
 

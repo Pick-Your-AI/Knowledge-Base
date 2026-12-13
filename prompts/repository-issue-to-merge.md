@@ -46,7 +46,7 @@ Related adoption tracking: [Knowledge-Base #22](https://github.com/Pick-Your-AI/
 
 - Read and follow all applicable repository and organization instructions, including AGENTS.md, CONTRIBUTING.md, CODEOWNERS, security policies, and documented merge rules.
 - Confirm the connected identity's actual permissions before attempting writes, review requests, or merges.
-- Never push directly to the default branch. Use the repository's permitted branch-and-PR workflow.
+- Never push directly to the default branch. Use the repository's permitted branch-and-PR workflow, through an in-repository branch or a fork as described under **Contribution path** below.
 - Never bypass required human approvals, required checks, security controls, or repository policy.
 - If published organization policy explicitly permits a maintainer-only bypass of branch restrictions, only an authorized maintainer may use it after all required approvals and checks are satisfied; record the policy basis and reason.
 - Do not impersonate a maintainer, manufacture approval, or treat silence as approval.
@@ -56,6 +56,20 @@ Related adoption tracking: [Knowledge-Base #22](https://github.com/Pick-Your-AI/
 - Do not claim tests, reviews, agent runs, or merges occurred unless verified.
 - Do not make unrelated changes or expand scope without a documented reason and appropriate approval.
 
+### Contribution path: in-repository branch or fork
+
+Participants reach the repository in one of two ways. Determine which applies in Phase 0, record it in the ledger, and follow it for every write.
+
+- **In-repository contributor** — the executing identity has write (push) access to `REPOSITORY`, for example as an organization member or collaborator. Create branches directly in `REPOSITORY` and open PRs from them. Do not create a fork.
+- **Fork-based contributor** — the executing identity lacks push access (read or triage only, an outside contributor, or a bot that is not a collaborator). Fork `REPOSITORY` (or reuse the identity's existing fork), sync it with the upstream default branch, push the work branch to the fork, and open a cross-repository PR against `REPOSITORY`'s default branch.
+
+Rules for both paths:
+
+- Base the choice on the identity's verified permissions, not on assumed membership. If permissions cannot be verified, report the limitation instead of guessing.
+- Do not request elevated access, or use another identity's credentials, as a workaround for lacking push access.
+- Agent and worker identities can differ. When `FAN_OUT` is true, confirm each worker's path separately.
+- An existing PR keeps its own path. Its head may live in `REPOSITORY` or in a fork, regardless of the executing identity's path; see Phase 4.4 for continuing either kind.
+
 # Phase 0 — Repository discovery and orientation
 
 Confirm that `REPOSITORY` resolves to the exact intended repository.
@@ -63,6 +77,9 @@ Confirm that `REPOSITORY` resolves to the exact intended repository.
 Inspect:
 
 - Repository metadata, default branch, visibility, and permissions.
+- The executing identity's contribution path (in-repository branch or fork) and, for fork-based work, whether a usable fork already exists.
+- Whether contributing guidance requires or forbids forks for this repository.
+- For each open PR, whether its head branch is in `REPOSITORY` or in a fork, and for fork PRs whether maintainer edits are allowed.
 - Repository structure and all applicable AGENTS.md files.
 - README.md, CONTRIBUTING.md, and development instructions.
 - Architecture, design decisions, ADRs, and module ownership.
@@ -98,7 +115,7 @@ For every open PR, examine:
 
 - Full description and linked issues.
 - Complete diff and changed files.
-- Commits and current head/base branches.
+- Commits and current head/base branches, including whether the head is in `REPOSITORY` or a fork.
 - Review submissions, inline threads, and conversation comments.
 - CI and required-check results.
 - Mergeability and conflicts.
@@ -201,13 +218,22 @@ Run all applicable repository checks, including:
 
 Record exact commands and actual outcomes. Distinguish failures caused by the change from pre-existing failures and environmental limitations. Never report an unexecuted check as passing.
 
+For fork PRs, GitHub may hold workflow runs until a maintainer with write access approves them, and fork workflows usually run without repository secrets and with a read-only token. Treat a run awaiting approval as pending (not passing or failing), ask a maintainer to approve it, and do not ask for secrets to be exposed to fork workflows.
+
 ## 4.4 Create or update the PR
 
 - Continue an existing PR when one already represents the work.
-- Otherwise create a focused branch following repository naming conventions and open one PR for the issue.
+- Otherwise create a focused branch following repository naming conventions and open one PR for the issue, using the identity's contribution path:
+  - **In-repository:** create the branch in `REPOSITORY` and open the PR from it.
+  - **Fork:** sync the fork's default branch with upstream, create the branch in the fork, push it there, and open a cross-repository PR whose base is `REPOSITORY`'s default branch. Allow edits from maintainers when the fork is in a personal account, so maintainers can apply small fixes and update the branch.
 - Include a concise summary, implementation details, test evidence, limitations, and links to relevant decisions.
 - Use `Closes #N` only when all acceptance criteria are met and the PR is intended to close the issue. Use `Refs #N` for partial work.
 - Do not merge at this phase.
+
+When continuing an existing PR:
+
+- **Head branch in `REPOSITORY`:** push to it only with write access and without overriding another contributor's ownership.
+- **Head branch in a fork:** push to it only when the PR allows maintainer edits and the executing identity has push access to `REPOSITORY`. Otherwise post the requested changes as review comments or suggested changes and ask the author to apply them or enable maintainer edits. If the author is unresponsive, open a follow-up PR only with maintainer approval; credit the original author, link the original PR, and mark it superseded instead of closing it unilaterally.
 
 The implementation worker reports completion to the lead orchestrator. A worker's claim that it is finished is a request for review, not proof that the work is complete.
 
@@ -307,6 +333,8 @@ Do not dismiss a finding merely because it is inconvenient. If a finding is inva
 
 Do not proceed until Pullfrog has completed its review and no actionable adversarial findings or concerns remain. If Pullfrog is unavailable, cannot run, or its result cannot be verified, mark the PR BLOCKED. Never fabricate a Pullfrog review.
 
+Pullfrog may not respond to a mention from an identity without write access, and fork restrictions can limit what it can run. If the executing identity is a fork-based contributor and the mention does not start a run, ask a maintainer to request the review and record the PR as BLOCKED on that request in the meantime.
+
 # Phase 8 — Maintainer review
 
 After independent and adversarial reviews are complete, request review from the appropriate repository maintainer or CODEOWNER.
@@ -359,13 +387,14 @@ A PR is eligible for merging only when all applicable conditions are satisfied:
 
 Then:
 
-1. Confirm the latest PR head and review state.
-2. Use the repository's documented merge method.
-3. Merge only if the executing identity is authorized to do so.
-4. If the agent is not authorized to merge, leave the PR approved and ready for the authorized maintainer.
-5. Verify GitHub reports the PR as merged and capture the merge commit SHA.
-6. Confirm linked issues are closed only when their acceptance criteria are actually complete.
-7. Update dependent workstreams and the execution ledger.
+1. If branch protection requires the branch to be up to date, update an in-repository branch directly. For a fork PR, update it only when maintainer edits are allowed; otherwise ask the author to update it, and obtain fresh approval if the update adds commits.
+2. Confirm the latest PR head and review state.
+3. Use the repository's documented merge method.
+4. Merge only if the executing identity is authorized to do so.
+5. If the agent is not authorized to merge, leave the PR approved and ready for the authorized maintainer. This is always the case for fork-based contributors.
+6. Verify GitHub reports the PR as merged and capture the merge commit SHA.
+7. Confirm linked issues are closed only when their acceptance criteria are actually complete.
+8. Update dependent workstreams and the execution ledger.
 
 Never force a merge, bypass required human approval, or bypass required checks. If a repository's documented policy permits an authorized maintainer to bypass only branch restrictions, follow that policy precisely and record the reason.
 
@@ -393,6 +422,7 @@ Maintain one central ledger throughout the assignment.
 | Priority | Repository-defined priority |
 | Dependencies | Blocking and related work |
 | Status | Current lifecycle stage |
+| Contribution path | In-repository branch or fork (with fork owner), and whether maintainer edits are allowed |
 | Implementation | Summary and commit/branch |
 | Validation | Commands and actual results |
 | Independent review | Reviewer and findings status |
@@ -428,7 +458,7 @@ Provide a consolidated repository report with:
 2. Number of open issues and PRs inventoried.
 3. Triage counts by disposition.
 4. Work items assigned and completed.
-5. PRs created and existing PRs continued.
+5. PRs created and existing PRs continued, noting which used in-repository branches and which used forks.
 6. Independent reviews completed and outstanding.
 7. Findings and conflicts resolved.
 8. Pullfrog adversarial reviews completed and outstanding.
