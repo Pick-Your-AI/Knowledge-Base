@@ -11,9 +11,9 @@ What we do before, during and after CES in Las Vegas, January 6–9, 2027.
 Ask hardware and software companies for listing details before the holidays, pitch reporters just before Christmas, and meet people at CES. Save the bigger asks for after a conversation.
 
 ```mermaid
-%% alt: Flowchart of the CES plan: decisions by December 13, hardware and software emails December 14 to 18, press pitches December 21 to 23, one follow-up January 4 to 5, CES January 6 to 9, then bigger asks
+%% alt: Flowchart of the CES plan: four decisions by December 13, hardware and software emails December 14 to 18, press pitches December 21 to 23, one follow-up January 4 to 5, CES January 6 to 9, then bigger asks
 flowchart TD
-  A["Make three decisions<br/>by Dec 13"] --> H["Hardware and software<br/>Ask for listing details<br/>Dec 14–18"]
+  A["Make four decisions<br/>by Dec 13"] --> H["Hardware and software<br/>Ask for listing details<br/>Dec 14–18"]
   A --> P["Press<br/>Pitch nine reporters<br/>Dec 21–23"]
   H --> R["One follow-up<br/>Jan 4–5"]
   P --> R
@@ -30,11 +30,11 @@ flowchart TD
 | Dec 10–13 | Choose 10 companies and find the right person | Choose 5 companies | Build the reporter list, by Dec 15 | Not yet |
 | Dec 14–18 | Ask for specs, two emails a day | Ask for listing details, one a day | Prepare a fact sheet, Dec 16–19 | Write the offer, by Dec 23 |
 | Dec 21–23 | Pause | Apply to open programs | Pitch nine reporters, three a day | Finish the offer |
-| Jan 4–5 | Follow up and confirm booth visits | Follow up | Send one reminder | Choose five prospects |
+| Jan 4–5 | Follow up with contacts likely at CES, booth visits first (up to six emails across all workflows) | Follow up only with contacts likely at CES | Send one reminder, only to reporters likely at CES | Choose five prospects |
 | **Jan 6–9: CES** | **Visit, then ask for a loaner** | **Meet** | **Meet and demo** | **Meet, without asking** |
-| Jan 11–15 | Thank them and list specs | Ask for credits | Thank them | Ask for a call |
+| Jan 11–15 | Thank them, list specs and send remaining follow-ups | Ask for credits and send remaining follow-ups | Thank them and send remaining reminders | Ask for a call |
 
-That's 24 first emails before the holidays, within our limit of three a day.
+That's 24 first emails before the holidays, within our limit of three a day. Follow-ups also stay within three a day: up to six on January 4–5, and the rest starting January 11.
 
 ## Decide first
 
@@ -47,7 +47,7 @@ That's 24 first emails before the holidays, within our limit of three a day.
 
 ## Before CES
 
-- **Book visits.** Suggest a time in the January 4–5 follow-up. CES Media Days are those same days.
+- **Book visits.** Put booth visits first in the January 4–5 follow-ups, and suggest a time. CES Media Days are those same days.
 - **Confirm who's going.** Only people attending can visit booths or give demos. If nobody can speak to reporters, offer video calls.
 - **Prepare the demo.** Keep it to 10 minutes, and say the preview uses synthetic data.
 
