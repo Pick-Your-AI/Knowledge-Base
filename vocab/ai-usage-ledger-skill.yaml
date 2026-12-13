@@ -1,0 +1,77 @@
+# Index paths are relative to Pick-Your-AI/ai-usage-ledger-skill.
+# Verified at 71bd4b9aa8ff048e031e3cdfbf1893e121ce98e1.
+repo: ai-usage-ledger-skill
+lead: "@CompleteDotTech"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/Knowledge-Base/issues/13
+  glossary: https://github.com/Pick-Your-AI/Knowledge-Base/issues/14
+  codeowners: https://github.com/Pick-Your-AI/Knowledge-Base/issues/15
+  dictionary: https://github.com/Pick-Your-AI/Knowledge-Base/issues/16
+  llms: https://github.com/Pick-Your-AI/Knowledge-Base/issues/17
+
+index:
+  - path: scripts/ledger_store.py
+    what: Append-only storage, event/session/prompt columns and stable IDs, SQLite tables for events, sessions, prompts, prefs and runs, and SQLite, JSON and CSV backends
+  - path: scripts/ledger.py
+    what: Ledger CLI workflow and preference defaults for init, run, status, export and reinit
+  - path: scripts/compile_ai_logs.py
+    what: >-
+      Harness parser mappings, replay handling and report attribution. Normalized total adds uncached input, cache reads, combined cache writes and output.
+      Report pricing distinguishes recorded cost_usd from calculated api_cost_usd and supports explicit use_logged_cost rows.
+  - path: scripts/detect_hosts.py
+    what: Host inventory, harness roots and account draft fields produced by discovery
+  - path: scripts/ledger_archive.py
+    what: Raw-log archive index, source retention metadata and archive query and restore operations
+  - path: integrations/muse-mesh/usage.schema.json
+    what: Formal mu-usage/1 envelope schema for invocation identity, usage and charge provenance, operation and status enums, and token count bounds and nullability
+  - path: scripts/muse_usage.py
+    what: Muse envelope validation, input token normalization, stable invocation identity and reported gateway charge mapping
+  - path: scripts/goose_usage.py
+    what: Goose SQLite schema 17 collection and mapping of native tokens, cost evidence and coverage into ledger events
+  - path: scripts/openhands_usage.py
+    what: OpenHands SDK usage record validation, normalization, source evidence and import identity
+  - path: scripts/collect_plandex.py
+    what: plandex-usage/1 export reader, attempt identity, usage and native-cost mapping, and checkpoint coverage
+  - path: integrations/plandex/manifest.json
+    what: Plandex exporter version, pinned upstream revision and patch digest
+  - path: scripts/mini_swe_usage.py
+    what: mini-SWE-agent trajectory and usage export normalization, evidence provenance and partial usage handling
+  - path: scripts/mini_swe_export.py
+    what: Producer for the versioned mini-swe-agent-usage-1 per-call usage export
+  - path: SKILL.md
+    what: Current operating guide for ledger usage, evidence classes, token definitions, API-equivalent reporting, anonymisation and operator consent
+  - path: references/harness-catalog.md
+    what: Harness names and distinctions between built-in, generic, session-level and export support
+  - path: references/log-formats.md
+    what: Harness record shapes, parser mappings, request identity and normalized scan output fields
+  - path: references/discovery.md
+    what: Discovery scope, host and harness roots, account attribution evidence and confidence guidance
+  - path: references/pitfalls.md
+    what: Replay, counter cross-checks, inclusive input counts, cache pricing and subscription-month caveats
+  - path: references/muse-mesh.md
+    what: Muse capture and ingestion workflow, model and token semantics, and reported charges and list-price estimate evidence
+  - path: references/goose.md
+    what: Goose native token and cost evidence, attribution, deduplication and legacy coverage rules
+  - path: references/openhands-sdk.md
+    what: OpenHands SDK evidence classes, supported usage record shapes and normalization limits
+  - path: references/plandex-self-hosted.md
+    what: Plandex export fields, usage provenance, token and cost mapping and scan coverage limits
+  - path: references/mini-swe-agent.md
+    what: mini-SWE-agent trajectory and exporter formats, token and cost provenance, partial records and identity rules
+  - path: references/lifetime-reconciliation.md
+    what: Codex lifetime counter snapshots and comparison with retained ledger evidence
+  - path: references/ledger-document-catalog.md
+    what: Fifteen ledger document templates and their common placeholders
+  - path: references/template-index.json
+    what: Machine-readable template IDs, stages, types, optional scopes and titles used by the renderer
+  - path: templates/pricing.json
+    what: Bundled historical USD-per-million-token rate snapshot, model fallbacks, cache-write intervals and subscription figures
+  - path: templates/manifest.example.json
+    what: Example manifest showing work directories, snapshot and timezone fields, hosts and harness roots, and capture options
+  - path: templates/accounts.example.json
+    what: Example accounts and attribution rules for plans, billing modes, prices and confidence
+  - path: examples/accounts.fixtures.json
+    what: Synthetic account and rule data used to generate the demonstration reports
+  - path: examples/manifest.fixtures.json
+    what: Synthetic manifest for the documented fixture pipeline, including report inputs, fixture hosts and log roots
