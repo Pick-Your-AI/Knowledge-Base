@@ -381,9 +381,11 @@ llms:
   - research/market/sources.json
 agents_md:
   path: AGENTS.md
-  references_kb_ssot: true
+  references_kb_ssot: false
   inoculation_adopted: true
-notes: Draft hand-back pending the companion Research merge, lead review and hosted Pullfrog adoption confirmation.
+notes: Research PR 552 merged the local foundation. This hand-back awaits lead review and hosted Pullfrog adoption confirmation.
+  AGENTS.md links the current draft dictionary and repository index. References to the consolidated, frozen vocabulary
+  await the organization-wide rollout in Knowledge-Base issues 10 and 11.
   Repository shared prompts and AGENTS.md adopt the block locally; the llms boolean remains false because adoption
   is not confirmed for every listed reader. Hosted runtime handling has not been tested. The three model identity
   definitions cite inherited Knowledge-Base drafts; GLOSSARY.md records the limited local mapping and Research support.
