@@ -135,3 +135,28 @@ class DictionaryLifecycleTests(unittest.TestCase):
             self.write_concepts(filename, original[:2])
             self.assertIn('deprecated concept removed', self.run_gate(1))
             self.write_concepts(filename, original)
+
+
+class AmbiguousLabelReportTests(unittest.TestCase):
+    """The ambiguous-label check reports bare common-word labels and never fails the gate."""
+
+    def test_bare_ambiguous_label_is_reported_not_failed(self) -> None:
+        with tempfile.TemporaryDirectory(prefix='ambiguous-labels-') as name:
+            root = Path(name)
+            for directory in ('dictionary', 'scripts', 'vocab'):
+                (root / directory).mkdir()
+            shutil.copy2(ROOT / 'scripts/check_dictionary.py', root / 'scripts/check_dictionary.py')
+            (root / 'dictionary/upper.json').write_text(json.dumps({'concepts': [
+                {'id': 'upper.Role', 'pref_label': 'Role', 'definition': 'A synthetic role class.', 'status': 'draft'}]}))
+            (root / 'dictionary/terms.json').write_text(json.dumps({'concepts': [
+                {'id': 'term.synthetic.scoped', 'pref_label': 'Provider', 'alt_labels': ['scoped provider'],
+                 'definition': 'A synthetic scoped meaning.', 'status': 'draft'},
+                {'id': 'term.synthetic.compound', 'pref_label': 'funding provider',
+                 'definition': 'A synthetic compound label.', 'status': 'draft'}]}))
+            (root / 'dictionary/ambiguous_labels.json').write_text(json.dumps({'labels': {'provider': {}}}))
+            result = subprocess.run([sys.executable, str(root / 'scripts/check_dictionary.py')],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("report only): 1", result.stdout)
+            self.assertIn("'provider': dictionary/terms.json term.synthetic.scoped", result.stdout)
+            self.assertNotIn('term.synthetic.compound', result.stdout.split('report only')[1])

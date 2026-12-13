@@ -7,7 +7,8 @@ Checks
   3. Freeze (with --base <git ref>): a concept that is `frozen` on the base branch may not be removed or
      changed. The only allowed change is `frozen` -> `deprecated` with `deprecated_by` pointing at a live concept.
 
-Reports (never fails): concepts with no `broader`, and labels that map to more than one concept.
+Reports (never fails): concepts with no `broader`, labels that map to more than one concept, and bare
+labels that are listed ambiguous common words (dictionary/ambiguous_labels.json).
 
 Usage: python3 scripts/check_dictionary.py [--base origin/main]
 Exit 0 = pass, 1 = errors.
@@ -234,6 +235,41 @@ def report(concepts):
     notes.append(f"term.* concepts with no broader (not yet under an upper class): {len(unattached)}")
 
 
+AMBIGUOUS = "dictionary/ambiguous_labels.json"
+
+
+def report_ambiguous(concepts):
+    """Report (never fail) concepts whose bare pref/alt label is a listed ambiguous common word."""
+    path = ROOT / AMBIGUOUS
+    if not path.exists():
+        return
+    try:
+        listed = {k.lower() for k in (json.loads(path.read_text(encoding="utf-8")).get("labels") or {})}
+    except (json.JSONDecodeError, AttributeError) as e:
+        err(f"{AMBIGUOUS}: invalid: {e}")
+        return
+    hits = []
+    for cid, c in concepts.items():
+        for lab in [c.get("pref_label", "")] + list(c.get("alt_labels") or []):
+            if isinstance(lab, str) and lab.strip().lower() in listed:
+                hits.append(f"  {lab.strip().lower()!r}: {TERMS} {cid}")
+    for p in sorted((ROOT / "vocab").glob("*.yaml")):
+        if p.name.startswith("_"):
+            continue
+        try:
+            v = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        except yaml.YAMLError:
+            continue  # check_vocab already reports invalid YAML
+        for t in v.get("terms") or []:
+            if not isinstance(t, dict):
+                continue
+            for lab in [t.get("label", "")] + list(t.get("alt_labels") or []):
+                if isinstance(lab, str) and lab.strip().lower() in listed:
+                    hits.append(f"  {lab.strip().lower()!r}: vocab/{p.name} {t.get('id')}")
+    notes.append(f"ambiguous common words used as a bare label ({AMBIGUOUS}; report only): {len(hits)}")
+    notes.extend(sorted(hits))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", help="git ref of the target branch, enables the freeze check")
@@ -248,6 +284,7 @@ def main():
         check_freeze(a.base, UPPER, up)
         check_freeze(a.base, TERMS, te)
     report({**up, **te})
+    report_ambiguous({**up, **te})
     frozen = sum(1 for c in {**up, **te}.values() if c.get("status") == "frozen")
     print(f"upper: {len(up)}  terms: {len(te)}  frozen: {frozen}  vocab files: {len(files)}")
     for n in notes:
