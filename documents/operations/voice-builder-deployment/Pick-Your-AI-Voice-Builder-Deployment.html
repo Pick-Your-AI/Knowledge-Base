@@ -401,7 +401,7 @@ Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
                               └─ POST /api/trace, /api/dictionary → 405 (disabled publicly)</code></pre>
 <h3 id="why-this-split">Why this split?</h3>
 <ul>
-<li>GoDaddy shared cPanel hosting (<code>ofufzq652wn5</code> @ <code>[server address]</code>) has Apache + PHP + Python, <strong>no Node.js</strong>, so <code>app/server.mjs</code> stays local-only.</li>
+<li>GoDaddy shared cPanel hosting (<code>[hosting account]</code> @ <code>[server address]</code>) has Apache + PHP + Python, <strong>no Node.js</strong>, so <code>app/server.mjs</code> stays local-only.</li>
 <li>Hosting static files on GoDaddy reuses the same hardened SSH/rsync release &amp; rollback model as <code>pickyour.ai</code>, while mounting the Cloudflare Worker solely on <code>voicedemo.pickyour.ai/api/*</code> keeps <code>ELEVENLABS_API_KEY</code> and <code>TYPESAFE_API_KEY</code> in Cloudflare Worker secrets with streaming MP3 support and zero disk recording.</li>
 <li><code>workersDev: false</code> and <code>previewUrls: false</code> in <code>worker/cloudflare.config.ts</code> keep the API Worker off every hostname but <code>voicedemo.pickyour.ai/api/*</code>, where its same-origin check runs.</li>
 </ul>
@@ -445,10 +445,10 @@ Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
 <hr />
 <h2 id="one-time-setup">One-time setup</h2>
 <h3 id="1-godaddy-cpanel-origin-docroot--autossl">1. GoDaddy cPanel (origin docroot + AutoSSL)</h3>
-<p>In GoDaddy cPanel (<code>ofufzq652wn5</code> @ <code>[server address]</code>):</p>
+<p>In GoDaddy cPanel (<code>[hosting account]</code> @ <code>[server address]</code>):</p>
 <ol type="1">
-<li><strong>Domains → Create A New Domain</strong>: add <code>voicedemo.pickyour.ai</code> with document root <code>[site folder]/voicedemo.pickyour.ai</code> (uncheck "Share document root").</li>
-<li>Ensure permissions on <code>[site folder]/voicedemo.pickyour.ai</code> are <code>755</code> (<code>drwxr-xr-x</code>).</li>
+<li><strong>Domains → Create A New Domain</strong>: add <code>voicedemo.pickyour.ai</code> with document root <code>[hosting account]/[parent folder]/voicedemo.pickyour.ai</code> (uncheck "Share document root").</li>
+<li>Ensure permissions on <code>[hosting account]/[parent folder]/voicedemo.pickyour.ai</code> are <code>755</code> (<code>drwxr-xr-x</code>).</li>
 <li>Once DNS record step #2 below is live, run <strong>SSL/TLS Status → Run AutoSSL</strong> so Let's Encrypt issues a valid origin certificate for <code>voicedemo.pickyour.ai</code> (required because Cloudflare zone SSL mode is <strong>Full (strict)</strong>).
 <ul>
 <li><code>deploy/.htaccess</code> preserves <code>/.well-known/</code> and <code>cgi-bin/</code>, and <code>scripts/deploy/remote-release.sh</code> never modifies or deletes them.</li>
@@ -585,7 +585,7 @@ Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
 </tr>
 <tr>
 <td><code>GODADDY_<wbr>USERNAME</code></td>
-<td><code>ofufzq652wn5</code></td>
+<td><code>[hosting account]</code></td>
 </tr>
 <tr>
 <td><code>CLOUDFLARE_<wbr>ACCOUNT_<wbr>ID</code></td>

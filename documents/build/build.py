@@ -84,8 +84,8 @@ def one(doc):
     t=src.read_text(); sha=sh('git','-C',str(CL/repo),'log','-1','--format=%h','--',path).strip()
     # Leave server addresses and hosting account paths out of the copies.
     if True:
-        t=re.sub(r'\b(?!127\.|10\.|0\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)(?:\d{1,3}\.){3}\d{1,3}\b(?!\.\d)','[server address]',t); t=re.sub(r'(?:/home/\w+|~)/public_html(?:/pickyour\.ai)?','[site folder]',t); t=re.sub(r'SHA256:\S+?(?=`)','[host key]',t)
         for acct in set(re.findall(r'/home/([a-z0-9]{6,})\b',t)): t=re.sub(rf'(?:/home/)?\b{acct}\b','[hosting account]',t)
+        t=re.sub(r'\b(?!127\.|10\.|0\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)(?:\d{1,3}\.){3}\d{1,3}\b(?!\.\d)','[server address]',t); t=re.sub(r'(?:/home/\w+|~)/public_html(?:/pickyour\.ai)?','[site folder]',t); t=re.sub(r'SHA256:\S+?(?=`)','[host key]',t)
         t=re.sub(r'(GODADDY_USER(?:NAME)?`?\s*\|[^|\n]*\|\s*)`[^`]+`',r'\1`[account name]`',t)
         t=t.replace('public_html/pickyour.ai','[site folder]').replace('public_html','[parent folder]')
     t=re.sub(r'^---\n.*?\n---\n','',t,flags=re.S) if t.startswith('---\n') else t

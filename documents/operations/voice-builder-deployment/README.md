@@ -32,7 +32,7 @@ Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
 
 ### Why this split?
 
-- GoDaddy shared cPanel hosting (`ofufzq652wn5` @ `[server address]`) has Apache + PHP + Python, **no Node.js**, so `app/server.mjs` stays local-only.
+- GoDaddy shared cPanel hosting (`[hosting account]` @ `[server address]`) has Apache + PHP + Python, **no Node.js**, so `app/server.mjs` stays local-only.
 - Hosting static files on GoDaddy reuses the same hardened SSH/rsync release & rollback model as `pickyour.ai`, while mounting the Cloudflare Worker solely on `voicedemo.pickyour.ai/api/*` keeps `ELEVENLABS_API_KEY` and `TYPESAFE_API_KEY` in Cloudflare Worker secrets with streaming MP3 support and zero disk recording.
 - `workersDev: false` and `previewUrls: false` in `worker/cloudflare.config.ts` keep the API Worker off every hostname but `voicedemo.pickyour.ai/api/*`, where its same-origin check runs.
 
@@ -57,10 +57,10 @@ Every `POST` from a browser page on another origin (including `Origin: null`) ge
 
 ### 1. GoDaddy cPanel (origin docroot + AutoSSL)
 
-In GoDaddy cPanel (`ofufzq652wn5` @ `[server address]`):
+In GoDaddy cPanel (`[hosting account]` @ `[server address]`):
 
-1. **Domains → Create A New Domain**: add `voicedemo.pickyour.ai` with document root `[site folder]/voicedemo.pickyour.ai` (uncheck "Share document root").
-2. Ensure permissions on `[site folder]/voicedemo.pickyour.ai` are `755` (`drwxr-xr-x`).
+1. **Domains → Create A New Domain**: add `voicedemo.pickyour.ai` with document root `[hosting account]/[parent folder]/voicedemo.pickyour.ai` (uncheck "Share document root").
+2. Ensure permissions on `[hosting account]/[parent folder]/voicedemo.pickyour.ai` are `755` (`drwxr-xr-x`).
 3. Once DNS record step #2 below is live, run **SSL/TLS Status → Run AutoSSL** so Let's Encrypt issues a valid origin certificate for `voicedemo.pickyour.ai` (required because Cloudflare zone SSL mode is **Full (strict)**).
    - `deploy/.htaccess` preserves `/.well-known/` and `cgi-bin/`, and `scripts/deploy/remote-release.sh` never modifies or deletes them.
 
@@ -138,7 +138,7 @@ In `Pick-Your-AI/pick-your-ai-voice-builder` → **Settings → Environments →
 | `PRODUCTION_URL`        | `https://voicedemo.pickyour.ai`                                                               |
 | `GODADDY_HOST`          | `[server address]`                                                                              |
 | `GODADDY_PORT`          | `22`                                                                                          |
-| `GODADDY_USERNAME`      | `ofufzq652wn5`                                                                                |
+| `GODADDY_USERNAME`      | `[hosting account]`                                                                                |
 | `CLOUDFLARE_ACCOUNT_ID` | _(Unused, stale `a3abcd…`)_ The deploy takes `accountId` from `worker/cloudflare.config.ts`   |
 | `REQUIRE_ACCESS`        | _(Optional, default `false`)_ `true` turns the Worker's Access JWT check on                   |
 | `ACCESS_TEAM_DOMAIN`    | _(Only with `REQUIRE_ACCESS=true`)_ `https://<team>.cloudflareaccess.com`                     |
