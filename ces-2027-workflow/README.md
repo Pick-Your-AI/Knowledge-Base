@@ -30,7 +30,7 @@ flowchart TD
 | Dec 10–13 | Choose 10 companies and find the right person | Choose 5 companies | Build the reporter list, by Dec 15 | Not yet |
 | Dec 14–18 | Ask for specs, two emails a day | Ask for listing details, one a day | Prepare a fact sheet, Dec 16–19 | Write the offer, by Dec 23 |
 | Dec 21–23 | Pause | Apply to open programs | Pitch nine reporters, three a day | Finish the offer |
-| Jan 4–5 | Follow up with contacts likely at CES, booth visits first (up to six emails across all workflows) | Follow up only with contacts likely at CES | Send one reminder, only to reporters likely at CES | Choose five prospects |
+| Jan 4–5 | Follow up with contacts likely at CES, booth visits first | Follow up only with contacts likely at CES | Send one reminder, only to reporters likely at CES | Choose five prospects |
 | **Jan 6–9: CES** | **Visit, then ask for a loaner** | **Meet** | **Meet and demo** | **Meet, without asking** |
 | Jan 11–15 | Thank them, list specs and send remaining follow-ups | Ask for credits and send remaining follow-ups | Thank them and send remaining reminders | Ask for a call |
 
