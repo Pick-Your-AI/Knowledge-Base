@@ -1,0 +1,2 @@
+for(const t of document.querySelectorAll('main table')){const w=document.querySelector('main').clientWidth;let s=11;while(t.scrollWidth>w&&s>8){s-=.5;t.style.fontSize=s+'px'}if(t.scrollWidth>w)t.classList.add('tight')}
+for(const p of document.querySelectorAll('pre')){p.style.whiteSpace='pre';let s=10.5;while(p.scrollWidth>p.clientWidth&&s>7){s-=.5;p.style.fontSize=s+'px'}if(p.scrollWidth>p.clientWidth)p.style.whiteSpace='pre-wrap'}

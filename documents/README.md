@@ -1,0 +1,279 @@
+# Documents
+
+Branded copies of Pick Your AI's standard documents. Each original stays in its own repository and is the official version.
+
+## Community
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Contributing | [Read](community/contributing/README.md) · [PDF](community/contributing/Pick-Your-AI-Contributing.pdf) · [Word](community/contributing/Pick-Your-AI-Contributing.docx) · [Web page](community/contributing/Pick-Your-AI-Contributing.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md) |
+| Code of Conduct | [Read](community/code-of-conduct/README.md) · [PDF](community/code-of-conduct/Pick-Your-AI-Code-Of-Conduct.pdf) · [Word](community/code-of-conduct/Pick-Your-AI-Code-Of-Conduct.docx) · [Web page](community/code-of-conduct/Pick-Your-AI-Code-Of-Conduct.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/CODE_OF_CONDUCT.md) |
+| Security policy — organization files | [Read](community/security-policy/README.md) · [PDF](community/security-policy/Pick-Your-AI-Security-Policy-Organization-Files.pdf) · [Word](community/security-policy/Pick-Your-AI-Security-Policy-Organization-Files.docx) · [Web page](community/security-policy/Pick-Your-AI-Security-Policy-Organization-Files.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/SECURITY.md) |
+| Support and decisions | [Read](community/support/README.md) · [PDF](community/support/Pick-Your-AI-Support-And-Decisions.pdf) · [Word](community/support/Pick-Your-AI-Support-And-Decisions.docx) · [Web page](community/support/Pick-Your-AI-Support-And-Decisions.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/SUPPORT.md) |
+| Escalation and current responsibility | [Read](community/escalation/README.md) · [PDF](community/escalation/Pick-Your-AI-Escalation-And-Current-Responsibility.pdf) · [Word](community/escalation/Pick-Your-AI-Escalation-And-Current-Responsibility.docx) · [Web page](community/escalation/Pick-Your-AI-Escalation-And-Current-Responsibility.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/docs/governance/ESCALATION.md) |
+| Organization naming register | [Read](community/naming-register/README.md) · [PDF](community/naming-register/Pick-Your-AI-Organization-Naming-Register.pdf) · [Word](community/naming-register/Pick-Your-AI-Organization-Naming-Register.docx) · [Web page](community/naming-register/Pick-Your-AI-Organization-Naming-Register.html) | [.github](https://github.com/Pick-Your-AI/.github/blob/main/docs/NAMING.md) |
+
+## Getting started
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Start here | [Read](getting-started/start-here/README.md) · [PDF](getting-started/start-here/Pick-Your-AI-Start-Here.pdf) · [Word](getting-started/start-here/Pick-Your-AI-Start-Here.docx) · [Web page](getting-started/start-here/Pick-Your-AI-Start-Here.html) | [Knowledge-Base](https://github.com/Pick-Your-AI/Knowledge-Base/blob/main/_MeMyselfandI/START-HERE.md) |
+| How to contribute | [Read](getting-started/how-to-contribute/README.md) · [PDF](getting-started/how-to-contribute/Pick-Your-AI-How-To-Contribute.pdf) · [Word](getting-started/how-to-contribute/Pick-Your-AI-How-To-Contribute.docx) · [Web page](getting-started/how-to-contribute/Pick-Your-AI-How-To-Contribute.html) | [Knowledge-Base](https://github.com/Pick-Your-AI/Knowledge-Base/blob/main/_MeMyselfandI/community/how-to-contribute.md) |
+| User onboarding | [Read](getting-started/user-onboarding/README.md) · [PDF](getting-started/user-onboarding/Pick-Your-AI-User-Onboarding.pdf) · [Word](getting-started/user-onboarding/Pick-Your-AI-User-Onboarding.docx) · [Web page](getting-started/user-onboarding/Pick-Your-AI-User-Onboarding.html) | [Knowledge-Base](https://github.com/Pick-Your-AI/Knowledge-Base/blob/main/documents/build/sources/user-onboarding.md) |
+| Volunteer guide | [Read](getting-started/volunteer-guide/README.md) · [PDF](getting-started/volunteer-guide/Pick-Your-AI-Volunteer-Guide.pdf) · [Word](getting-started/volunteer-guide/Pick-Your-AI-Volunteer-Guide.docx) · [Web page](getting-started/volunteer-guide/Pick-Your-AI-Volunteer-Guide.html) | [pick-your-ai-volunteers](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/docs/volunteer-guide.md) |
+| Conduct and reporting concerns | [Read](getting-started/volunteer-conduct/README.md) · [PDF](getting-started/volunteer-conduct/Pick-Your-AI-Conduct-And-Reporting-Concerns.pdf) · [Word](getting-started/volunteer-conduct/Pick-Your-AI-Conduct-And-Reporting-Concerns.docx) · [Web page](getting-started/volunteer-conduct/Pick-Your-AI-Conduct-And-Reporting-Concerns.html) | [pick-your-ai-volunteers](https://github.com/Pick-Your-AI/pick-your-ai-volunteers/blob/main/docs/conduct.md) |
+
+## Policies
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Vendor neutrality and sponsorship ethics — draft | [Read](policies/vendor-neutrality-and-sponsorship-ethics-draft/README.md) · [PDF](policies/vendor-neutrality-and-sponsorship-ethics-draft/Pick-Your-AI-Vendor-Neutrality-And-Sponsorship-Ethics-Draft.pdf) · [Word](policies/vendor-neutrality-and-sponsorship-ethics-draft/Pick-Your-AI-Vendor-Neutrality-And-Sponsorship-Ethics-Draft.docx) · [Web page](policies/vendor-neutrality-and-sponsorship-ethics-draft/Pick-Your-AI-Vendor-Neutrality-And-Sponsorship-Ethics-Draft.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/policies/vendor-neutrality-and-sponsorship-ethics-draft.md) |
+| Financial controls and restricted-fund procedure — draft | [Read](policies/financial-controls-draft/README.md) · [PDF](policies/financial-controls-draft/Pick-Your-AI-Financial-Controls-And-Restricted-Fund-Procedure-Draft.pdf) · [Word](policies/financial-controls-draft/Pick-Your-AI-Financial-Controls-And-Restricted-Fund-Procedure-Draft.docx) · [Web page](policies/financial-controls-draft/Pick-Your-AI-Financial-Controls-And-Restricted-Fund-Procedure-Draft.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/operations/financial-controls-draft.md) |
+| Formation and governance prerequisites | [Read](policies/nonprofit-formation-checklist/README.md) · [PDF](policies/nonprofit-formation-checklist/Pick-Your-AI-Formation-And-Governance-Prerequisites.pdf) · [Word](policies/nonprofit-formation-checklist/Pick-Your-AI-Formation-And-Governance-Prerequisites.docx) · [Web page](policies/nonprofit-formation-checklist/Pick-Your-AI-Formation-And-Governance-Prerequisites.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/nonprofit/formation-governance-checklist.md) |
+| Organizational structure decision brief | [Read](policies/nonprofit-structure-brief/README.md) · [PDF](policies/nonprofit-structure-brief/Pick-Your-AI-Organizational-Structure-Decision-Brief.pdf) · [Word](policies/nonprofit-structure-brief/Pick-Your-AI-Organizational-Structure-Decision-Brief.docx) · [Web page](policies/nonprofit-structure-brief/Pick-Your-AI-Organizational-Structure-Decision-Brief.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/nonprofit/structure-decision-brief.md) |
+| Metric and recognition policy decision | [Read](policies/leaderboard-recognition-policy/README.md) · [PDF](policies/leaderboard-recognition-policy/Pick-Your-AI-Metric-And-Recognition-Policy-Decision.pdf) · [Word](policies/leaderboard-recognition-policy/Pick-Your-AI-Metric-And-Recognition-Policy-Decision.docx) · [Web page](policies/leaderboard-recognition-policy/Pick-Your-AI-Metric-And-Recognition-Policy-Decision.html) | [pick-your-ai-leaderboard](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/metric-recognition-policy.md) |
+
+## Charters and governance
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Catalog Pipeline charter | [Read](charters-and-governance/catalog-pipeline-charter/README.md) · [PDF](charters-and-governance/catalog-pipeline-charter/Pick-Your-AI-Catalog-Pipeline-Charter.pdf) · [Word](charters-and-governance/catalog-pipeline-charter/Pick-Your-AI-Catalog-Pipeline-Charter.docx) · [Web page](charters-and-governance/catalog-pipeline-charter/Pick-Your-AI-Catalog-Pipeline-Charter.html) | [pick-your-ai-catalog-pipeline](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/charter.md) |
+| Catalog Pipeline governance | [Read](charters-and-governance/catalog-pipeline-governance/README.md) · [PDF](charters-and-governance/catalog-pipeline-governance/Pick-Your-AI-Catalog-Pipeline-Governance.pdf) · [Word](charters-and-governance/catalog-pipeline-governance/Pick-Your-AI-Catalog-Pipeline-Governance.docx) · [Web page](charters-and-governance/catalog-pipeline-governance/Pick-Your-AI-Catalog-Pipeline-Governance.html) | [pick-your-ai-catalog-pipeline](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/GOVERNANCE.md) |
+| Datasets charter | [Read](charters-and-governance/datasets-charter/README.md) · [PDF](charters-and-governance/datasets-charter/Pick-Your-AI-Datasets-Charter.pdf) · [Word](charters-and-governance/datasets-charter/Pick-Your-AI-Datasets-Charter.docx) · [Web page](charters-and-governance/datasets-charter/Pick-Your-AI-Datasets-Charter.html) | [pick-your-ai-datasets](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/charter.md) |
+| Datasets governance | [Read](charters-and-governance/datasets-governance/README.md) · [PDF](charters-and-governance/datasets-governance/Pick-Your-AI-Datasets-Governance.pdf) · [Word](charters-and-governance/datasets-governance/Pick-Your-AI-Datasets-Governance.docx) · [Web page](charters-and-governance/datasets-governance/Pick-Your-AI-Datasets-Governance.html) | [pick-your-ai-datasets](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/GOVERNANCE.md) |
+| Papers charter | [Read](charters-and-governance/papers-charter/README.md) · [PDF](charters-and-governance/papers-charter/Pick-Your-AI-Papers-Charter.pdf) · [Word](charters-and-governance/papers-charter/Pick-Your-AI-Papers-Charter.docx) · [Web page](charters-and-governance/papers-charter/Pick-Your-AI-Papers-Charter.html) | [pick-your-ai-papers](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/docs/charter.md) |
+| Papers editorial governance | [Read](charters-and-governance/papers-editorial-governance/README.md) · [PDF](charters-and-governance/papers-editorial-governance/Pick-Your-AI-Papers-Editorial-Governance.pdf) · [Word](charters-and-governance/papers-editorial-governance/Pick-Your-AI-Papers-Editorial-Governance.docx) · [Web page](charters-and-governance/papers-editorial-governance/Pick-Your-AI-Papers-Editorial-Governance.html) | [pick-your-ai-papers](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/docs/EDITORIAL_GOVERNANCE.md) |
+| Sustainability charter | [Read](charters-and-governance/sustainability-charter/README.md) · [PDF](charters-and-governance/sustainability-charter/Pick-Your-AI-Sustainability-Charter.pdf) · [Word](charters-and-governance/sustainability-charter/Pick-Your-AI-Sustainability-Charter.docx) · [Web page](charters-and-governance/sustainability-charter/Pick-Your-AI-Sustainability-Charter.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/charter.md) |
+| Leaderboard governance | [Read](charters-and-governance/leaderboard-governance/README.md) · [PDF](charters-and-governance/leaderboard-governance/Pick-Your-AI-Leaderboard-Governance.pdf) · [Word](charters-and-governance/leaderboard-governance/Pick-Your-AI-Leaderboard-Governance.docx) · [Web page](charters-and-governance/leaderboard-governance/Pick-Your-AI-Leaderboard-Governance.html) | [pick-your-ai-leaderboard](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/GOVERNANCE.md) |
+| Research governance | [Read](charters-and-governance/research-governance/README.md) · [PDF](charters-and-governance/research-governance/Pick-Your-AI-Research-Governance.pdf) · [Word](charters-and-governance/research-governance/Pick-Your-AI-Research-Governance.docx) · [Web page](charters-and-governance/research-governance/Pick-Your-AI-Research-Governance.html) | [pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/governance.md) |
+
+## Research methods
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Research method | [Read](research-methods/research-method/README.md) · [PDF](research-methods/research-method/Pick-Your-AI-Research-Method.pdf) · [Word](research-methods/research-method/Pick-Your-AI-Research-Method.docx) · [Web page](research-methods/research-method/Pick-Your-AI-Research-Method.html) | [pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/RESEARCH_METHOD.md) |
+| Applications research method | [Read](research-methods/applications-method/README.md) · [PDF](research-methods/applications-method/Pick-Your-AI-Applications-Research-Method.pdf) · [Word](research-methods/applications-method/Pick-Your-AI-Applications-Research-Method.docx) · [Web page](research-methods/applications-method/Pick-Your-AI-Applications-Research-Method.html) | [pick-your-ai-applications](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/RESEARCH_METHOD.md) |
+| Datasets research method | [Read](research-methods/datasets-method/README.md) · [PDF](research-methods/datasets-method/Pick-Your-AI-Datasets-Research-Method.pdf) · [Word](research-methods/datasets-method/Pick-Your-AI-Datasets-Research-Method.docx) · [Web page](research-methods/datasets-method/Pick-Your-AI-Datasets-Research-Method.html) | [pick-your-ai-datasets](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/docs/RESEARCH_METHOD.md) |
+| Papers research method | [Read](research-methods/papers-method/README.md) · [PDF](research-methods/papers-method/Pick-Your-AI-Papers-Research-Method.pdf) · [Word](research-methods/papers-method/Pick-Your-AI-Papers-Research-Method.docx) · [Web page](research-methods/papers-method/Pick-Your-AI-Papers-Research-Method.html) | [pick-your-ai-papers](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/docs/RESEARCH_METHOD.md) |
+| Research submissions | [Read](research-methods/research-workflow/README.md) · [PDF](research-methods/research-workflow/Pick-Your-AI-Research-Submissions.pdf) · [Word](research-methods/research-workflow/Pick-Your-AI-Research-Submissions.docx) · [Web page](research-methods/research-workflow/Pick-Your-AI-Research-Submissions.html) | [pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/RESEARCH_WORKFLOW.md) |
+| Applications research workflow | [Read](research-methods/applications-workflow/README.md) · [PDF](research-methods/applications-workflow/Pick-Your-AI-Applications-Research-Workflow.pdf) · [Word](research-methods/applications-workflow/Pick-Your-AI-Applications-Research-Workflow.docx) · [Web page](research-methods/applications-workflow/Pick-Your-AI-Applications-Research-Workflow.html) | [pick-your-ai-applications](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/docs/RESEARCH_WORKFLOW.md) |
+| Sustainability research methodology | [Read](research-methods/sustainability-method/README.md) · [PDF](research-methods/sustainability-method/Pick-Your-AI-Sustainability-Research-Methodology.pdf) · [Word](research-methods/sustainability-method/Pick-Your-AI-Sustainability-Research-Methodology.docx) · [Web page](research-methods/sustainability-method/Pick-Your-AI-Sustainability-Research-Methodology.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/research-methodology.md) |
+
+## Website operations
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Website operations | [Read](website-operations/overview/README.md) · [PDF](website-operations/overview/Pick-Your-AI-Website-Operations.pdf) · [Word](website-operations/overview/Pick-Your-AI-Website-Operations.docx) · [Web page](website-operations/overview/Pick-Your-AI-Website-Operations.html) | [pick-your-ai-website](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/README.md) |
+| Website backup and rollback | [Read](website-operations/backup-and-rollback/README.md) · [PDF](website-operations/backup-and-rollback/Pick-Your-AI-Website-Backup-And-Rollback.pdf) · [Word](website-operations/backup-and-rollback/Pick-Your-AI-Website-Backup-And-Rollback.docx) · [Web page](website-operations/backup-and-rollback/Pick-Your-AI-Website-Backup-And-Rollback.html) | [pick-your-ai-website](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/backup-and-rollback.md) |
+| Website deployment runbook | [Read](website-operations/deployment-runbook/README.md) · [PDF](website-operations/deployment-runbook/Pick-Your-AI-Website-Deployment-Runbook.pdf) · [Word](website-operations/deployment-runbook/Pick-Your-AI-Website-Deployment-Runbook.docx) · [Web page](website-operations/deployment-runbook/Pick-Your-AI-Website-Deployment-Runbook.html) | [pick-your-ai-website](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/deployment-runbook.md) |
+| Website DNS, SSL, redirects and caching | [Read](website-operations/dns-and-ssl/README.md) · [PDF](website-operations/dns-and-ssl/Pick-Your-AI-Website-DNS-SSL-Redirects-And-Caching.pdf) · [Word](website-operations/dns-and-ssl/Pick-Your-AI-Website-DNS-SSL-Redirects-And-Caching.docx) · [Web page](website-operations/dns-and-ssl/Pick-Your-AI-Website-DNS-SSL-Redirects-And-Caching.html) | [pick-your-ai-website](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/dns-and-ssl.md) |
+| Website environment variables | [Read](website-operations/environment-variables/README.md) · [PDF](website-operations/environment-variables/Pick-Your-AI-Website-Environment-Variables.pdf) · [Word](website-operations/environment-variables/Pick-Your-AI-Website-Environment-Variables.docx) · [Web page](website-operations/environment-variables/Pick-Your-AI-Website-Environment-Variables.html) | [pick-your-ai-website](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/environment-variables.md) |
+| Website release procedure | [Read](website-operations/release-procedure/README.md) · [PDF](website-operations/release-procedure/Pick-Your-AI-Website-Release-Procedure.pdf) · [Word](website-operations/release-procedure/Pick-Your-AI-Website-Release-Procedure.docx) · [Web page](website-operations/release-procedure/Pick-Your-AI-Website-Release-Procedure.html) | [pick-your-ai-website](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/release-procedure.md) |
+| Website troubleshooting | [Read](website-operations/troubleshooting/README.md) · [PDF](website-operations/troubleshooting/Pick-Your-AI-Website-Troubleshooting.pdf) · [Word](website-operations/troubleshooting/Pick-Your-AI-Website-Troubleshooting.docx) · [Web page](website-operations/troubleshooting/Pick-Your-AI-Website-Troubleshooting.html) | [pick-your-ai-website](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/troubleshooting.md) |
+
+## Catalog pipeline runbooks
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Synthetic quarantine and re-entry rehearsal | [Read](catalog-pipeline-runbooks/quarantine/README.md) · [PDF](catalog-pipeline-runbooks/quarantine/Pick-Your-AI-Synthetic-Quarantine-And-Re-Entry-Rehearsal.pdf) · [Word](catalog-pipeline-runbooks/quarantine/Pick-Your-AI-Synthetic-Quarantine-And-Re-Entry-Rehearsal.docx) · [Web page](catalog-pipeline-runbooks/quarantine/Pick-Your-AI-Synthetic-Quarantine-And-Re-Entry-Rehearsal.html) | [pick-your-ai-catalog-pipeline](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/runbooks/quarantine.md) |
+| Source reconciliation and outage (offline draft) | [Read](catalog-pipeline-runbooks/source-outage/README.md) · [PDF](catalog-pipeline-runbooks/source-outage/Pick-Your-AI-Source-Reconciliation-And-Outage-Offline-Draft.pdf) · [Word](catalog-pipeline-runbooks/source-outage/Pick-Your-AI-Source-Reconciliation-And-Outage-Offline-Draft.docx) · [Web page](catalog-pipeline-runbooks/source-outage/Pick-Your-AI-Source-Reconciliation-And-Outage-Offline-Draft.html) | [pick-your-ai-catalog-pipeline](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/docs/runbooks/source-outage.md) |
+
+## Asset discovery operations
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Asset discovery: backup and recovery | [Read](asset-discovery-operations/backup-and-recovery/README.md) · [PDF](asset-discovery-operations/backup-and-recovery/Pick-Your-AI-Asset-Discovery-Backup-And-Recovery.pdf) · [Word](asset-discovery-operations/backup-and-recovery/Pick-Your-AI-Asset-Discovery-Backup-And-Recovery.docx) · [Web page](asset-discovery-operations/backup-and-recovery/Pick-Your-AI-Asset-Discovery-Backup-And-Recovery.html) | [universal-asset-discovery](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/backup-and-recovery.md) |
+| Asset discovery: capacity envelope | [Read](asset-discovery-operations/capacity-envelope/README.md) · [PDF](asset-discovery-operations/capacity-envelope/Pick-Your-AI-Asset-Discovery-Capacity-Envelope.pdf) · [Word](asset-discovery-operations/capacity-envelope/Pick-Your-AI-Asset-Discovery-Capacity-Envelope.docx) · [Web page](asset-discovery-operations/capacity-envelope/Pick-Your-AI-Asset-Discovery-Capacity-Envelope.html) | [universal-asset-discovery](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/capacity-envelope.md) |
+| Asset discovery: deployment | [Read](asset-discovery-operations/deployment/README.md) · [PDF](asset-discovery-operations/deployment/Pick-Your-AI-Asset-Discovery-Deployment.pdf) · [Word](asset-discovery-operations/deployment/Pick-Your-AI-Asset-Discovery-Deployment.docx) · [Web page](asset-discovery-operations/deployment/Pick-Your-AI-Asset-Discovery-Deployment.html) | [universal-asset-discovery](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/deployment.md) |
+| Asset discovery: monitoring | [Read](asset-discovery-operations/monitoring/README.md) · [PDF](asset-discovery-operations/monitoring/Pick-Your-AI-Asset-Discovery-Monitoring.pdf) · [Word](asset-discovery-operations/monitoring/Pick-Your-AI-Asset-Discovery-Monitoring.docx) · [Web page](asset-discovery-operations/monitoring/Pick-Your-AI-Asset-Discovery-Monitoring.html) | [universal-asset-discovery](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/monitoring.md) |
+| Asset discovery: troubleshooting | [Read](asset-discovery-operations/troubleshooting/README.md) · [PDF](asset-discovery-operations/troubleshooting/Pick-Your-AI-Asset-Discovery-Troubleshooting.pdf) · [Word](asset-discovery-operations/troubleshooting/Pick-Your-AI-Asset-Discovery-Troubleshooting.docx) · [Web page](asset-discovery-operations/troubleshooting/Pick-Your-AI-Asset-Discovery-Troubleshooting.html) | [universal-asset-discovery](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/operations/troubleshooting.md) |
+| Asset discovery: quickstart | [Read](asset-discovery-operations/quickstart/README.md) · [PDF](asset-discovery-operations/quickstart/Pick-Your-AI-Asset-Discovery-Quickstart.pdf) · [Word](asset-discovery-operations/quickstart/Pick-Your-AI-Asset-Discovery-Quickstart.docx) · [Web page](asset-discovery-operations/quickstart/Pick-Your-AI-Asset-Discovery-Quickstart.html) | [universal-asset-discovery](https://github.com/Pick-Your-AI/universal-asset-discovery/blob/main/docs/product/quickstart.md) |
+
+## Templates: sustainability
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Sustainability: application approval template | [Read](templates/sustainability/application-approval/README.md) · [PDF](templates/sustainability/application-approval/Pick-Your-AI-Sustainability-Application-Approval-Template.pdf) · [Word](templates/sustainability/application-approval/Pick-Your-AI-Sustainability-Application-Approval-Template.docx) · [Web page](templates/sustainability/application-approval/Pick-Your-AI-Sustainability-Application-Approval-Template.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/application-approval.md) |
+| Sustainability: award report template | [Read](templates/sustainability/award-report/README.md) · [PDF](templates/sustainability/award-report/Pick-Your-AI-Sustainability-Award-Report-Template.pdf) · [Word](templates/sustainability/award-report/Pick-Your-AI-Sustainability-Award-Report-Template.docx) · [Web page](templates/sustainability/award-report/Pick-Your-AI-Sustainability-Award-Report-Template.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/award-report.md) |
+| Sustainability: benefit obligation record template | [Read](templates/sustainability/benefit-obligation-record/README.md) · [PDF](templates/sustainability/benefit-obligation-record/Pick-Your-AI-Sustainability-Benefit-Obligation-Record-Template.pdf) · [Word](templates/sustainability/benefit-obligation-record/Pick-Your-AI-Sustainability-Benefit-Obligation-Record-Template.docx) · [Web page](templates/sustainability/benefit-obligation-record/Pick-Your-AI-Sustainability-Benefit-Obligation-Record-Template.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/benefit-obligation-record.md) |
+| Sustainability: dashboard review template | [Read](templates/sustainability/dashboard-review/README.md) · [PDF](templates/sustainability/dashboard-review/Pick-Your-AI-Sustainability-Dashboard-Review-Template.pdf) · [Word](templates/sustainability/dashboard-review/Pick-Your-AI-Sustainability-Dashboard-Review-Template.docx) · [Web page](templates/sustainability/dashboard-review/Pick-Your-AI-Sustainability-Dashboard-Review-Template.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/dashboard-review.md) |
+| Sustainability: financial control record template | [Read](templates/sustainability/financial-control-record/README.md) · [PDF](templates/sustainability/financial-control-record/Pick-Your-AI-Sustainability-Financial-Control-Record-Template.pdf) · [Word](templates/sustainability/financial-control-record/Pick-Your-AI-Sustainability-Financial-Control-Record-Template.docx) · [Web page](templates/sustainability/financial-control-record/Pick-Your-AI-Sustainability-Financial-Control-Record-Template.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/financial-control-record.md) |
+| Sustainability: freshness review template | [Read](templates/sustainability/freshness-review/README.md) · [PDF](templates/sustainability/freshness-review/Pick-Your-AI-Sustainability-Freshness-Review-Template.pdf) · [Word](templates/sustainability/freshness-review/Pick-Your-AI-Sustainability-Freshness-Review-Template.docx) · [Web page](templates/sustainability/freshness-review/Pick-Your-AI-Sustainability-Freshness-Review-Template.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/freshness-review.md) |
+| Sustainability: outreach draft template | [Read](templates/sustainability/outreach-draft/README.md) · [PDF](templates/sustainability/outreach-draft/Pick-Your-AI-Sustainability-Outreach-Draft-Template.pdf) · [Word](templates/sustainability/outreach-draft/Pick-Your-AI-Sustainability-Outreach-Draft-Template.docx) · [Web page](templates/sustainability/outreach-draft/Pick-Your-AI-Sustainability-Outreach-Draft-Template.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/outreach-draft.md) |
+| Sustainability: provider research template | [Read](templates/sustainability/provider-research/README.md) · [PDF](templates/sustainability/provider-research/Pick-Your-AI-Sustainability-Provider-Research-Template.pdf) · [Word](templates/sustainability/provider-research/Pick-Your-AI-Sustainability-Provider-Research-Template.docx) · [Web page](templates/sustainability/provider-research/Pick-Your-AI-Sustainability-Provider-Research-Template.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/provider-research.md) |
+| Sustainability: public benefit observation template | [Read](templates/sustainability/public-benefit-observation/README.md) · [PDF](templates/sustainability/public-benefit-observation/Pick-Your-AI-Sustainability-Public-Benefit-Observation-Template.pdf) · [Word](templates/sustainability/public-benefit-observation/Pick-Your-AI-Sustainability-Public-Benefit-Observation-Template.docx) · [Web page](templates/sustainability/public-benefit-observation/Pick-Your-AI-Sustainability-Public-Benefit-Observation-Template.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/public-benefit-observation.md) |
+| Sustainability: research issue template | [Read](templates/sustainability/research-issue/README.md) · [PDF](templates/sustainability/research-issue/Pick-Your-AI-Sustainability-Research-Issue-Template.pdf) · [Word](templates/sustainability/research-issue/Pick-Your-AI-Sustainability-Research-Issue-Template.docx) · [Web page](templates/sustainability/research-issue/Pick-Your-AI-Sustainability-Research-Issue-Template.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/research-issue.md) |
+| Sustainability: risk register template | [Read](templates/sustainability/risk-register/README.md) · [PDF](templates/sustainability/risk-register/Pick-Your-AI-Sustainability-Risk-Register-Template.pdf) · [Word](templates/sustainability/risk-register/Pick-Your-AI-Sustainability-Risk-Register-Template.docx) · [Web page](templates/sustainability/risk-register/Pick-Your-AI-Sustainability-Risk-Register-Template.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/risk-register.md) |
+| Sustainability: sponsorship neutrality review template | [Read](templates/sustainability/sponsorship-neutrality-review/README.md) · [PDF](templates/sustainability/sponsorship-neutrality-review/Pick-Your-AI-Sustainability-Sponsorship-Neutrality-Review-Template.pdf) · [Word](templates/sustainability/sponsorship-neutrality-review/Pick-Your-AI-Sustainability-Sponsorship-Neutrality-Review-Template.docx) · [Web page](templates/sustainability/sponsorship-neutrality-review/Pick-Your-AI-Sustainability-Sponsorship-Neutrality-Review-Template.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/templates/sponsorship-neutrality-review.md) |
+
+## Templates: papers
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Papers: claim template | [Read](templates/papers/claim/README.md) · [PDF](templates/papers/claim/Pick-Your-AI-Papers-Claim-Template.pdf) · [Word](templates/papers/claim/Pick-Your-AI-Papers-Claim-Template.docx) · [Web page](templates/papers/claim/Pick-Your-AI-Papers-Claim-Template.html) | [pick-your-ai-papers](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/claim.md) |
+| Papers: correction event template | [Read](templates/papers/correction-event/README.md) · [PDF](templates/papers/correction-event/Pick-Your-AI-Papers-Correction-Event-Template.pdf) · [Word](templates/papers/correction-event/Pick-Your-AI-Papers-Correction-Event-Template.docx) · [Web page](templates/papers/correction-event/Pick-Your-AI-Papers-Correction-Event-Template.html) | [pick-your-ai-papers](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/correction-event.md) |
+| Papers: handoff template | [Read](templates/papers/handoff/README.md) · [PDF](templates/papers/handoff/Pick-Your-AI-Papers-Handoff-Template.pdf) · [Word](templates/papers/handoff/Pick-Your-AI-Papers-Handoff-Template.docx) · [Web page](templates/papers/handoff/Pick-Your-AI-Papers-Handoff-Template.html) | [pick-your-ai-papers](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/handoff.md) |
+| Papers: identity resolution template | [Read](templates/papers/identity-resolution/README.md) · [PDF](templates/papers/identity-resolution/Pick-Your-AI-Papers-Identity-Resolution-Template.pdf) · [Word](templates/papers/identity-resolution/Pick-Your-AI-Papers-Identity-Resolution-Template.docx) · [Web page](templates/papers/identity-resolution/Pick-Your-AI-Papers-Identity-Resolution-Template.html) | [pick-your-ai-papers](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/identity-resolution.md) |
+| Papers: reproducibility assessment template | [Read](templates/papers/reproducibility-assessment/README.md) · [PDF](templates/papers/reproducibility-assessment/Pick-Your-AI-Papers-Reproducibility-Assessment-Template.pdf) · [Word](templates/papers/reproducibility-assessment/Pick-Your-AI-Papers-Reproducibility-Assessment-Template.docx) · [Web page](templates/papers/reproducibility-assessment/Pick-Your-AI-Papers-Reproducibility-Assessment-Template.html) | [pick-your-ai-papers](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/reproducibility-assessment.md) |
+| Papers: research note template | [Read](templates/papers/research-note/README.md) · [PDF](templates/papers/research-note/Pick-Your-AI-Papers-Research-Note-Template.pdf) · [Word](templates/papers/research-note/Pick-Your-AI-Papers-Research-Note-Template.docx) · [Web page](templates/papers/research-note/Pick-Your-AI-Papers-Research-Note-Template.html) | [pick-your-ai-papers](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/research-note.md) |
+| Papers: review checklist template | [Read](templates/papers/review-checklist/README.md) · [PDF](templates/papers/review-checklist/Pick-Your-AI-Papers-Review-Checklist-Template.pdf) · [Word](templates/papers/review-checklist/Pick-Your-AI-Papers-Review-Checklist-Template.docx) · [Web page](templates/papers/review-checklist/Pick-Your-AI-Papers-Review-Checklist-Template.html) | [pick-your-ai-papers](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/review-checklist.md) |
+| Papers: source rights template | [Read](templates/papers/source-rights/README.md) · [PDF](templates/papers/source-rights/Pick-Your-AI-Papers-Source-Rights-Template.pdf) · [Word](templates/papers/source-rights/Pick-Your-AI-Papers-Source-Rights-Template.docx) · [Web page](templates/papers/source-rights/Pick-Your-AI-Papers-Source-Rights-Template.html) | [pick-your-ai-papers](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/main/templates/source-rights.md) |
+
+## Templates: applications
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Applications: conflict record template | [Read](templates/applications/conflict-record/README.md) · [PDF](templates/applications/conflict-record/Pick-Your-AI-Applications-Conflict-Record-Template.pdf) · [Word](templates/applications/conflict-record/Pick-Your-AI-Applications-Conflict-Record-Template.docx) · [Web page](templates/applications/conflict-record/Pick-Your-AI-Applications-Conflict-Record-Template.html) | [pick-your-ai-applications](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/templates/conflict-record.md) |
+| Applications: discovery log template | [Read](templates/applications/discovery-log/README.md) · [PDF](templates/applications/discovery-log/Pick-Your-AI-Applications-Discovery-Log-Template.pdf) · [Word](templates/applications/discovery-log/Pick-Your-AI-Applications-Discovery-Log-Template.docx) · [Web page](templates/applications/discovery-log/Pick-Your-AI-Applications-Discovery-Log-Template.html) | [pick-your-ai-applications](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/templates/discovery-log.md) |
+| Applications: research note template | [Read](templates/applications/research-note/README.md) · [PDF](templates/applications/research-note/Pick-Your-AI-Applications-Research-Note-Template.pdf) · [Word](templates/applications/research-note/Pick-Your-AI-Applications-Research-Note-Template.docx) · [Web page](templates/applications/research-note/Pick-Your-AI-Applications-Research-Note-Template.html) | [pick-your-ai-applications](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/templates/research-note.md) |
+| Applications: trust assessment template | [Read](templates/applications/trust-assessment/README.md) · [PDF](templates/applications/trust-assessment/Pick-Your-AI-Applications-Trust-Assessment-Template.pdf) · [Word](templates/applications/trust-assessment/Pick-Your-AI-Applications-Trust-Assessment-Template.docx) · [Web page](templates/applications/trust-assessment/Pick-Your-AI-Applications-Trust-Assessment-Template.html) | [pick-your-ai-applications](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/templates/trust-assessment.md) |
+
+## Templates: datasets
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Datasets: dataset proposal template | [Read](templates/datasets/dataset-proposal/README.md) · [PDF](templates/datasets/dataset-proposal/Pick-Your-AI-Datasets-Dataset-Proposal-Template.pdf) · [Word](templates/datasets/dataset-proposal/Pick-Your-AI-Datasets-Dataset-Proposal-Template.docx) · [Web page](templates/datasets/dataset-proposal/Pick-Your-AI-Datasets-Dataset-Proposal-Template.html) | [pick-your-ai-datasets](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/templates/dataset-proposal.md) |
+| Datasets: source use review template | [Read](templates/datasets/source-use-review/README.md) · [PDF](templates/datasets/source-use-review/Pick-Your-AI-Datasets-Source-Use-Review-Template.pdf) · [Word](templates/datasets/source-use-review/Pick-Your-AI-Datasets-Source-Use-Review-Template.docx) · [Web page](templates/datasets/source-use-review/Pick-Your-AI-Datasets-Source-Use-Review-Template.html) | [pick-your-ai-datasets](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/templates/source-use-review.md) |
+| Datasets: work package acceptance template | [Read](templates/datasets/work-package-acceptance/README.md) · [PDF](templates/datasets/work-package-acceptance/Pick-Your-AI-Datasets-Work-Package-Acceptance-Template.pdf) · [Word](templates/datasets/work-package-acceptance/Pick-Your-AI-Datasets-Work-Package-Acceptance-Template.docx) · [Web page](templates/datasets/work-package-acceptance/Pick-Your-AI-Datasets-Work-Package-Acceptance-Template.html) | [pick-your-ai-datasets](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/templates/work-package-acceptance.md) |
+
+## Templates: research
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Research: market research note template | [Read](templates/research/market-research-note/README.md) · [PDF](templates/research/market-research-note/Pick-Your-AI-Research-Market-Research-Note-Template.pdf) · [Word](templates/research/market-research-note/Pick-Your-AI-Research-Market-Research-Note-Template.docx) · [Web page](templates/research/market-research-note/Pick-Your-AI-Research-Market-Research-Note-Template.html) | [pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/templates/market-research-note.md) |
+| Research: research note template | [Read](templates/research/research-note/README.md) · [PDF](templates/research/research-note/Pick-Your-AI-Research-Research-Note-Template.pdf) · [Word](templates/research/research-note/Pick-Your-AI-Research-Research-Note-Template.docx) · [Web page](templates/research/research-note/Pick-Your-AI-Research-Research-Note-Template.html) | [pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/templates/research-note.md) |
+| Research: rule proposal template | [Read](templates/research/rule-proposal/README.md) · [PDF](templates/research/rule-proposal/Pick-Your-AI-Research-Rule-Proposal-Template.pdf) · [Word](templates/research/rule-proposal/Pick-Your-AI-Research-Rule-Proposal-Template.docx) · [Web page](templates/research/rule-proposal/Pick-Your-AI-Research-Rule-Proposal-Template.html) | [pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/templates/rule-proposal.md) |
+
+## Glossaries
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Catalog pipeline glossary | [Read](glossaries/catalog-pipeline/README.md) · [PDF](glossaries/catalog-pipeline/Pick-Your-AI-Catalog-Pipeline-Glossary.pdf) · [Word](glossaries/catalog-pipeline/Pick-Your-AI-Catalog-Pipeline-Glossary.docx) · [Web page](glossaries/catalog-pipeline/Pick-Your-AI-Catalog-Pipeline-Glossary.html) | [pick-your-ai-catalog-pipeline](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/GLOSSARY.md) |
+
+## Roadmaps
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Catalog pipeline roadmap | [Read](roadmaps/catalog-pipeline/README.md) · [PDF](roadmaps/catalog-pipeline/Pick-Your-AI-Catalog-Pipeline-Roadmap.pdf) · [Word](roadmaps/catalog-pipeline/Pick-Your-AI-Catalog-Pipeline-Roadmap.docx) · [Web page](roadmaps/catalog-pipeline/Pick-Your-AI-Catalog-Pipeline-Roadmap.html) | [pick-your-ai-catalog-pipeline](https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/blob/main/ROADMAP.md) |
+
+## Glossaries
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Cloud agents glossary | [Read](glossaries/cloud-agents/README.md) · [PDF](glossaries/cloud-agents/Pick-Your-AI-Cloud-Agents-Glossary.pdf) · [Word](glossaries/cloud-agents/Pick-Your-AI-Cloud-Agents-Glossary.docx) · [Web page](glossaries/cloud-agents/Pick-Your-AI-Cloud-Agents-Glossary.html) | [pick-your-ai-cloud-agents](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/blob/main/GLOSSARY.md) |
+
+## Roadmaps
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Cloud agents vocabulary roadmap | [Read](roadmaps/cloud-agents/README.md) · [PDF](roadmaps/cloud-agents/Pick-Your-AI-Cloud-Agents-Vocabulary-Roadmap.pdf) · [Word](roadmaps/cloud-agents/Pick-Your-AI-Cloud-Agents-Vocabulary-Roadmap.docx) · [Web page](roadmaps/cloud-agents/Pick-Your-AI-Cloud-Agents-Vocabulary-Roadmap.html) | [pick-your-ai-cloud-agents](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/blob/main/ROADMAP.md) |
+
+## Glossaries
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Datasets glossary | [Read](glossaries/datasets/README.md) · [PDF](glossaries/datasets/Pick-Your-AI-Datasets-Glossary.pdf) · [Word](glossaries/datasets/Pick-Your-AI-Datasets-Glossary.docx) · [Web page](glossaries/datasets/Pick-Your-AI-Datasets-Glossary.html) | [pick-your-ai-datasets](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/GLOSSARY.md) |
+
+## Roadmaps
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Datasets roadmap | [Read](roadmaps/datasets/README.md) · [PDF](roadmaps/datasets/Pick-Your-AI-Datasets-Roadmap.pdf) · [Word](roadmaps/datasets/Pick-Your-AI-Datasets-Roadmap.docx) · [Web page](roadmaps/datasets/Pick-Your-AI-Datasets-Roadmap.html) | [pick-your-ai-datasets](https://github.com/Pick-Your-AI/pick-your-ai-datasets/blob/main/ROADMAP.md) |
+
+## Glossaries
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Hardware glossary | [Read](glossaries/hardware/README.md) · [PDF](glossaries/hardware/Pick-Your-AI-Hardware-Glossary.pdf) · [Word](glossaries/hardware/Pick-Your-AI-Hardware-Glossary.docx) · [Web page](glossaries/hardware/Pick-Your-AI-Hardware-Glossary.html) | [pick-your-ai-hardware](https://github.com/Pick-Your-AI/pick-your-ai-hardware/blob/main/GLOSSARY.md) |
+
+## Roadmaps
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Hardware vocabulary roadmap | [Read](roadmaps/hardware/README.md) · [PDF](roadmaps/hardware/Pick-Your-AI-Hardware-Vocabulary-Roadmap.pdf) · [Word](roadmaps/hardware/Pick-Your-AI-Hardware-Vocabulary-Roadmap.docx) · [Web page](roadmaps/hardware/Pick-Your-AI-Hardware-Vocabulary-Roadmap.html) | [pick-your-ai-hardware](https://github.com/Pick-Your-AI/pick-your-ai-hardware/blob/main/ROADMAP.md) |
+
+## Glossaries
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Market glossary | [Read](glossaries/market/README.md) · [PDF](glossaries/market/Pick-Your-AI-Market-Glossary.pdf) · [Word](glossaries/market/Pick-Your-AI-Market-Glossary.docx) · [Web page](glossaries/market/Pick-Your-AI-Market-Glossary.html) | [pick-your-ai-market](https://github.com/Pick-Your-AI/pick-your-ai-market/blob/main/GLOSSARY.md) |
+
+## Roadmaps
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Market roadmap | [Read](roadmaps/market/README.md) · [PDF](roadmaps/market/Pick-Your-AI-Market-Roadmap.pdf) · [Word](roadmaps/market/Pick-Your-AI-Market-Roadmap.docx) · [Web page](roadmaps/market/Pick-Your-AI-Market-Roadmap.html) | [pick-your-ai-market](https://github.com/Pick-Your-AI/pick-your-ai-market/blob/main/ROADMAP.md) |
+
+## Glossaries
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Marketing glossary | [Read](glossaries/marketing/README.md) · [PDF](glossaries/marketing/Pick-Your-AI-Marketing-Glossary.pdf) · [Word](glossaries/marketing/Pick-Your-AI-Marketing-Glossary.docx) · [Web page](glossaries/marketing/Pick-Your-AI-Marketing-Glossary.html) | [pick-your-ai-marketing](https://github.com/Pick-Your-AI/pick-your-ai-marketing/blob/main/GLOSSARY.md) |
+
+## Roadmaps
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Marketing roadmap | [Read](roadmaps/marketing/README.md) · [PDF](roadmaps/marketing/Pick-Your-AI-Marketing-Roadmap.pdf) · [Word](roadmaps/marketing/Pick-Your-AI-Marketing-Roadmap.docx) · [Web page](roadmaps/marketing/Pick-Your-AI-Marketing-Roadmap.html) | [pick-your-ai-marketing](https://github.com/Pick-Your-AI/pick-your-ai-marketing/blob/main/ROADMAP.md) |
+
+## Glossaries
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Research glossary | [Read](glossaries/research/README.md) · [PDF](glossaries/research/Pick-Your-AI-Research-Glossary.pdf) · [Word](glossaries/research/Pick-Your-AI-Research-Glossary.docx) · [Web page](glossaries/research/Pick-Your-AI-Research-Glossary.html) | [pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/GLOSSARY.md) |
+
+## Roadmaps
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Research roadmap | [Read](roadmaps/research/README.md) · [PDF](roadmaps/research/Pick-Your-AI-Research-Roadmap.pdf) · [Word](roadmaps/research/Pick-Your-AI-Research-Roadmap.docx) · [Web page](roadmaps/research/Pick-Your-AI-Research-Roadmap.html) | [pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/roadmap.md) |
+
+## Glossaries
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Schema glossary | [Read](glossaries/schema/README.md) · [PDF](glossaries/schema/Pick-Your-AI-Schema-Glossary.pdf) · [Word](glossaries/schema/Pick-Your-AI-Schema-Glossary.docx) · [Web page](glossaries/schema/Pick-Your-AI-Schema-Glossary.html) | [pick-your-ai-schema](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/main/GLOSSARY.md) |
+
+## Roadmaps
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Schema roadmap | [Read](roadmaps/schema/README.md) · [PDF](roadmaps/schema/Pick-Your-AI-Schema-Roadmap.pdf) · [Word](roadmaps/schema/Pick-Your-AI-Schema-Roadmap.docx) · [Web page](roadmaps/schema/Pick-Your-AI-Schema-Roadmap.html) | [pick-your-ai-schema](https://github.com/Pick-Your-AI/pick-your-ai-schema/blob/main/ROADMAP.md) |
+
+## Glossaries
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Sustainability glossary | [Read](glossaries/sustainability/README.md) · [PDF](glossaries/sustainability/Pick-Your-AI-Sustainability-Glossary.pdf) · [Word](glossaries/sustainability/Pick-Your-AI-Sustainability-Glossary.docx) · [Web page](glossaries/sustainability/Pick-Your-AI-Sustainability-Glossary.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/GLOSSARY.md) |
+
+## Roadmaps
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Sustainability roadmap | [Read](roadmaps/sustainability/README.md) · [PDF](roadmaps/sustainability/Pick-Your-AI-Sustainability-Roadmap.pdf) · [Word](roadmaps/sustainability/Pick-Your-AI-Sustainability-Roadmap.docx) · [Web page](roadmaps/sustainability/Pick-Your-AI-Sustainability-Roadmap.html) | [pick-your-ai-sustainability](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/roadmap.md) |
+
+## Glossaries
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Voice builder glossary | [Read](glossaries/voice-builder/README.md) · [PDF](glossaries/voice-builder/Pick-Your-AI-Voice-Builder-Glossary.pdf) · [Word](glossaries/voice-builder/Pick-Your-AI-Voice-Builder-Glossary.docx) · [Web page](glossaries/voice-builder/Pick-Your-AI-Voice-Builder-Glossary.html) | [pick-your-ai-voice-builder](https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/main/GLOSSARY.md) |
+
+## Roadmaps
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Voice builder roadmap | [Read](roadmaps/voice-builder/README.md) · [PDF](roadmaps/voice-builder/Pick-Your-AI-Voice-Builder-Roadmap.pdf) · [Word](roadmaps/voice-builder/Pick-Your-AI-Voice-Builder-Roadmap.docx) · [Web page](roadmaps/voice-builder/Pick-Your-AI-Voice-Builder-Roadmap.html) | [pick-your-ai-voice-builder](https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/main/ROADMAP.md) |
+
+## Glossaries
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Website glossary | [Read](glossaries/website/README.md) · [PDF](glossaries/website/Pick-Your-AI-Website-Glossary.pdf) · [Word](glossaries/website/Pick-Your-AI-Website-Glossary.docx) · [Web page](glossaries/website/Pick-Your-AI-Website-Glossary.html) | [pick-your-ai-website](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/GLOSSARY.md) |
+
+## Roadmaps
+
+| Document | Formats | Original |
+| --- | --- | --- |
+| Website roadmap | [Read](roadmaps/website/README.md) · [PDF](roadmaps/website/Pick-Your-AI-Website-Roadmap.pdf) · [Word](roadmaps/website/Pick-Your-AI-Website-Roadmap.docx) · [Web page](roadmaps/website/Pick-Your-AI-Website-Roadmap.html) | [pick-your-ai-website](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/ROADMAP.md) |
+
+To rebuild after an original changes, see [build](build/README.md).
