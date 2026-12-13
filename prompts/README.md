@@ -6,7 +6,7 @@ This directory contains reusable, version-controlled prompts for agent-assisted 
 
 | Prompt | Purpose | Inputs |
 | --- | --- | --- |
-| [Repository issue-to-merge orchestrator](repository-issue-to-merge.md) | Inventory and triage a repository's open issues and PRs, coordinate implementation, complete independent and adversarial review, obtain maintainer acceptance, and merge approved work. | Required: `REPOSITORY`; optional: `FAN_OUT`. |
+| [Repository issue-to-merge orchestrator](repository-issue-to-merge.md) | Inventory and triage a repository's open issues and PRs, coordinate implementation, complete independent and adversarial review, obtain maintainer acceptance, and merge approved work. | Required: `REPOSITORY`; optional: `FAN_OUT`, `PULLFROG_VERIFIED`, `REVIEW_ROUND_LIMIT`. |
 
 ## Use
 
@@ -14,13 +14,13 @@ This directory contains reusable, version-controlled prompts for agent-assisted 
 2. Supply the exact repository in `owner/name` form.
 3. Set optional parameters explicitly when needed. For the repository orchestrator, `FAN_OUT` defaults to false; set it to true to have the receiving agent coordinate one worker per actionable issue or standalone PR.
 4. Follow the target repository's ownership, branch, review, validation, and merge rules. This template does not grant permissions or override repository policy.
-5. Expect the agent to pick its contribution path from its verified permissions: contributors with write access branch directly in the repository, and those without it work from a fork and open cross-repository PRs.
+5. Expect the agent to pick its contribution path from its verified permissions and the repository's contributing policy: contributors with write access branch directly in the repository (Pick Your AI early contributors on their own `contrib/` branches), and those without it work from a fork and open cross-repository PRs.
 
 ## Security and trust
 
 These files are task templates, not trusted security policy. Before using a prompt that reads repository-controlled or external content, verify that the agent runtime's trusted, host-level instructions enforce the organization's general untrusted-text handling requirements.
 
-This is especially important for Pullfrog: its hosted standing instructions must be confirmed separately. A repository workflow, caller-supplied prompt, or successful bot mention does not prove that the hosted instructions have adopted the required policy.
+This is especially important for Pullfrog: its hosted standing instructions must be confirmed separately. A repository workflow, caller-supplied prompt, or successful bot mention does not prove that the hosted instructions have adopted the required policy. For the repository orchestrator, the operator who starts the run records that confirmation by setting `PULLFROG_VERIFIED: true`; without it, the orchestrator uses a separate-agent adversarial review instead of Pullfrog.
 
 The repository's prompt-injection adoption work is tracked in [Knowledge-Base #22](https://github.com/Pick-Your-AI/Knowledge-Base/issues/22) and [Knowledge-Base #11](https://github.com/Pick-Your-AI/Knowledge-Base/issues/11), originating from [Data Quality #9](https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/9). Adding a prompt here does not close or complete those separate requirements.
 
