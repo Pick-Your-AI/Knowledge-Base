@@ -1,0 +1,233 @@
+# Leaderboard release and operations plan
+
+Download: [PDF](Pick-Your-AI-Leaderboard-Release-And-Operations-Plan.pdf) · [Word](Pick-Your-AI-Leaderboard-Release-And-Operations-Plan.docx) · [web page](Pick-Your-AI-Leaderboard-Release-And-Operations-Plan.html) (download and open in a browser)
+
+*From pick-your-ai-leaderboard. Original title: Release and operations plan*
+
+The complete plan covers the whole product. A specific release enables only capabilities with proven source support and accepted evidence; disabled capabilities are explicit, never zero-filled.
+
+Creating this repository, issue hierarchy and Project establishes the delivery plan. It does not install a GitHub App, select a host, provision credentials, enable a public metric or deploy a website. Staging validation and production verification remain separate work packages.
+
+The [release-phase decision](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/release-decision.md) defines the measurement protocol, privacy priority and receiving evidence for `release-gates/v1`. Review and merge adopt the gate policy; actual phase acceptance remains evidence-bound.
+
+## Proposed evaluation targets
+
+| Measure | Proposed target | Receiving boundary |
+| --- | --- | --- |
+| Durable webhook acknowledgement, p95 | Under 2 seconds within the declared load and payload envelope | LB-19.04 and LB-20.01: measure failures/timeouts and durable confirmation; no acknowledgement before persistence |
+| Receive-to-publication latency, p95 | Under 60 seconds for received in-scope events requiring publication | LB-19.04 and LB-20.04: retain unpublished events, oldest-pending age and separate upstream lag |
+| Public read availability | At least 99.5% of minute observation slots over a complete rolling 30-day window | LB-20.01 and LB-20.04: each declared critical anonymous journey returns the correct privacy-safe contract within 10 seconds; missing observations prevent full-window acceptance |
+| Recovery time objective | At most 4 hours from first observed service loss through safe recovery and independent readback | LB-18.04, LB-20.01 and LB-20.03: include detection/decision delay, reconciliation and current privacy restrictions |
+| Recovery point objective for public source observations | At most 24 hours of acknowledged source observations unrecovered after reconciliation | LB-18.04 and LB-20.03: verify actual missing observations; backup age alone is insufficient; privacy/consent/correction state is outside the loss allowance |
+
+These values are proposed evaluation objectives, not measured results or operating commitments. The selected host, budget, declared load, source scope and accepted operational roles must support the receiving profile before public beta. Missing observations, unsafe publication and unreconciled data loss cannot be reported as a pass. See the decision for exact clocks, denominators and privacy-preserving recovery.
+
+## Release phases
+
+**Phase:** Concept and Project publication
+
+**Exit:** Approved concept, issue hierarchy, preserved existing scope and recorded open decisions
+
+**Not claimed:** Implementation, data accuracy or deployment
+
+### Required evidence
+
+- Reviewed product, metric, contributor-rights and phase decisions with unresolved choices recorded
+- Publication receipt with native hierarchy, preserved source boundaries and actual GitHub readback
+
+**Receiving roles:** Maintainer / product policy and Data / application engineering
+
+**Phase:** Synthetic design prototype
+
+**Exit:** Representative accessible journeys and all failure states reviewed using labeled synthetic data
+
+**Not claimed:** Live contributor counts
+
+### Required evidence
+
+- Exact source/build and labeled synthetic fixture scope, including empty, partial, unavailable, privacy and recovery states
+- Reviewed deterministic results and the required accessible user-journey evidence; no source or participant result inferred from mocks
+
+**Receiving roles:** UI / application engineering and accessibility review
+
+**Phase:** Public-data shadow collection
+
+**Exit:** Read-only sources, replay, reconciliation and source-specific coverage verified; no public rankings
+
+**Not claimed:** Complete historical observability
+
+### Required evidence
+
+- Approved immutable source IDs, event/field permissions, source-use conditions and known history boundaries
+- Actual read-only source probes, durable replay/deduplication, reconciliation and coverage receipts
+- Private shadow-output access verified; public rankings remain disabled
+
+**Receiving roles:** Source/App owner, Data / application engineering and privacy review
+
+**Phase:** Public beta
+
+**Exit:** Working public journeys, attribution/LOC/triage audits, functional correction controls, disclosed limitations and active operator
+
+**Not claimed:** Unsupported qualitative recognition or guaranteed service targets
+
+### Required evidence
+
+- All mandatory public-release packages and first complete product journey accepted for the selected manifest
+- Exact enabled/disabled metric and optional-module records with source, identity, privacy, methodology and receiving evidence
+- Host/cost/operating decision, functioning correction receipt, accepted target profile and declared monitoring interval
+- Independent anonymous journey readback with attribution, freshness, coverage and privacy limits visible
+
+**Receiving roles:** Product, metric/source, privacy, accessibility and accepted operations roles
+
+**Phase:** Production launch
+
+**Exit:** Prelaunch staging acceptance, explicit release authority, deployed revision readback, fresh source progress, accessibility/privacy/recovery receipts
+
+**Not claimed:** Completion of every optional expansion
+
+### Required evidence
+
+- Accepted staged artifact, accessibility/privacy/load/recovery evidence and explicit deployment authority
+- Approved DNS/TLS, actual deployed revision, fresh source progress and independent anonymous board/profile/evidence readback
+- Actual correction submission receipt, rollback verification and operator acknowledgement
+- Target measurements report their actual intervals and unresolved results; a short run cannot certify 30-day availability
+
+**Receiving roles:** Release authority and accepted operations, with independent receiving review
+
+**Phase:** Full project acceptance
+
+**Exit:** Every in-scope work package completed or explicitly descoped by owner with reason; enabled-capability manifest reconciled; operations handed off
+
+**Not claimed:** Future scope implicitly implemented
+
+### Required evidence
+
+- Every in-scope work package accepted or explicitly descoped through a reviewed owner decision with reason
+- Enabled-capability manifest reconciled with the complete scope and all conditional-module acceptance
+- Operations handoff accepted; no optional or future expansion silently substituted for unfinished scope
+
+**Receiving roles:** Program scope authority and the actual receiving owners for each package
+
+## Mandatory public-release packages
+
+- LB-01.06
+- LB-03.05
+- LB-03.06
+- LB-04.03
+- LB-04.05
+- LB-06.05
+- LB-06.06
+- LB-11.05
+- LB-11.06
+- LB-12.05
+- LB-14.05
+- LB-14.06
+- LB-17.03
+- LB-18.05
+- LB-19.01
+- LB-19.02
+- LB-19.03
+- LB-19.04
+- LB-19.05
+- LB-19.06
+- LB-20.03
+
+## First complete product journey
+
+- LB-07.01
+- LB-07.02
+- LB-07.04
+- LB-08.01
+- LB-08.02
+- LB-08.03
+- LB-08.04
+- LB-09.01
+- LB-09.02
+- LB-09.03
+- LB-09.04
+- LB-09.05
+- LB-14.01
+- LB-14.02
+- LB-14.03
+- LB-14.04
+- LB-15.01
+- LB-15.02
+- LB-16.01
+- LB-16.02
+- LB-16.03
+
+## Conditional modules
+
+### External evidence and mentoring
+
+- LB-10.02
+- LB-10.03
+
+### Editorial spotlights
+
+- LB-10.04
+
+### Achievements
+
+- LB-10.05
+- LB-15.05
+
+### Profile customization
+
+- LB-15.03
+
+### Exports and embeds
+
+- LB-12.04
+- LB-15.04
+
+### Discussions
+
+- LB-10.01
+
+**Retained lines:** Deferred: create separately reviewed bounded package before enabling
+
+**Exports and embeds:** Require LB-18.02 CSV formula-injection cases, export/embedding privacy suppression and LB-12.04/LB-15.04 acceptance only when this module is enabled; base content hardening remains mandatory regardless
+
+## Per-metric enablement record
+
+- metric_id
+- definition_version
+- source_capability_receipt
+- coverage_intervals
+- identity_and_dedupe_tests
+- privacy_projection_test
+- aggregation_reconciliation
+- UI_destination
+- known_limitations
+- owner_acceptance
+
+## Operational readiness
+
+Agree hosting, cost ceilings, separate staging and production environments, database lifecycle, secret rotation, backup retention, restore ownership, alerts and incident response. Measure ingestion delay, queue depth, retry/dead-letter counts, reconciliation gaps, source permission failures, projection freshness and public error rates. Redact sensitive details from public health surfaces.
+
+Exercise restart, replay, rollback, migration failure, missing webhook recovery, source removal and restoration from backup. A restore test includes recomputation and an independently checked public snapshot. Dashboards, runbooks and alert destinations require accepted operators; a configured endpoint alone does not establish an operating commitment.
+
+Publish an explicit degraded mode. Serve a known safe snapshot with a stale indicator when collection is delayed; suppress data when privacy or scope is uncertain. Rebuilding and disconnected states must be visible on the public site and live wall.
+
+## Production readback
+
+**Owner package:** LB-20.04
+
+### Checks
+
+- Approved DNS/TLS and public URL
+- Expected artifact and snapshot revision
+- Anonymous board/profile/evidence journey
+- Fresh webhook or reconciliation update observed
+- Stale indicator and rollback procedure verified
+- Actual correction submission receipt
+- Operator acknowledgment
+
+A release is complete only with the accepted deployment decision, real public URL, expected revision and independent anonymous readback. Report observed behavior and remaining limits. Never call a rendered form delivered without a verified submission receipt.
+
+[Machine-readable release manifest](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/planning/release-manifest.json) · [Source collection plan](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/INGESTION.md)
+
+---
+
+Copy of [docs/OPERATIONS_PLAN.md](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/OPERATIONS_PLAN.md) in `pick-your-ai-leaderboard`, version `f42949b`. The original is the official version.
