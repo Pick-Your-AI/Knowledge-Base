@@ -16,6 +16,12 @@ index:
   what: Repository purpose and education scope nouns.
 - path: .github/showcase.yml
   what: Authoritative showcase type and chips; presentation metadata, not lesson schema.
+- path: pilots/ces-2027/first-education-pilot.md
+  what: Compares pilot options and gives a worked exercise, evaluation plan and proposed measures.
+- path: pilots/ces-2027/learner-case-a.md
+  what: Learner-facing exercise used before the explanation in the proposed evaluation.
+- path: pilots/ces-2027/learner-case-b.md
+  what: Transfer exercise used after the explanation in the proposed evaluation.
 - path: INDEX.md
   what: Local definition sources and generated-metadata exclusions.
 - path: GLOSSARY.md
@@ -76,16 +82,16 @@ terms:
 roadmap:
 - milestone: Publish the local vocabulary foundation
   status: in_progress
-  cite: ROADMAP.md
+  cite: ROADMAP.md:7
 - milestone: Adopt the agent-reading contract
   status: in_progress
-  cite: ROADMAP.md
+  cite: ROADMAP.md:8
 - milestone: Choose the first public-benefit education pilot
   status: in_progress
-  cite: ROADMAP.md
+  cite: ROADMAP.md:9
 - milestone: Consolidate vocabulary and propagate AGENTS.md
   status: planned
-  cite: ROADMAP.md
+  cite: ROADMAP.md:10
 freeze_request: []
 codeowners:
 - '@Pick-Your-AI/lead-maintainers-education-repository'
@@ -105,14 +111,14 @@ agents_md:
   path: AGENTS.md
   references_kb_ssot: false
   inoculation_adopted: false
-notes: 'Draft dependency: merge the companion Education local-foundation PR before any ready hand-back.
-  The six education IDs are proposed, not accepted or frozen; no equivalent concepts were found in dictionary/terms.json
-  at 2927363. Leads must review definitions and source citations. On 2026-12-08 GitHub showed the Education
-  lead team has Maintain access to Education and Write to Knowledge-Base; the existing Knowledge-Base
-  CODEOWNERS rule already names that team and Review Leads. Local CODEOWNERS does not establish required-review
-  enforcement. Pullfrog forwards the supplied prompt; its managed workflow is unchanged. Shared inoculation
-  is documented but trusted hosted instructions and adversarial runtime checks remain unverified, so llms.inoculation_adopted
-  is false. PR #5 in Education proposes additional consumers that must be inventoried if merged. AGENTS.md
-  does not yet exist in Education; its post-consolidation rollout is planned and both flags remain false.
-  The pilot remains in Education #2 and existing PR #4. Do not close Education #6–10 or mark handback
-  ready until leads disposition these prerequisites.'
+notes: >-
+  Education #11 merged into main at fca2290f484b50b5ab64acf84da873798c004b2b.
+  The three local documents, six glossary citations, local ownership rules and static agent entry point resolve there.
+  The roadmap still lists the foundation milestone as in progress pending lead review.
+  The six education IDs remain proposals. The lead team must review their meanings before any freeze decision.
+  The local CODEOWNERS assigns the foundation to Education leads; the Knowledge-Base path rule also names Review Leads.
+  Required code-owner review and current team access need separate confirmation for both repositories.
+  The only agent workflow on this Education revision is the manual Pullfrog dispatcher.
+  Trusted hosted instructions and behavioral checks remain unverified. Root AGENTS.md is planned after convergence.
+  The three pilot documents are published. Pilot selection and delivery remain with Education #2.
+  Education #13 tracks corrections to the local index and references to the pilot and consumer proposals.
