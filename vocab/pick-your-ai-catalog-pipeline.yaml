@@ -111,10 +111,9 @@ terms:
 - id: term.evidence.source
   label: source
   alt_labels: []
-  definition: A cited locator or registered source (provider location or interface). This ID is the cited-locator
-    sense; data_source as a builder kind is term.component.kind.
+  definition: The URL cited for material supporting a claim.
   upper: upper.Evidence
-  cite: docs/ARCHITECTURE.md:41
+  cite: schemas/v0.1/catalog-record.schema.json:166
   not_to_confuse_with:
   - term.component.kind
 - id: term.rights.decision
@@ -129,6 +128,7 @@ terms:
 freeze_request: []
 codeowners:
 - '@Pick-Your-AI/lead-maintainers-catalog-pipeline'
+- '@Pick-Your-AI/review-leads'
 llms:
   publishes_agent_readable: true
   llms_txt: llms.txt
@@ -140,16 +140,19 @@ llms:
   - examples/synthetic-hardware.json
   - examples/synthetic-model.json
   - .github/ISSUE_TEMPLATE/data-correction.yml
-notes: 'Draft subset adapted from PossumXI catalog PR #125 at cfd8e46e57da3c4911669ca26ca80e8141c8d15f
-  (docs/contracts/vocab-handback-draft.yaml); preserves its IDs, definitions and upper classes for terms
-  grounded in current main. Directory-specific mappings remain with #125/#116 and are not accepted or
-  frozen here. Local docs and AGENTS adoption are prepared in https://github.com/Pick-Your-AI/pick-your-ai-catalog-pipeline/pull/126 at 0a3c3d617e2cb5244c6b0edbcdb0cf3576004a8c, not yet merged; check
-  that exact source revision before marking ready. Root AGENTS links the shared block, but Pullfrog consumer
-  adoption and adversarial behavior tests are unverified, so aggregate llms.inoculation_adopted remains
-  false. Full post-consolidation AGENTS SSoT rollout remains pending. Lead/codeowners is the issue-proposed
-  team and existing KB path route, not verified team write access or accepted ownership; local CODEOWNERS
-  still names @CompleteDotTech. #122 routing, vocabulary acceptance, freeze selection and receiving review
-  remain unresolved. No Closes directives or handback-ready transition is requested.'
+notes: >-
+  Catalog main at c5e8d28a5081c25f3862945bf87a6e1a466e5f0c includes the local docs and root AGENTS
+  instructions from Catalog PR #126. The eleven IDs and upper classes come from Catalog PR #125 at
+  cfd8e46e57da3c4911669ca26ca80e8141c8d15f. This draft follows the glossary and roadmap in
+  Catalog PR #185 at a541c2e6f94805fec2452612078e1000070e54f9. That proposal narrows the source
+  definition to the cited URL. The schema records the registered source and material IDs separately.
+  Catalog leads and Review Leads still need to reconcile shared definitions, including verification
+  status, before selecting freeze IDs. Directory mappings remain under review in Catalog #125/#116.
+  Catalog CODEOWNERS routes vocabulary files to @CompleteDotTech. Its team rule covers the brand-check
+  exception file. The catalog lead team and Review Leads are listed on this Knowledge Base vocabulary
+  path. Shared dictionary files route to Review Leads. Team write access and the local vocabulary review route still need confirmation under #122.
+  Root AGENTS links the shared inoculation block. Pullfrog adoption, adversarial behavior tests and
+  post-consolidation AGENTS rollout remain open.
 local_docs:
   index: INDEX.md
   glossary: GLOSSARY.md
