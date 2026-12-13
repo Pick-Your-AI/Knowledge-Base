@@ -29,7 +29,7 @@ Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
 
 ### Origin constraints & isolation
 
-- **No Node.js runtime on GoDaddy:** The shared cPanel host (`ofufzq652wn5` @ `[server address]`) runs Apache (`mod_rewrite`, `mod_headers`, `mod_expires`, `mod_deflate`) with PHP/Python and CloudLinux CageFS (no `/dev/fd` process substitution). It serves **only** the built static SPA (`apps/web/dist`).
+- **No Node.js runtime on GoDaddy:** The shared cPanel host (`[hosting account]` @ `[server address]`) runs Apache (`mod_rewrite`, `mod_headers`, `mod_expires`, `mod_deflate`) with PHP/Python and CloudLinux CageFS (no `/dev/fd` process substitution). It serves **only** the built static SPA (`apps/web/dist`).
 - **Strict docroot & release isolation:** `scripts/deploy/remote-release.sh` is hard-railed to `leaderboard.pickyour.ai` and refuses to touch any sibling site hosted on the same GoDaddy account:
 
 | Site | Live Docroot | Release History |
@@ -48,12 +48,12 @@ Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
 
 ### 1. GoDaddy cPanel (origin docroot + AutoSSL)
 
-In GoDaddy cPanel (`ofufzq652wn5` @ `[server address]`):
+In GoDaddy cPanel (`[hosting account]` @ `[server address]`):
 
 1. Open **Domains → Create A New Domain**.
 2. Set the domain name to **`leaderboard.pickyour.ai`**.
-3. **Uncheck "Share document root"** and set the document root under the `ofufzq652wn5` cPanel home directory (`$HOME`) to:
-   `[parent folder]/leaderboard.pickyour.ai` (full path `$HOME/[parent folder]/leaderboard.pickyour.ai`, i.e., `[site folder]/leaderboard.pickyour.ai` for SSH user `ofufzq652wn5`).
+3. **Uncheck "Share document root"** and set the document root under the `[hosting account]` cPanel home directory (`$HOME`) to:
+   `[parent folder]/leaderboard.pickyour.ai` (full path `$HOME/[parent folder]/leaderboard.pickyour.ai`, i.e., `[site folder]/leaderboard.pickyour.ai` for SSH user `[hosting account]`).
 4. Confirm the directory exists and has `755` (`drwxr-xr-x`) permissions over SSH:
    ```sh
    chmod 755 [site folder]/leaderboard.pickyour.ai
@@ -91,7 +91,7 @@ In `Pick-Your-AI/pick-your-ai-leaderboard` → **Settings → Environments → `
 
 | Name | Purpose |
 | --- | --- |
-| `GODADDY_SSH_PRIVATE_KEY` | Deploy SSH private key authorized for `ofufzq652wn5@[server address]` |
+| `GODADDY_SSH_PRIVATE_KEY` | Deploy SSH private key authorized for `[hosting account]@[server address]` |
 | `GODADDY_SSH_KNOWN_HOSTS` | Pinned `known_hosts` entries for `[server address]` |
 | `CF_ACCESS_CLIENT_ID` | _(Optional)_ Cloudflare Access Service Token Client ID if pre-launch Access gating is enabled |
 | `CF_ACCESS_CLIENT_SECRET` | _(Optional)_ Cloudflare Access Service Token Client Secret if pre-launch Access gating is enabled |
@@ -103,7 +103,7 @@ In `Pick-Your-AI/pick-your-ai-leaderboard` → **Settings → Environments → `
 | `PRODUCTION_URL` | `https://leaderboard.pickyour.ai` |
 | `GODADDY_HOST` | `[server address]` |
 | `GODADDY_PORT` | `22` |
-| `GODADDY_USERNAME` | `ofufzq652wn5` |
+| `GODADDY_USERNAME` | `[hosting account]` |
 
 #### Repository variable (repository level, not inside `production`)
 

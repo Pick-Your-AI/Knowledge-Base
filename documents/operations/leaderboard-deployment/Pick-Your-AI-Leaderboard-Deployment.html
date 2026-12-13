@@ -401,7 +401,7 @@ Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
                                       GoDaddy returns 404 if hit directly)</code></pre>
 <h3 id="origin-constraints--isolation">Origin constraints &amp; isolation</h3>
 <ul>
-<li><strong>No Node.js runtime on GoDaddy:</strong> The shared cPanel host (<code>ofufzq652wn5</code> @ <code>[server address]</code>) runs Apache (<code>mod_rewrite</code>, <code>mod_headers</code>, <code>mod_expires</code>, <code>mod_deflate</code>) with PHP/Python and CloudLinux CageFS (no <code>/dev/fd</code> process substitution). It serves <strong>only</strong> the built static SPA (<code>apps/web/dist</code>).</li>
+<li><strong>No Node.js runtime on GoDaddy:</strong> The shared cPanel host (<code>[hosting account]</code> @ <code>[server address]</code>) runs Apache (<code>mod_rewrite</code>, <code>mod_headers</code>, <code>mod_expires</code>, <code>mod_deflate</code>) with PHP/Python and CloudLinux CageFS (no <code>/dev/fd</code> process substitution). It serves <strong>only</strong> the built static SPA (<code>apps/web/dist</code>).</li>
 <li><strong>Strict docroot &amp; release isolation:</strong> <code>scripts/deploy/remote-release.sh</code> is hard-railed to <code>leaderboard.pickyour.ai</code> and refuses to touch any sibling site hosted on the same GoDaddy account:</li>
 </ul>
 <div class="scroll"><table>
@@ -438,11 +438,11 @@ Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
 <hr />
 <h2 id="one-time-setup">One-time setup</h2>
 <h3 id="1-godaddy-cpanel-origin-docroot--autossl">1. GoDaddy cPanel (origin docroot + AutoSSL)</h3>
-<p>In GoDaddy cPanel (<code>ofufzq652wn5</code> @ <code>[server address]</code>):</p>
+<p>In GoDaddy cPanel (<code>[hosting account]</code> @ <code>[server address]</code>):</p>
 <ol type="1">
 <li>Open <strong>Domains → Create A New Domain</strong>.</li>
 <li>Set the domain name to <strong><code>leaderboard.pickyour.ai</code></strong>.</li>
-<li><strong>Uncheck "Share document root"</strong> and set the document root under the <code>ofufzq652wn5</code> cPanel home directory (<code>$HOME</code>) to: <code>[parent folder]/leaderboard.pickyour.ai</code> (full path <code>$HOME/[parent folder]/leaderboard.pickyour.ai</code>, i.e., <code>[site folder]/leaderboard.pickyour.ai</code> for SSH user <code>ofufzq652wn5</code>).</li>
+<li><strong>Uncheck "Share document root"</strong> and set the document root under the <code>[hosting account]</code> cPanel home directory (<code>$HOME</code>) to: <code>[parent folder]/leaderboard.pickyour.ai</code> (full path <code>$HOME/[parent folder]/leaderboard.pickyour.ai</code>, i.e., <code>[site folder]/leaderboard.pickyour.ai</code> for SSH user <code>[hosting account]</code>).</li>
 <li>Confirm the directory exists and has <code>755</code> (<code>drwxr-xr-x</code>) permissions over SSH:
 <pre class="sh"><code>chmod 755 [site folder]/leaderboard.pickyour.ai
 ls -ld [site folder]/leaderboard.pickyour.ai</code></pre></li>
@@ -495,7 +495,7 @@ ls -ld [site folder]/leaderboard.pickyour.ai</code></pre></li>
 <tbody>
 <tr>
 <td><code>GODADDY_<wbr>SSH_<wbr>PRIVATE_<wbr>KEY</code></td>
-<td>Deploy SSH private key authorized for <code>ofufzq652wn5@[server address]</code></td>
+<td>Deploy SSH private key authorized for <code>[hosting account]@[server address]</code></td>
 </tr>
 <tr>
 <td><code>GODADDY_<wbr>SSH_<wbr>KNOWN_<wbr>HOSTS</code></td>
@@ -534,7 +534,7 @@ ls -ld [site folder]/leaderboard.pickyour.ai</code></pre></li>
 </tr>
 <tr>
 <td><code>GODADDY_<wbr>USERNAME</code></td>
-<td><code>ofufzq652wn5</code></td>
+<td><code>[hosting account]</code></td>
 </tr>
 </tbody>
 </table></div>
