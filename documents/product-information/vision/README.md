@@ -1,8 +1,8 @@
-# Pick Your AI vision
+# Vision
 
-Download: [PDF](Pick-Your-AI-Pick-Your-AI-Vision.pdf) · [Word](Pick-Your-AI-Pick-Your-AI-Vision.docx) · [web page](Pick-Your-AI-Pick-Your-AI-Vision.html) (download and open in a browser)
+Download: [PDF](Pick-Your-AI-Vision.pdf) · [Word](Pick-Your-AI-Vision.docx) · [web page](Pick-Your-AI-Vision.html) (download and open in a browser)
 
-*From pick-your-ai-research. Original title: Vision*
+*From pick-your-ai-research.*
 
 **The website has a synthetic-data preview. Research-backed production capabilities
 and native applications remain subject to their delivery and evidence gates.**
@@ -48,4 +48,4 @@ repositories. Merged proposals are not automatically published production data.
 
 ---
 
-Copy of [docs/vision.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/vision.md) in `pick-your-ai-research`, version `1bf6b26`. The original is the official version.
+Copy of [docs/vision.md](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/main/docs/vision.md) in `pick-your-ai-research`, version `713d220`. The original is the official version.

@@ -84,14 +84,14 @@ def one(doc):
     t=src.read_text(); sha=sh('git','-C',str(CL/repo),'log','-1','--format=%h','--',path).strip()
     # Leave server addresses and hosting account paths out of the copies.
     if True:
-        for acct in set(re.findall(r'/home/([a-z0-9]{6,})\b',t)+re.findall(r'`([a-z0-9]{8,})` (?:@|cPanel)',t)): t=re.sub(rf'(?:/home/)?\b{acct}\b','[hosting account]',t)
-        t=re.sub(r'\b(?!127\.|10\.|0\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)(?:\d{1,3}\.){3}\d{1,3}\b(?!\.\d)','[server address]',t); t=re.sub(r'(?:/home/\w+|~)/public_html(?:/pickyour\.ai)?','[site folder]',t); t=re.sub(r'SHA256:\S+?(?=`)','[host key]',t)
+        for acct in set(re.findall(r'/home/([a-z0-9]{6,})\b',t)+re.findall(r'`([a-z0-9]{8,})` (?:@|cPanel)',t)): t=re.sub(rf'/home/{acct}\b','~',t); t=re.sub(rf'\b{acct}\b','[hosting account]',t)
+        t=re.sub(r'\b(?!127\.|10\.|0\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)(?:\d{1,3}\.){3}\d{1,3}\b(?!\.\d)','[server address]',t); t=re.sub(r'SHA256:\S+?(?=`)','[host key]',t)
         t=re.sub(r'(GODADDY_USER(?:NAME)?`?\s*\|[^|\n]*\|\s*)`[^`]+`',r'\1`[account name]`',t)
-        t=t.replace('public_html/pickyour.ai','[site folder]').replace('public_html','[parent folder]')
     t=re.sub(r'^---\n.*?\n---\n','',t,flags=re.S) if t.startswith('---\n') else t
     fences=re.split(r'(^```.*?^```[^\n]*$|^~~~.*?^~~~[^\n]*$)',t,flags=re.S|re.M)
     for i in range(0,len(fences),2):
         s=re.sub(r'<!--.*?-->','',fences[i],flags=re.S); s=re.sub(r'<script.*?</script>','',s,flags=re.S|re.I)
+        s=re.sub(r'(`[^`\n]*`)|<(/?)(?!(?:a|b|i|u|em|strong|code|kbd|sub|sup|br|hr|p|div|span|img|picture|source|details|summary|table|thead|tbody|tr|td|th|ul|ol|li|h[1-6]|pre|blockquote|dl|dt|dd|small|mark|ins|del|s|abbr|figure|figcaption|video|audio|wbr)\b)([A-Za-z][\w.:-]*)>',lambda m:m[1] or f'&lt;{m[2]}{m[3]}&gt;',s)
         s=re.sub(r'(!?)(\[[^\]\n]*\])\(([^)\s]+)((?:\s+"[^"]*")?)\)',lambda m:f'{m[1]}{m[2]}({absolute(m[3].strip("<>"),repo,path,bool(m[1]))}{m[4]})',s)
         s=re.sub(r'^(\[[^\]\n]+\]:\s*)(\S+)',lambda m:m[1]+absolute(m[2],repo,path),s,flags=re.M)
         fences[i]=s

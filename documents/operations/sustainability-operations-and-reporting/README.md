@@ -159,4 +159,4 @@ The [12:39 checkpoint](https://github.com/Pick-Your-AI/pick-your-ai-sustainabili
 
 ---
 
-Copy of [docs/operations-and-reporting.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/operations-and-reporting.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [docs/operations-and-reporting.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/operations-and-reporting.md) in `pick-your-ai-sustainability`, version `041c08f`. The original is the official version.

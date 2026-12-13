@@ -1,6 +1,6 @@
-# Android: privacy and data in the preview
+# Android: privacy and data in the synthetic preview
 
-Download: [PDF](Pick-Your-AI-Android-Privacy-And-Data-In-The-Preview.pdf) · [Word](Pick-Your-AI-Android-Privacy-And-Data-In-The-Preview.docx) · [web page](Pick-Your-AI-Android-Privacy-And-Data-In-The-Preview.html) (download and open in a browser)
+Download: [PDF](Pick-Your-AI-Android-Privacy-And-Data-In-The-Synthetic-Preview.pdf) · [Word](Pick-Your-AI-Android-Privacy-And-Data-In-The-Synthetic-Preview.docx) · [web page](Pick-Your-AI-Android-Privacy-And-Data-In-The-Synthetic-Preview.html) (download and open in a browser)
 
 *From pick-your-ai-android. Original title: Privacy and data in the synthetic preview*
 
@@ -85,4 +85,4 @@ Help tests continue to own actual chooser/browser intent-contract verification.
 
 ---
 
-Copy of [docs/LOCAL_PRIVACY_DISCLOSURE.md](https://github.com/Pick-Your-AI/pick-your-ai-android/blob/main/docs/LOCAL_PRIVACY_DISCLOSURE.md) in `pick-your-ai-android`, version `c9b87f9`. The original is the official version.
+Copy of [docs/LOCAL_PRIVACY_DISCLOSURE.md](https://github.com/Pick-Your-AI/pick-your-ai-android/blob/main/docs/LOCAL_PRIVACY_DISCLOSURE.md) in `pick-your-ai-android`, version `64a8835`. The original is the official version.

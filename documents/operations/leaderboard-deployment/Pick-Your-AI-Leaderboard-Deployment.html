@@ -392,7 +392,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
   │
   ├── /* (static SPA &amp; metadata) ──► GoDaddy cPanel Origin ([server address])
-  │                                  [site folder]/leaderboard.pickyour.ai/
+  │                                  ~/public_html/leaderboard.pickyour.ai/
   │                                  (index.html, .htaccess, version.json,
   │                                   program-directory.json, hashed /assets/*)
   │
@@ -415,17 +415,17 @@ Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
 <tbody>
 <tr>
 <td><code>pickyour.<wbr>ai</code></td>
-<td><code>[site folder]</code></td>
+<td><code>~/<wbr>public_<wbr>html/<wbr>pickyour.<wbr>ai</code></td>
 <td><code>~/<wbr>pickyour-<wbr>releases</code></td>
 </tr>
 <tr>
 <td><code>voicedemo.<wbr>pickyour.<wbr>ai</code></td>
-<td><code>[site folder]/<wbr>voicedemo.<wbr>pickyour.<wbr>ai</code></td>
+<td><code>~/<wbr>public_<wbr>html/<wbr>voicedemo.<wbr>pickyour.<wbr>ai</code></td>
 <td><code>~/<wbr>voicedemo-<wbr>releases</code></td>
 </tr>
 <tr>
 <td><strong><code>leaderboard.<wbr>pickyour.<wbr>ai</code></strong></td>
-<td><strong><code>[site folder]/<wbr>leaderboard.<wbr>pickyour.<wbr>ai</code></strong></td>
+<td><strong><code>~/<wbr>public_<wbr>html/<wbr>leaderboard.<wbr>pickyour.<wbr>ai</code></strong></td>
 <td><strong><code>~/<wbr>leaderboard-<wbr>releases</code></strong></td>
 </tr>
 </tbody>
@@ -442,10 +442,10 @@ Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
 <ol type="1">
 <li>Open <strong>Domains → Create A New Domain</strong>.</li>
 <li>Set the domain name to <strong><code>leaderboard.pickyour.ai</code></strong>.</li>
-<li><strong>Uncheck "Share document root"</strong> and set the document root under the <code>[hosting account]</code> cPanel home directory (<code>$HOME</code>) to: <code>[parent folder]/leaderboard.pickyour.ai</code> (full path <code>$HOME/[parent folder]/leaderboard.pickyour.ai</code>, i.e., <code>[site folder]/leaderboard.pickyour.ai</code> for SSH user <code>[hosting account]</code>).</li>
+<li><strong>Uncheck "Share document root"</strong> and set the document root under the <code>[hosting account]</code> cPanel home directory (<code>$HOME</code>) to: <code>public_html/leaderboard.pickyour.ai</code> (full path <code>$HOME/public_html/leaderboard.pickyour.ai</code>, i.e., <code>~/public_html/leaderboard.pickyour.ai</code> for SSH user <code>[hosting account]</code>).</li>
 <li>Confirm the directory exists and has <code>755</code> (<code>drwxr-xr-x</code>) permissions over SSH:
-<pre class="sh"><code>chmod 755 [site folder]/leaderboard.pickyour.ai
-ls -ld [site folder]/leaderboard.pickyour.ai</code></pre></li>
+<pre class="sh"><code>chmod 755 ~/public_html/leaderboard.pickyour.ai
+ls -ld ~/public_html/leaderboard.pickyour.ai</code></pre></li>
 <li>Once the Cloudflare DNS record (Step 2) resolves, open <strong>SSL/TLS Status → Run AutoSSL</strong> in cPanel so Let's Encrypt issues a valid origin TLS certificate for <code>leaderboard.pickyour.ai</code> (required because the Cloudflare <code>pickyour.ai</code> zone uses <strong>Full (strict)</strong> SSL).
 <ul>
 <li><code>deploy/.htaccess</code> leaves <code>/.well-known/</code> and <code>/cgi-bin/</code> completely untouched and blocks all other dotfiles (<code>403</code>).</li>
@@ -584,7 +584,7 @@ ls -ld [site folder]/leaderboard.pickyour.ai</code></pre></li>
 <li>Strict offline provenance verification via <code>scripts/deploy/verify-provenance.py</code> (exact 1:1 file manifest, SHA-256 and byte-length verification, embedded meta CSP check, <code>.htaccess</code> header-only CSP and backend <code>404</code> checks, <code>version.json</code> SHA match, and <code>program-directory.json</code> schema check).</li>
 <li>Staged SSH/rsync upload to <code>~/leaderboard-releases/.incoming-&lt;sha&gt;</code> → staging-validated <code>finalize</code> (preserving any live same-SHA build for rollback) → on-host <code>validate</code> → <code>activate</code> (with <code>flock</code> locking, pre-activation docroot backup in <code>~/leaderboard-releases/backups/</code>, and <code>.well-known</code>/<code>cgi-bin</code> preservation).</li>
 <li>Live HTTPS verification via <code>scripts/deploy/verify-live.sh</code> (checking <code>version.json</code> SHA, security headers, embedded meta CSP, immutable <code>/assets/*</code>, <code>program-directory.json</code>, SPA deep links, missing-asset <code>404</code>, dotfile blocking, backend non-SPA/<code>404</code> isolation, and canonical redirects).</li>
-<li><strong>Automatic restore</strong> (<code>remote-release.sh restore</code>) if activation or live verification fails, returning <code>[site folder]/leaderboard.pickyour.ai</code> to the previously active release (or pre-deploy empty state if it was the first deploy) while preserving <code>.well-known</code> and <code>cgi-bin</code>.</li>
+<li><strong>Automatic restore</strong> (<code>remote-release.sh restore</code>) if activation or live verification fails, returning <code>~/public_html/leaderboard.pickyour.ai</code> to the previously active release (or pre-deploy empty state if it was the first deploy) while preserving <code>.well-known</code> and <code>cgi-bin</code>.</li>
 <li><code>remote-release.sh prune 5</code> on success, keeping the 5 newest releases plus <code>current</code>, <code>previous</code>, and <code>restore</code> targets.</li>
 </ol></li>
 </ol>
@@ -615,7 +615,7 @@ bash -n scripts/deploy/remote-release.sh scripts/deploy/setup-ssh.sh scripts/dep
 python3 scripts/validate_plan.py
 python3 scripts/render_docs.py --check
 python3 -m unittest discover -s tests -v</code></pre>
-</main></div><footer><div class="wrap"><p>Copy of <a href="https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/DEPLOYMENT.md">docs/DEPLOYMENT.md</a> in pick-your-ai-leaderboard, version <code>f42949b</code>. The original is the official version.</p><p>Pick Your AI is a volunteer project that is being set up as a non-profit. <a href="https://pickyour.ai">pickyour.ai</a></p></div></footer><script>{const r=document.documentElement,b=document.getElementById('theme'),m=matchMedia('(prefers-color-scheme: dark)');
+</main></div><footer><div class="wrap"><p>Copy of <a href="https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/DEPLOYMENT.md">docs/DEPLOYMENT.md</a> in pick-your-ai-leaderboard, version <code>dffe842</code>. The original is the official version.</p><p>Pick Your AI is a volunteer project that is being set up as a non-profit. <a href="https://pickyour.ai">pickyour.ai</a></p></div></footer><script>{const r=document.documentElement,b=document.getElementById('theme'),m=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches,label=()=>{b.textContent=dark()?'Switch to light mode':'Switch to dark mode'};
 try{const s=localStorage.getItem('pya-theme');if(s)r.dataset.theme=s}catch(e){}
 b.onclick=()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('pya-theme',r.dataset.theme)}catch(e){}label()};m.addEventListener('change',label);label();

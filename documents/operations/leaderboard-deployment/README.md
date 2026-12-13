@@ -18,7 +18,7 @@ Browser (https://leaderboard.pickyour.ai)
 Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
   │
   ├── /* (static SPA & metadata) ──► GoDaddy cPanel Origin ([server address])
-  │                                  [site folder]/leaderboard.pickyour.ai/
+  │                                  ~/public_html/leaderboard.pickyour.ai/
   │                                  (index.html, .htaccess, version.json,
   │                                   program-directory.json, hashed /assets/*)
   │
@@ -34,9 +34,9 @@ Cloudflare Edge (zone: pickyour.ai · SSL: Full (strict))
 
 | Site | Live Docroot | Release History |
 | --- | --- | --- |
-| `pickyour.ai` | `[site folder]` | `~/pickyour-releases` |
-| `voicedemo.pickyour.ai` | `[site folder]/voicedemo.pickyour.ai` | `~/voicedemo-releases` |
-| **`leaderboard.pickyour.ai`** | **`[site folder]/leaderboard.pickyour.ai`** | **`~/leaderboard-releases`** |
+| `pickyour.ai` | `~/public_html/pickyour.ai` | `~/pickyour-releases` |
+| `voicedemo.pickyour.ai` | `~/public_html/voicedemo.pickyour.ai` | `~/voicedemo-releases` |
+| **`leaderboard.pickyour.ai`** | **`~/public_html/leaderboard.pickyour.ai`** | **`~/leaderboard-releases`** |
 
 - **Backend route safety:** `deploy/.htaccess` explicitly returns HTTP `404` for `/api/*`, `/controls/*`, and `/webhooks/*` if any request reaches GoDaddy directly bypassing Cloudflare edge routing — it never falls back to `index.html` for API, contributor-control, or signed webhook paths.
 - **Composed Content-Security-Policy:** `apps/web/vite.config.ts` and `apps/web/security-policy.ts` bake the full `<meta http-equiv="Content-Security-Policy">` (including `connect-src` bound to the exact configured API origin) directly into `index.html`. `deploy/.htaccess` sends **only** the header-only `Content-Security-Policy: frame-ancestors 'none'` so it composes with the embedded meta CSP without introducing a conflicting `connect-src`, alongside `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Strict-Transport-Security: max-age=31536000`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, and `Header unset X-Powered-By`.
@@ -53,11 +53,11 @@ In GoDaddy cPanel (`[hosting account]` @ `[server address]`):
 1. Open **Domains → Create A New Domain**.
 2. Set the domain name to **`leaderboard.pickyour.ai`**.
 3. **Uncheck "Share document root"** and set the document root under the `[hosting account]` cPanel home directory (`$HOME`) to:
-   `[parent folder]/leaderboard.pickyour.ai` (full path `$HOME/[parent folder]/leaderboard.pickyour.ai`, i.e., `[site folder]/leaderboard.pickyour.ai` for SSH user `[hosting account]`).
+   `public_html/leaderboard.pickyour.ai` (full path `$HOME/public_html/leaderboard.pickyour.ai`, i.e., `~/public_html/leaderboard.pickyour.ai` for SSH user `[hosting account]`).
 4. Confirm the directory exists and has `755` (`drwxr-xr-x`) permissions over SSH:
    ```sh
-   chmod 755 [site folder]/leaderboard.pickyour.ai
-   ls -ld [site folder]/leaderboard.pickyour.ai
+   chmod 755 ~/public_html/leaderboard.pickyour.ai
+   ls -ld ~/public_html/leaderboard.pickyour.ai
    ```
 5. Once the Cloudflare DNS record (Step 2) resolves, open **SSL/TLS Status → Run AutoSSL** in cPanel so Let's Encrypt issues a valid origin TLS certificate for `leaderboard.pickyour.ai` (required because the Cloudflare `pickyour.ai` zone uses **Full (strict)** SSL).
    - `deploy/.htaccess` leaves `/.well-known/` and `/cgi-bin/` completely untouched and blocks all other dotfiles (`403`).
@@ -140,7 +140,7 @@ To deploy a specific checked build candidate:
    2. Strict offline provenance verification via `scripts/deploy/verify-provenance.py` (exact 1:1 file manifest, SHA-256 and byte-length verification, embedded meta CSP check, `.htaccess` header-only CSP and backend `404` checks, `version.json` SHA match, and `program-directory.json` schema check).
    3. Staged SSH/rsync upload to `~/leaderboard-releases/.incoming-<sha>` → staging-validated `finalize` (preserving any live same-SHA build for rollback) → on-host `validate` → `activate` (with `flock` locking, pre-activation docroot backup in `~/leaderboard-releases/backups/`, and `.well-known`/`cgi-bin` preservation).
    4. Live HTTPS verification via `scripts/deploy/verify-live.sh` (checking `version.json` SHA, security headers, embedded meta CSP, immutable `/assets/*`, `program-directory.json`, SPA deep links, missing-asset `404`, dotfile blocking, backend non-SPA/`404` isolation, and canonical redirects).
-   5. **Automatic restore** (`remote-release.sh restore`) if activation or live verification fails, returning `[site folder]/leaderboard.pickyour.ai` to the previously active release (or pre-deploy empty state if it was the first deploy) while preserving `.well-known` and `cgi-bin`.
+   5. **Automatic restore** (`remote-release.sh restore`) if activation or live verification fails, returning `~/public_html/leaderboard.pickyour.ai` to the previously active release (or pre-deploy empty state if it was the first deploy) while preserving `.well-known` and `cgi-bin`.
    6. `remote-release.sh prune 5` on success, keeping the 5 newest releases plus `current`, `previous`, and `restore` targets.
 
 ### Rolling back
@@ -179,4 +179,4 @@ python3 -m unittest discover -s tests -v
 
 ---
 
-Copy of [docs/DEPLOYMENT.md](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/DEPLOYMENT.md) in `pick-your-ai-leaderboard`, version `f42949b`. The original is the official version.
+Copy of [docs/DEPLOYMENT.md](https://github.com/Pick-Your-AI/pick-your-ai-leaderboard/blob/main/docs/DEPLOYMENT.md) in `pick-your-ai-leaderboard`, version `dffe842`. The original is the official version.

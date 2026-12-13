@@ -18,7 +18,7 @@ About 4½ minutes, 20 steps. Every reply on screen is the assistant's real templ
 | Theme       | Moon / sun icon at the bottom right. Both themes are supported; light reads better on projectors.                                                                                                                                                                                                      |
 | Screen      | 1920 × 1080 shows the speedometer (left), the figure and the options (right) side by side. On a phone the options sit below the figure and the page scrolls; the tour's notes start folded under **Notice ▸**, and the reply keeps to a few lines (scroll it) so the step's ringed part stays in view. |
 | Recording   | Every turn, clicked or spoken, is recorded to `app/sessions/<id>.jsonl` (local, gitignored). Delete the file after a public demo if you like.                                                                                                                                                          |
-| Live prices | Rented-GPU and colocation prices refresh from United Compute, Watt & Rack and Coloprice when online. Offline, cards say "snapshot · <date>" and use the committed snapshot.                                                                                                                            |
+| Live prices | Rented-GPU and colocation prices refresh from United Compute, Watt & Rack and Coloprice when online. Offline, cards say "snapshot · &lt;date&gt;" and use the committed snapshot.                                                                                                                            |
 
 ## 2. Two ways to run it
 
@@ -196,4 +196,4 @@ Each step: what to say, what to click if not speaking, and what to point at. "Nu
 
 ---
 
-Copy of [docs/DEMO_SCRIPT.md](https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/main/docs/DEMO_SCRIPT.md) in `pick-your-ai-voice-builder`, version `3bfbbad`. The original is the official version.
+Copy of [docs/DEMO_SCRIPT.md](https://github.com/Pick-Your-AI/pick-your-ai-voice-builder/blob/main/docs/DEMO_SCRIPT.md) in `pick-your-ai-voice-builder`, version `2125acc`. The original is the official version.

@@ -37,9 +37,9 @@ for k in 'catalog-pipeline cloud-agents datasets hardware market marketing resea
     add('roadmaps',R+k,'docs/roadmap.md' if k in('research','sustainability') else 'ROADMAP.md',k,f'{l} vocabulary roadmap' if k in ('hardware','cloud-agents') else f'{l} roadmap')
 
 # Second batch (2026-12-12)
-for p,n,t in [('docs/LOCAL_PRIVACY_DISCLOSURE.md','android-privacy','Android: privacy and data in the preview'),('SUPPORT.md','android-support','Android help and public reports'),('docs/SECURITY_RESPONSE.md','android-security-response','Android vulnerability response')]: add('product-information',R+'android',p,n,t)
+for p,n,t in [('docs/LOCAL_PRIVACY_DISCLOSURE.md','android-privacy','Android: privacy and data in the synthetic preview'),('SUPPORT.md','android-support','Android help and public reports'),('docs/SECURITY_RESPONSE.md','android-security-response','Android vulnerability response')]: add('product-information',R+'android',p,n,t)
 add('product-information',R+'apple','SUPPORT.md','apple-support','Apple help, bug reports and evidence corrections')
-add('product-information',R+'research','docs/vision.md','vision','Pick Your AI vision')
+add('product-information',R+'research','docs/vision.md','vision','Vision')
 for p,n in [('docs/grant-narrative-draft.md','grant-narrative-draft'),('docs/funding-pipeline.md','funding-pipeline'),('docs/funding/grant-application-kit.md','grant-application-kit'),('docs/funding/ethical-sponsorship-models-draft.md','ethical-sponsorship-models-draft'),('docs/funding/sponsor-benefits-and-renewal-kit-draft.md','sponsor-benefits-and-renewal-kit-draft'),('docs/sponsorship/github-sponsors-readiness.md','github-sponsors-readiness')]: add('funding-and-sponsorship',S,p,n)
 add('events',R+'volunteers','opportunities/ces-2027-role-brief.md','ces-2027-volunteer-role-brief')
 add('events',R+'education','pilots/ces-2027/first-education-pilot.md','ces-2027-education-pilot')

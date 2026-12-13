@@ -95,6 +95,10 @@ On signed main 6b292c6d1fc42975e639f1241d01a0cdcdafa78f, the selected projection
 
 The existing SFC, SPI and OSC [comparison](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/nonprofit/fiscal-sponsorship-comparison.md) has completed its research review. The three pipeline rows are `Done` for research and remain `Discovered` for opportunity stage. The [actual independent findings acceptance](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/issues/14#issuecomment-6269526052) covers all eleven #14 criteria at `9e4e8b602b0c25b9f77b528a436644732bb6a448`. Original pending-review metadata is retained in the opportunity records’ history. Current award-mechanism findings and all 47 unrelated opportunity and pipeline rows remain unchanged. The register still contains 50 records: 32 `Discovered` and 18 `Verified`. Actual applicant qualification, legal determination, a host decision, applicable agreement, value, application, award, receipt and activation remain unestablished. No source observation date is refreshed by this receiving update.
 
+## Google and NSF receiving preparation — 2026-11-17
+
+The Google and NSF rows now match the proposed canonical receiving records, with In Progress research, retained Discovered stages, unchanged null scores/value and no application or award inferred. Google preserves a distinct, documented group/chapter route without treating fiscal sponsorship as eligibility. NSF actual applicant, PI and submitting-organization timezone remain Unknown. Those facts gate a future application; bounded research may be accepted with them unresolved. All 48 other projections and the total of 50 records are preserved. See [PR #153](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/153) and [PR #159](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/pull/159) for the separately reviewed standalone artifacts.
+
 ---
 
-Copy of [docs/funding-pipeline.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding-pipeline.md) in `pick-your-ai-sustainability`, version `c9d7fc5`. The original is the official version.
+Copy of [docs/funding-pipeline.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding-pipeline.md) in `pick-your-ai-sustainability`, version `041c08f`. The original is the official version.
