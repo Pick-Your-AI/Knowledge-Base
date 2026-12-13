@@ -1,0 +1,100 @@
+repo: Knowledge-Base
+lead: "@Pick-Your-AI/review-leads"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/Knowledge-Base/issues/18
+  glossary: https://github.com/Pick-Your-AI/Knowledge-Base/issues/19
+  codeowners: https://github.com/Pick-Your-AI/Knowledge-Base/issues/20
+  dictionary: https://github.com/Pick-Your-AI/Knowledge-Base/issues/21
+  llms: https://github.com/Pick-Your-AI/Knowledge-Base/issues/22
+local_docs:
+  index: docs/vocabulary-index.md
+index:
+  - path: dictionary/README.md
+    what: Dictionary lifecycle, freeze rules and vocabulary hand-back process.
+  - path: dictionary/terms.json
+    what: Shared concept IDs, preferred and alternate labels, definitions, relationships and lifecycle status.
+  - path: dictionary/upper.json
+    what: Upper classes and their definitions for shared concepts and hand-back terms.
+  - path: vocab/_template.yaml
+    what: Hand-back field names and states used by the dictionary gate.
+  - path: scripts/check_dictionary.py
+    what: Accepted dictionary, hand-back and roadmap state values and the rules for attaching terms.
+  - path: _MeMyselfandI/glossary.md
+    what: >-
+      Plain-language summary of project roles, builder, evidence, review and funding terms.
+      Use dictionary/terms.json for shared concept IDs and the domain sources below for product definitions.
+  - path: _MeMyselfandI/CONVENTIONS.md
+    what: Knowledge Hub source, status-date and visibility labels for its summary pages.
+  - path: _MeMyselfandI/product/api-and-contract.md
+    what: >-
+      Summary of component kinds, build and selection records, rulesets, dependencies, pricebooks and API vocabulary.
+      The upstream definitions are in Pick-Your-AI/pick-your-ai-research/contracts/v1/.
+  - path: _MeMyselfandI/product/schema.md
+    what: >-
+      Database design context and proposed entities. Database tables and migrations are outside Knowledge-Base.
+      See Pick-Your-AI/pick-your-ai-schema/README.md for design scope and
+      Pick-Your-AI/pick-your-ai-research/contracts/v1/sql/postgres_reference.sql for the optional reference layout.
+  - path: _MeMyselfandI/product/catalog-pipeline.md
+    what: >-
+      Summary of source qualification, ingestion stages, evidence review and releases.
+      The pipeline's draft record format is in Pick-Your-AI/pick-your-ai-catalog-pipeline/schemas/README.md.
+  - path: _MeMyselfandI/product/data-quality.md
+    what: >-
+      Summary of catalog verification, component coverage, compatibility rules and benchmark-to-record links.
+      See Pick-Your-AI/pick-your-ai-data-quality/README.md and Pick-Your-AI/pick-your-ai-research/contracts/v1/.
+  - path: _MeMyselfandI/product/hardware.md
+    what: >-
+      Summary of accelerators, compute profiles, hosting, dated rates and benchmark measurements.
+      See Pick-Your-AI/pick-your-ai-research/contracts/v1/docs/COMPONENTS.md and research/T2-infrastructure/README.md in that repository.
+  - path: _MeMyselfandI/product/cloud-agents.md
+    what: >-
+      Summary of agent frameworks, tools, MCP servers, memory stores and integrations.
+      The T4 kinds are defined in Pick-Your-AI/pick-your-ai-research/contracts/v1/docs/COMPONENTS.md.
+  - path: _MeMyselfandI/catalog/README.md
+    what: >-
+      Overview of builder records, price proposals and the separate Applications, Datasets and Papers directories.
+      Builder scope comes from Pick-Your-AI/pick-your-ai-research/README.md and contracts/v1/ in that repository.
+  - path: _MeMyselfandI/catalog/evidence-rules.md
+    what: >-
+      Summary of unknown and unsupported, evidence grades, verification, freshness, rights and publication.
+      See Pick-Your-AI/pick-your-ai-research/research/T0-configuration/catalog-data-sources.md for guidance,
+      contracts/v1/schemas/common.schema.json in that repository for verification_status, and
+      Pick-Your-AI/pick-your-ai-catalog-pipeline/schemas/evidence-assessment.schema.json for draft review states.
+  - path: _MeMyselfandI/catalog/applications.md
+    what: >-
+      Application scope, taxonomy, claims, notes and coverage.
+      See Pick-Your-AI/pick-your-ai-applications/docs/APPLICATION_CONTRACT.md and taxonomy/README.md in that repository.
+  - path: _MeMyselfandI/catalog/datasets.md
+    what: >-
+      Dataset and benchmark scope, modalities, categories and proposal vocabulary.
+      See Pick-Your-AI/pick-your-ai-datasets/docs/TAXONOMY.md and docs/PUBLICATION_POLICY.md in that repository.
+  - path: _MeMyselfandI/catalog/papers.md
+    what: >-
+      Scholarly works, exact revisions, metadata proposals and publication vocabulary.
+      See Pick-Your-AI/pick-your-ai-papers/docs/RESEARCH_METHOD.md and docs/PUBLICATION_RIGHTS.md in that repository.
+  - path: _MeMyselfandI/catalog/research-topics.md
+    what: >-
+      Summary of T0–T6 research workstreams and market research.
+      See Pick-Your-AI/pick-your-ai-research/research/README.md for the research scope.
+  - path: _MeMyselfandI/community/leaderboard.md
+    what: >-
+      Summary of contribution metrics, evidence and recognition.
+      See Pick-Your-AI/pick-your-ai-leaderboard/docs/METRICS.md and docs/GOVERNANCE.md in that repository.
+  - path: _MeMyselfandI/community/ai-usage-ledger.md
+    what: >-
+      Summary of the usage ledger, recorded token and call counts, and API-equivalent cost estimates.
+      See Pick-Your-AI/ai-usage-ledger-skill/README.md and SKILL.md in that repository.
+  - path: _MeMyselfandI/mobile/README.md
+    what: >-
+      Summary of mobile progress terminology and diagnostic sample data.
+      See Pick-Your-AI/pick-your-ai-android/docs/delivery/README.md and
+      Pick-Your-AI/pick-your-ai-apple/docs/acceptance/README.md for the delivery measures.
+  - path: _MeMyselfandI/funding/grants-and-sponsors.md
+    what: >-
+      Summary of funding pipeline stages, including the funding sense of Verified.
+      See Pick-Your-AI/pick-your-ai-sustainability/docs/funding-pipeline.md.
+  - path: _MeMyselfandI/funding/nonprofit-formation.md
+    what: >-
+      Summary of incorporation, tax-exemption and fiscal sponsorship vocabulary used in project planning.
+      See Pick-Your-AI/pick-your-ai-sustainability/docs/nonprofit/structure-decision-brief.md.
