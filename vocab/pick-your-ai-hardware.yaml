@@ -199,7 +199,8 @@ roadmap:
   cite: ROADMAP.md
 freeze_request: []
 codeowners:
-- '@Miliwal'
+- '@Pick-Your-AI/lead-maintainers-hardware'
+- '@Pick-Your-AI/review-leads'
 llms:
   publishes_agent_readable: true
   llms_txt: llms.txt
@@ -216,14 +217,15 @@ llms:
   - accelerator-specs/sources.json
 agents_md:
   path: AGENTS.md
-  references_kb_ssot: true
+  references_kb_ssot: false
   inoculation_adopted: true
-notes: Draft paired with the hardware vocabulary PR. Local source meaning reviewed against hardware main
+notes: Hardware PR 15 merged the local documents. The agent guide links draft materials pending consolidation.
+  Local source meaning reviewed against hardware main
   3fa5a12; term reuse against Knowledge-Base 2927363. Existing dictionary definitions are reused verbatim;
   new term.hardware IDs require independent review. The extraction report predates the data now in this
   repo. Local AGENTS.md adopts the shared block; hosted/manual Pullfrog runtime adoption and adversarial
-  behavior are unverified, so llms.inoculation_adopted remains false. CODEOWNERS proposes documented lead
-  @Miliwal; existing KB rule names lead-maintainers-hardware plus review-leads. Maintainers must confirm
+  behavior are unverified, so llms.inoculation_adopted remains false. Hardware CODEOWNERS names the
+  documented lead @Miliwal. The list above records the Knowledge Base reviewers. Maintainers must confirm
   owner alignment, team visibility/write access and required review settings before ready. freeze_request
   is empty pending approval. No catalog acceptance or frozen hardware vocabulary is claimed. See ROADMAP.md
   for remaining gates; no automatic issue closure requested.
