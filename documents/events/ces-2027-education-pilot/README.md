@@ -34,4 +34,4 @@ These estimates are planning assumptions, not prices, commitments or labor value
 
 ---
 
-Copy of [pilots/ces-2027/first-education-pilot.md](https://github.com/Pick-Your-AI/pick-your-ai-education/blob/main/pilots/ces-2027/first-education-pilot.md) in `pick-your-ai-education`, version `fca2290`. The original is the official version.
+Copy of [pilots/ces-2027/first-education-pilot.md](https://github.com/Pick-Your-AI/pick-your-ai-education/blob/main/pilots/ces-2027/first-education-pilot.md) in `pick-your-ai-education`, version `15345af`. The original is the official version.

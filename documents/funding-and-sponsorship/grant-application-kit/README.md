@@ -198,4 +198,4 @@ Successful local consistency checks can verify links and data preservation. The 
 
 ---
 
-Copy of [docs/funding/grant-application-kit.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding/grant-application-kit.md) in `pick-your-ai-sustainability`, version `041c08f`. The original is the official version.
+Copy of [docs/funding/grant-application-kit.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding/grant-application-kit.md) in `pick-your-ai-sustainability`, version `054abb7`. The original is the official version.
