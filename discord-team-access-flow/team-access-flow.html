@@ -546,8 +546,8 @@ flowchart TD
   classDef human fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#451a03
   classDef bridge fill:#ccfbf1,stroke:#0f766e,stroke-width:2px,color:#042f2e
   classDef stop fill:#ffe4e6,stroke:#e11d48,color:#4c0519
-  ROLE -. "/leave, any time" .-> OUT["Removed right away&lt;br/&gt;from GitHub and Discord"]
-  LG -. "/leave, any time" .-> OUT
+  ROLE -. "/leave-team, any time" .-> OUT["Removed right away&lt;br/&gt;from GitHub and Discord"]
+  LG -. "/leave-team, any time" .-> OUT
   OUT -. "a lead or maintainer stepped down" .-> CALL["⭐ Call for volunteers&lt;br/&gt;in the team channel"]
   CALL -.-> VL
   class OC,V,OD,CH human
@@ -683,7 +683,7 @@ flowchart TD
     <p><b>Repository access comes through the GitHub team.</b> Approval gives you the permissions that team has on its repositories. The picker lists teams by their Discord channel names. Following a channel gives you Discord access only.</p>
     <h3 id="follow">Follow more than one channel</h3>
     <p>In <a href="https://discord.com/channels/1571261716690637011/1578497560686100542">#opt-in-channels</a>, open <b>Follow a channel</b> on an area’s post and pick one channel. To add another, reopen the same menu and pick a different channel, or use another area’s post. Your earlier follows stay active.</p>
-    <p>For example, on the <b>Mobile Apps</b> post, pick <b>#android</b>, then reopen the menu and pick <b>#apple-ios</b>. Picking a channel you already follow removes that follow. Use <code>/leave</code> to see your followed channels.</p>
+    <p>For example, on the <b>Mobile Apps</b> post, pick <b>#android</b>, then reopen the menu and pick <b>#apple-ios</b>. Picking a channel you already follow removes that follow. Use <code>/leave-team</code> to see your followed channels.</p>
     <p>The board counts contributors and followers separately. Staffing badges count GitHub contributors.</p>
     <div class="scroll">
     <table class="stack">
@@ -694,7 +694,7 @@ flowchart TD
         <tr><td data-l="">Discord role</td><td data-l="Follow">Following · Android</td><td data-l="Contribute">Android (team role)</td></tr>
         <tr><td data-l="">GitHub</td><td data-l="Follow">Never touched</td><td data-l="Contribute">On the GitHub team</td></tr>
         <tr><td data-l="">Counted as</td><td data-l="Follow">following</td><td data-l="Contribute">contributors (staffing)</td></tr>
-        <tr><td data-l="">Leaving</td><td data-l="Follow">Pick again, or /leave</td><td data-l="Contribute">/leave, any time</td></tr>
+        <tr><td data-l="">Leaving</td><td data-l="Follow">Pick again, or /leave-team</td><td data-l="Contribute">/leave-team, any time</td></tr>
       </tbody>
     </table>
     </div>
@@ -886,7 +886,7 @@ flowchart TD
 
 <section class="band" id="leave"><div class="wrap two flip">
   <figure>
-    <div class="card" role="img" aria-label="Example private reply to the /leave command listing the person's roles with a leave button for each">
+    <div class="card" role="img" aria-label="Example private reply to the /leave-team command listing the person's roles with a leave button for each">
       <div class="who"><div class="av">P</div><div><span class="name">Pick Your AI Sync</span><span class="bot">APP</span></div></div>
       <div style="color:#fff;margin-bottom:6px">What would you like to leave?</div>
       <div class="btns">
@@ -896,7 +896,7 @@ flowchart TD
       </div>
       <div class="small" style="margin-top:10px">Only you can see this · Dismiss message</div>
     </div>
-    <figcaption>What <code>/leave</code> shows. One click on a role, then one click on "Yes, leave". Example data.</figcaption>
+    <figcaption>What <code>/leave-team</code> shows. One click on a role, then one click on "Yes, leave". Example data.</figcaption>
     <div class="card" style="margin-top:16px" role="img" aria-label="Example call for volunteers posted in the team channel after a maintainer steps down">
       <div class="who"><div class="av">P</div><div><span class="name">Pick Your AI Sync</span><span class="bot">APP</span></div></div>
       <div>🛠 <b>A maintainer spot just opened on Android.</b> Maintainers review and merge pull requests and triage issues. Interested? Tell us why you'd be a good fit.</div>
@@ -907,11 +907,12 @@ flowchart TD
   </figure>
   <div>
     <h2>Choose what to leave, then confirm</h2>
-    <p>Anyone can run <code>/leave</code>. It lists only their own roles: lead and maintainer roles, teams and channels they follow. Picking one and confirming removes it straight away, on GitHub and in Discord. No vote, no approval, no form.</p>
+    <p>During the command rename, Discord may still show <code>/leave</code>. It opens the same picker.</p>
+    <p>Anyone can run <code>/leave-team</code>. It lists only their own roles: lead and maintainer roles, teams and channels they follow. Picking one and confirming removes it straight away, on GitHub and in Discord. No vote, no approval, no form.</p>
     <ul class="rules">
       <li><b>Stepping down</b> goes one level down: a lead stays on as a maintainer, a maintainer as a contributor. They can step down further, or leave the team, in the same list.</li>
       <li><b>Leaving a team</b> also ends any maintainer or lead role on that team.</li>
-      <li><b>Unfollowing</b> works from <code>/leave</code> or by picking the channel again on the board.</li>
+      <li><b>Unfollowing</b> works from <code>/leave-team</code> or by picking the channel again on the board.</li>
       <li><b>A step-down opens a call for volunteers.</b> The bot posts in that team's channel, where every follower and contributor sees it, with <b>🛠 Volunteer to maintain</b> and <b>⭐ Volunteer to lead</b> buttons (the role that opened first). Both open the same "why would you be a good fit" form and the usual approval chain. It doesn't say who left.</li>
       <li>If nobody volunteers within 7 days and nobody holds the role any more, the call is posted once more; the role keeps its ⭐ <i>wanted</i> marker on the board until it's filled.</li>
       <li>The owners get a short note in <code>#owners-desk</code>.</li>

@@ -8,6 +8,8 @@ How to join Pick Your AI, get onto a team, take on more, and step back, all thro
 
 The [detailed walkthrough](team-access-flow.html) covers joining the organization, requesting repository access through a team, following multiple channels, and how approvals work. Open the HTML file on GitHub, choose **Download raw file**, then open the downloaded page in your browser.
 
+During the command rename, Discord may still show `/leave`. It opens the same picker as `/leave-team`.
+
 ## The whole journey
 
 Anyone in the organization can follow a team's channel right away. Contributing takes two approvals: an owner lets you into our GitHub organization, then the team votes you in. Every approval or decline needs a written reason.
@@ -77,7 +79,7 @@ Choose **Volunteer to maintain or lead** and say why you'd be a good fit. Your r
 
 ## Leaving or stepping down
 
-Run `/leave`, pick a role, team or channel, and confirm. It takes effect right away.
+Run `/leave-team`, pick a role, team or channel, and confirm. It takes effect right away.
 
 Stepping down moves you one level: lead to maintainer, or maintainer to contributor. The bot then asks the team for volunteers, without saying who left.
 
@@ -106,7 +108,7 @@ The bot guides you one step at a time, with a DM when you reach each one. Use `/
 | Command | What it does |
 |----|----|
 | `/join-org` | Join the organization or link your accounts |
-| `/leave` | Step down, leave a team or unfollow a channel |
+| `/leave-team` | Step down, leave a team or unfollow a channel |
 | `/meetings` | See the next meeting and set your reminders |
 | `/profile edit` | Fill in your profile for our team page |
 | `/tips off` | Stop the tips; `/tips on` brings them back |
