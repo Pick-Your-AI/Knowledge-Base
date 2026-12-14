@@ -486,7 +486,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
 <li>Live check: <code>curl -s "https://pickyour.ai/version.json?x=$RANDOM"</code>. The footer shows <code>Build &lt;short sha&gt; · Data mode: …</code>.</li>
 </ul>
 <h2 id="host-layout">Host layout</h2>
-<pre><code>[site folder]/          live docroot (addon domain). Contains the active release plus
+<pre><code>~/public_html/pickyour.ai/          live docroot (addon domain). Contains the active release plus
   .well-known/  cgi-bin/            ← preserved, never written by deploys (AutoSSL uses .well-known)
 ~/pickyour-releases/
   &lt;sha&gt;/                            one directory per release (immutable after finalize)
@@ -495,7 +495,7 @@ footer{border-top:1px solid var(--color-border);padding-block:26px;color:var(--c
   .state/log                        append-only activation/restore/prune log (UTC)
   backups/docroot-&lt;UTC&gt;.tgz         docroot snapshot before each activation (newest 5)
   .lock                             flock target</code></pre>
-<p>Nothing outside these two paths is touched. The parent <code>[parent folder]</code> belongs to a separate site.</p>
+<p>Nothing outside these two paths is touched. The parent <code>public_html</code> belongs to a separate site.</p>
 <h2 id="manual-operations-operator-with-ssh-access">Manual operations (operator with SSH access)</h2>
 <p>All commands are idempotent and run the same script as CI:</p>
 <pre class="bash"><code>ssh dpc-godaddy &#39;bash -s&#39; -- status   &lt; scripts/deploy/remote-release.sh
@@ -551,7 +551,7 @@ bash scripts/deploy/verify-live.sh &lt;sha&gt; https://pickyour.ai</code></pre>
 </tr>
 </tbody>
 </table></div>
-</main></div><footer><div class="wrap"><p>Copy of <a href="https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/deployment-runbook.md">docs/operations/deployment-runbook.md</a> in pick-your-ai-website, version <code>8a300d5</code>. The original is the official version.</p><p>Pick Your AI is a volunteer project that is being set up as a non-profit. <a href="https://pickyour.ai">pickyour.ai</a></p></div></footer><script>{const r=document.documentElement,b=document.getElementById('theme'),m=matchMedia('(prefers-color-scheme: dark)');
+</main></div><footer><div class="wrap"><p>Copy of <a href="https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/deployment-runbook.md">docs/operations/deployment-runbook.md</a> in pick-your-ai-website, version <code>5ca0c53</code>. The original is the official version.</p><p>Pick Your AI is a volunteer project that is being set up as a non-profit. <a href="https://pickyour.ai">pickyour.ai</a></p></div></footer><script>{const r=document.documentElement,b=document.getElementById('theme'),m=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches,label=()=>{b.textContent=dark()?'Switch to light mode':'Switch to dark mode'};
 try{const s=localStorage.getItem('pya-theme');if(s)r.dataset.theme=s}catch(e){}
 b.onclick=()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('pya-theme',r.dataset.theme)}catch(e){}label()};m.addEventListener('change',label);label();
