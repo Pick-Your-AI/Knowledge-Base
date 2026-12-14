@@ -457,7 +457,18 @@ ul.rules{padding-left:20px;margin:0 0 12px}ul.rules li{margin:4px 0}
 .brd .t{color:#fff;font-weight:600;white-space:nowrap}
 .brd .bars{font-size:13px;letter-spacing:1px;overflow-wrap:anywhere}
 .brd .lbl{grid-column:2;font-size:13px;color:#b5bac1}
-.sel{display:flex;justify-content:space-between;background:#1e1f22;border-radius:4px;padding:10px 12px;margin-top:8px;color:#dbdee1;font-size:14px}
+.sel{background:#1e1f22;border-radius:4px;margin-top:8px;color:#dbdee1;font-size:14px}
+div.sel{display:flex;justify-content:space-between;padding:10px 12px}
+.sel summary{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;cursor:pointer;list-style:none;border-radius:4px}
+.sel summary::-webkit-details-marker{display:none}
+.sel[open] summary span{transform:rotate(180deg)}
+.sel .opts{list-style:none;margin:0;padding:4px;border-top:1px solid #2b2d31}
+.sel .opts button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:8px;color:#dbdee1;font:inherit;cursor:pointer}
+.sel .opts button:hover{background:#2b2d31}
+.sel .opts .ol{color:#fff;font-weight:600}.sel .opts .od{grid-column:2;font-size:13px;color:#b5bac1}
+.sel summary:focus-visible,.sel .opts button:focus-visible{outline:2px solid #c9cdfb;outline-offset:2px}
+.eph{margin-top:12px;background:#2b2d31;border-radius:4px;padding:10px 12px;font-size:14px}
+.eph .small{display:block;margin-top:4px}
 .note{font-size:13px;color:var(--soft);margin-top:8px}
 .ask{border-left:4px solid var(--amber);background:var(--panel);padding:14px 18px;border-radius:0 8px 8px 0}
 @media(max-width:820px){.two,.two.flip{grid-template-columns:minmax(0,1fr)}}
@@ -699,18 +710,19 @@ flowchart TD
     </div>
   </div>
   <figure>
-    <div class="card" role="img" aria-label="Example board post for the Mobile Apps area showing contributors and followers for each team, with two separate pickers">
+    <div class="card" role="group" aria-label="Example board post for the Mobile Apps area, with working example pickers">
       <div class="who"><div class="av">P</div><div><span class="name">Pick Your AI Sync</span><span class="bot">APP</span></div></div>
       <div style="border-left:4px solid #0f766e;background:#2b2d31;border-radius:4px;padding:12px 14px">
         <div style="color:#fff;font-weight:700;margin-bottom:8px">Mobile Apps</div>
         <div class="brd" id="board"></div>
         <div class="small" style="margin-top:8px">🟩 contributor (on the GitHub team) · ⬜ following (Discord only) · ⭐ maintainer or lead wanted</div>
       </div>
-      <div class="sel">👀 Follow a channel (see + chat)<span>▾</span></div>
-      <div class="sel">🙋 Ask to join a team (contribute)<span>▾</span></div>
-      <div class="sel">⭐ Volunteer to maintain or lead<span>▾</span></div>
+      <details class="sel" data-picker="follow"><summary>👀 Follow a channel (see + chat)<span aria-hidden="true">▾</span></summary><ul class="opts"></ul></details>
+      <details class="sel" data-picker="join"><summary>🙋 Ask to join a team (contribute)<span aria-hidden="true">▾</span></summary><ul class="opts"></ul></details>
+      <details class="sel" data-picker="volunteer"><summary>⭐ Volunteer to maintain or lead<span aria-hidden="true">▾</span></summary><ul class="opts"></ul></details>
+      <div class="eph" id="pick-reply" aria-live="polite" hidden></div>
     </div>
-    <figcaption>One area's post in #opt-in-channels. Example counts; the pickers here are illustrations.</figcaption>
+    <figcaption>One area's post in #opt-in-channels. Example counts. Open a picker and choose an option to see the private reply; nothing is sent to Discord.</figcaption>
   </figure>
 </div></section>
 
@@ -1298,6 +1310,37 @@ stateDiagram-v2
   const rows=[3,4,5,6].map(n=>{const yes=Math.floor(n/2)+1,no=n-Math.floor(n/2);return `<tr><td class="n">${n}</td><td class="n">${yes}</td><td class="n">${no}</td></tr>`});
   document.getElementById('votes').innerHTML=rows.join('');
   const teams=[['🔥','#android',0,3],['⚠️','#ios ⭐',1,1],['⚠️','#cross-platform',2,4],['✅','#mobile-design',3,2]];
+  // Example pickers: open, choose, see the private reply, and the picker returns to its placeholder.
+  const pickTeams=[['🔥','#android','Android','Highly wanted',0,3],['⚠️','#ios','iOS','Needs people',1,1],['⚠️','#cross-platform','Cross-Platform','Needs people',2,4],['✅','#mobile-design','Mobile Design','Staffed',3,2]];
+  const followed=new Set();
+  const counts=(c,f)=>`${c} contributor${c===1?'':'s'} · ${f} following`;
+  const esc=(s)=>s.replace(/[&<>"]/g,(ch)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  const pickOpts={
+    follow:pickTeams.map(([b,ch,name,word,c,f])=>({icon:b,label:ch,desc:`${word} · ${counts(c,f)}`,reply:()=>followed.has(name)
+      ?(followed.delete(name),`You've unfollowed <b>${name}</b>. To follow it again, open <b>Follow a channel</b> and choose it.`)
+      :(followed.add(name),`You're following <b>${name}</b>. To follow another channel, open <b>Follow a channel</b> again and choose it. Choosing <b>${name}</b> again unfollows it.`)})),
+    join:pickTeams.map(([b,ch,name,word,c,f])=>({icon:b,label:ch,desc:`${word} · ${counts(c,f)}`,reply:()=>`Request sent to the <b>${name}</b> leads and maintainers. You'll get a DM once they decide.`})),
+    volunteer:[['⭐','Lead Maintainers - iOS ⭐','⭐ Lead wanted · 0 leads','Lead Maintainers - iOS'],['⭐','Maintainers - iOS ⭐','⭐ Maintainer wanted · 0 maintainers','Maintainers - iOS'],['','Lead Maintainers - Android','1 lead','Lead Maintainers - Android'],['🛠️','Maintainers - Mobile Design','2 maintainers','Maintainers - Mobile Design']]
+      .map(([icon,label,desc,name])=>({icon,label,desc,reply:()=>`In Discord this opens a form: <b>Why would you be a good fit?</b> (50–1,000 characters). After you send it: Volunteer request sent for <b>${name}</b>. You'll get a DM when a final decision is made.`})),
+  };
+  const pickReply=document.getElementById('pick-reply');
+  document.querySelectorAll('details.sel[data-picker]').forEach((menu)=>{
+    const list=menu.querySelector('.opts');
+    pickOpts[menu.dataset.picker].forEach((o)=>{
+      const li=document.createElement('li');
+      const btn=document.createElement('button');btn.type='button';
+      btn.innerHTML=`<span aria-hidden="true">${o.icon||'&nbsp;'}</span><span class="ol">${esc(o.label)}</span><span class="od">${esc(o.desc)}</span>`;
+      btn.addEventListener('click',()=>{
+        pickReply.innerHTML=`${o.reply()}<span class="small">👁 Only you can see this</span>`;
+        pickReply.hidden=false;
+        menu.open=false;menu.querySelector('summary').focus();
+      });
+      li.append(btn);list.append(li);
+    });
+    menu.addEventListener('toggle',()=>{if(menu.open)document.querySelectorAll('details.sel[open]').forEach((m)=>{if(m!==menu)m.open=false})});
+    menu.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+  });
+  document.addEventListener('click',(e)=>{document.querySelectorAll('details.sel[open]').forEach((m)=>{if(!m.contains(e.target))m.open=false})});
   document.getElementById('board').innerHTML=teams.map(([b,n,c,f])=>`<div class="row"><span class="t">${b} ${n}</span><span class="bars">${'🟩'.repeat(c)}${'⬜'.repeat(f)}</span><span class="lbl">${c} contributor${c===1?'':'s'} · ${f} following</span></div>`).join('');
   const blocks=[...document.querySelectorAll('pre.mermaid')];
   const src=blocks.map(b=>b.textContent);
