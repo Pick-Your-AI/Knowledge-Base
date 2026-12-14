@@ -79,7 +79,7 @@ The CPU regression suite runs in the ordinary `npm test` CI gate. Its response e
 ## Host layout
 
 ```
-[site folder]/          live docroot (addon domain). Contains the active release plus
+~/public_html/pickyour.ai/          live docroot (addon domain). Contains the active release plus
   .well-known/  cgi-bin/            ← preserved, never written by deploys (AutoSSL uses .well-known)
 ~/pickyour-releases/
   <sha>/                            one directory per release (immutable after finalize)
@@ -90,7 +90,7 @@ The CPU regression suite runs in the ordinary `npm test` CI gate. Its response e
   .lock                             flock target
 ```
 
-Nothing outside these two paths is touched. The parent `[parent folder]` belongs to a separate site.
+Nothing outside these two paths is touched. The parent `public_html` belongs to a separate site.
 
 ## Manual operations (operator with SSH access)
 
@@ -120,4 +120,4 @@ Prefer the `workflow_dispatch` rollback over manual `activate`, so GitHub record
 
 ---
 
-Copy of [docs/operations/deployment-runbook.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/deployment-runbook.md) in `pick-your-ai-website`, version `8a300d5`. The original is the official version.
+Copy of [docs/operations/deployment-runbook.md](https://github.com/Pick-Your-AI/pick-your-ai-website/blob/main/docs/operations/deployment-runbook.md) in `pick-your-ai-website`, version `5ca0c53`. The original is the official version.
