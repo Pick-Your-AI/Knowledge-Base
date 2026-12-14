@@ -331,12 +331,16 @@ terms:
       Records allowed, denied, unknown or unclear, with reviewer, receipt, conditions and expiry.
     upper: upper.Rule
     cite: GLOSSARY.md:46
+    not_to_confuse_with:
+      - term.rights.decision
   - id: term.application.publication_state
     label: publication state
     definition: Manually advanced state (notes, proposed, eligible, published). The published state requires a release
       receipt and a consumer acceptance receipt.
     upper: upper.Status
     cite: GLOSSARY.md:47
+    not_to_confuse_with:
+      - term.publication.state
   - id: term.application.temporal_scope
     label: temporal_scope
     definition: Time qualifier for a claim. The current_state qualifier carries as_of, and version_pinned requires
@@ -483,6 +487,7 @@ agents_md:
   references_kb_ssot: false
   inoculation_adopted: false
 
+# Draft cross-repository terminology proposal: https://github.com/Pick-Your-AI/Knowledge-Base/issues/62
 notes: 'Source proposal is Applications PR #200 at a6444d98f021fd5be23b477dd3c36242e7e9da20. Review the local documents
   at https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/200. The glossary proposes these freeze candidates
   for lead review: term.application.product, term.application.family, term.application.release, term.application.offering,
