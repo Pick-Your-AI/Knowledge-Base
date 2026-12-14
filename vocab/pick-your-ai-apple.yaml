@@ -178,7 +178,7 @@ terms:
     upper: upper.Identifier
     cite: Packages/PlannerCore/Sources/PlannerCore/RuntimeConfiguration.swift:19-37
     not_to_confuse_with:
-      - term.build.build
+      - term.apple.build_snapshot
 
   - id: term.apple.client_environment
     label: Apple client environment
@@ -273,7 +273,7 @@ terms:
     upper: upper.Rule
     cite: Packages/PlannerCore/Sources/PlannerCore/SourceUsePolicy.swift:7-9
 
-  - id: term.benchmark.suite
+  - id: term.apple.evaluation_suite_config
     label: evaluation suite
     alt_labels: [evaluation_suite]
     definition: >-
@@ -281,8 +281,10 @@ terms:
       both modes, with an optional role in deployment gating.
     upper: upper.Artifact
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:1386-1418
+    not_to_confuse_with:
+      - term.benchmark.suite
 
-  - id: term.build.build
+  - id: term.apple.build_snapshot
     label: build snapshot
     alt_labels: [BuildSnapshot, build]
     definition: >-
@@ -291,6 +293,7 @@ terms:
     upper: upper.Configuration
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/BuildTransfer.swift:3-19
     not_to_confuse_with:
+      - term.build.build
       - term.apple.client_build_identity
       - term.build.local_draft
       - term.catalog.snapshot
@@ -324,7 +327,7 @@ terms:
     upper: upper.Configuration
     cite: Packages/PlannerData/Sources/PlannerData/DraftStore.swift:9-18
     not_to_confuse_with:
-      - term.build.build
+      - term.apple.build_snapshot
 
   - id: term.build.revision
     label: build revision
@@ -398,7 +401,7 @@ terms:
     upper: upper.Document
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/CatalogSnapshot.swift:3-13
     not_to_confuse_with:
-      - term.build.build
+      - term.apple.build_snapshot
 
   - id: term.component.kind
     label: component kind
@@ -421,7 +424,7 @@ terms:
   - id: term.compute.accelerator
     label: accelerator
     definition: >-
-      One physical compute device model, such as a GPU, TPU or NPU.
+      One physical compute device model (e.g. NVIDIA RTX 5090). Not a cloud instance.
     upper: upper.Artifact
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:473-493
 
@@ -429,8 +432,8 @@ terms:
     label: compute backend
     alt_labels: [backends]
     definition: >-
-      Accelerator programming interface supported by compute hardware or a serving engine, such
-      as CUDA, ROCm or Metal.
+      The accelerator programming interface an engine targets, from a closed list (e.g. cuda,
+      rocm, metal, vulkan, cpu).
     upper: upper.Classification
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:494-510
 
@@ -438,7 +441,7 @@ terms:
     label: device count
     alt_labels: [accelerator_count]
     definition: >-
-      Count of accelerator devices in a compute profile.
+      Number of accelerators present in a selection, whether or not they serve one model together.
     unit: devices
     upper: upper.Measurement
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:566-569
@@ -456,8 +459,8 @@ terms:
     label: compute SKU
     alt_labels: [compute_profile]
     definition: >-
-      Hosted machine configuration identifying the hosting platform, region, host capacity and,
-      when present, accelerator model and count.
+      A rentable or buyable machine configuration: host plus accelerator model plus accelerator
+      count, in a region.
     upper: upper.Offering
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:552-596
 
@@ -478,9 +481,10 @@ terms:
     label: context policy limit
     alt_labels: [max_allowed_tokens]
     definition: >-
-      Positive integer token ceiling imposed by the selected context policy.
+      A ceiling on tokens per request imposed by the operator's own policy, independent of the
+      model's capability.
     unit: tokens
-    upper: upper.Measurement
+    upper: upper.Rule
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:412-415
     not_to_confuse_with:
       - term.context.window_tokens
@@ -489,26 +493,27 @@ terms:
     label: requested tokens
     alt_labels: [context.total_requested_tokens]
     definition: >-
-      Planned total of prompt tokens and reserved output tokens for one request.
+      The total tokens a build plans to send and reserve for one request: prompt tokens plus
+      reserved output tokens.
     unit: tokens
-    upper: upper.Measurement
+    upper: upper.Configuration
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/ruleset.schema.json:140-150
 
   - id: term.context.reserved_output_tokens
     label: reserved output tokens
     alt_labels: [reserved_output_tokens]
     definition: >-
-      Tokens a context selection reserves for the model's reply in one request.
+      Tokens a selection sets aside for the model's reply within one request.
     unit: tokens
-    upper: upper.Measurement
+    upper: upper.Configuration
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/selection.schema.json:188-191
 
   - id: term.context.window_tokens
     label: context window
     alt_labels: [context_window_tokens]
     definition: >-
-      Maximum total tokens a model release accepts in one request, counting prompt and
-      generation.
+      The maximum number of tokens (prompt plus generated output) a model release accepts in a
+      single request, as published by the model provider.
     unit: tokens
     upper: upper.Measurement
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:320-323
@@ -585,7 +590,7 @@ terms:
     label: monthly budget
     alt_labels: [monthly_budget_amount]
     definition: >-
-      User's monthly spending cap in the build's currency.
+      The user's spend cap per calendar month, in a stated currency.
     unit: currency/month
     upper: upper.Configuration
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/build.schema.json:48-54
@@ -594,8 +599,7 @@ terms:
     label: estimated monthly cost
     alt_labels: [cost.monthly_total_amount]
     definition: >-
-      Estimated total build expenditure per month in its stated currency. The Apple budget
-      assessment requires complete, current 30-day coverage.
+      Estimated total spend per month for a build from the pricebook, in a stated currency.
     unit: currency/month
     upper: upper.Measurement
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/ruleset.schema.json:144-151
@@ -708,7 +712,7 @@ terms:
     label: embedding dimensions
     alt_labels: [embedding_dimensions]
     definition: >-
-      Positive integer length of an embedding vector. It must match the vector index dimension.
+      Length of the vector an embedding model outputs; must equal the vector index dimension.
     unit: dimensions
     upper: upper.Measurement
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:803-806
@@ -725,16 +729,17 @@ terms:
     label: similarity metric
     alt_labels: [similarity_metrics]
     definition: >-
-      Function for comparing vectors. Frozen v1 spells the supported values cosine, dot and
-      euclidean.
+      Function comparing vectors, from a closed list (cosine, dot, l2). 'Metric' here never means
+      an evaluation score.
     upper: upper.Classification
+    # Frozen Apple wire spelling: euclidean is the L2 metric; this hand-back does not change serialized values.
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:811-823
 
   - id: term.engine.inference_engine
     label: inference engine
     alt_labels: [inference_engine]
     definition: >-
-      Software that loads or serves a model for inference.
+      Software that loads an artifact and serves generation (e.g. llama.cpp, vLLM, MLX).
     upper: upper.Artifact
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/CatalogItem.swift:12-15
 
@@ -870,7 +875,7 @@ terms:
     upper: upper.Evidence
     cite: Packages/PlannerCore/Sources/PlannerCore/Pricebook.swift:100-109
 
-  - id: term.evidence.receipt
+  - id: term.apple.claim_inspection_receipt
     label: source inspection receipt
     alt_labels: [SourceInspectionReceipt]
     definition: >-
@@ -878,6 +883,8 @@ terms:
       reference and retrieval method.
     upper: upper.Evidence
     cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:44-65
+    not_to_confuse_with:
+      - term.evidence.receipt
 
   - id: term.evidence.retained_identity
     label: retained evidence identity
@@ -901,7 +908,8 @@ terms:
     label: evidence source
     alt_labels: [sourceReference, source_uri]
     definition: >-
-      Cited source artifact or locator that supports a public claim or reported price.
+      A cited artifact or locator supporting a claim. Source references may be stored as URLs or
+      structured records; the locator alone does not establish verification or rights.
     upper: upper.Evidence
     cite: Packages/PlannerCore/Sources/PlannerCore/EvidencePresentation.swift:44-49
     not_to_confuse_with:
@@ -936,7 +944,7 @@ terms:
     label: device VRAM
     alt_labels: [vram_gb]
     definition: >-
-      Dedicated memory capacity of one listed accelerator device.
+      Dedicated memory on one accelerator device.
     unit: GB (10^9 bytes)
     upper: upper.Measurement
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:490-493
@@ -963,8 +971,8 @@ terms:
     label: estimated required VRAM
     alt_labels: [inference.estimated_required_vram_gb]
     definition: >-
-      Estimated accelerator memory needed to serve an artifact under the record's assumptions,
-      including weights, KV cache and engine overhead.
+      Estimated accelerator memory to serve an artifact: weights plus KV cache plus engine
+      overhead, under stated settings.
     unit: GB
     upper: upper.Measurement
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/resource-estimate.schema.json:27-47
@@ -977,7 +985,7 @@ terms:
     label: system RAM
     alt_labels: [ram_gb]
     definition: >-
-      Host main-memory capacity recorded for a compute profile.
+      Host main memory not on an accelerator.
     unit: GB
     upper: upper.Measurement
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:574-577
@@ -989,8 +997,8 @@ terms:
     label: total selected VRAM
     alt_labels: [compute.total_selected_vram_gb]
     definition: >-
-      Sum of the VRAM capacities of selected accelerators. The total can be used as one pool
-      only under compatible parallelism.
+      Sum of device VRAM across all accelerators in a selection. Usable as one pool only with
+      tensor/pipeline parallelism.
     unit: GB
     upper: upper.Measurement
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/ruleset.schema.json:140-150
@@ -1021,8 +1029,8 @@ terms:
     label: model artifact
     alt_labels: [downloadable model weights]
     definition: >-
-      A downloadable file set for a model release in a concrete weights format and precision.
-      The catalog records model access and supported formats.
+      A concrete downloadable file set of a release in one format and precision (e.g. Qwen3-32B
+      Q4_K_M GGUF). Size and VRAM need are properties of the artifact, not the release.
     upper: upper.Artifact
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:337-371
 
@@ -1038,16 +1046,18 @@ terms:
     label: model format
     alt_labels: [model_formats]
     definition: >-
-      Weights serialization such as safetensors, GGUF or ONNX. The frozen v1 model_formats
-      field also accepts API-only and other as transport values.
+      The serialization of an artifact's weights, from a closed list (e.g. gguf, safetensors, mlx,
+      onnx).
     upper: upper.Classification
+    # The Apple wire values api_only and other classify entries; they are not additional weight serialization formats.
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:357-372
 
   - id: term.model.max_output_tokens
     label: max output tokens
     alt_labels: [max_output_tokens]
     definition: >-
-      Published maximum tokens generated by a model release in one response.
+      The largest number of tokens a model release will generate in one response, as published by
+      the provider.
     unit: tokens
     upper: upper.Measurement
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:324-327
@@ -1056,8 +1066,8 @@ terms:
     label: model release
     alt_labels: [model]
     definition: >-
-      Published AI model described by a frozen-v1 model catalog entry with a provider reference
-      and release-level capabilities such as context window and output limit.
+      One specific published model within a family, with fixed parameter count and context window
+      (e.g. Qwen3-32B). Capabilities such as context window belong here.
     upper: upper.Artifact
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:272-327
     not_to_confuse_with:
@@ -1068,9 +1078,10 @@ terms:
     label: weight precision
     alt_labels: [supported_precisions]
     definition: >-
-      Numeric representation of model weights. Frozen v1 lists supported precision categories
-      such as bf16, int8 and int4. The category int4 can cover several concrete schemes.
+      The numeric type used to store weights, named by scheme (e.g. fp16, bf16, int8, q4_k_m).
+      '4-bit' alone is ambiguous and must resolve to a named scheme.
     upper: upper.Classification
+    # Apple int4 is a precision bucket; a concrete quantization scheme such as q4_k_m is more specific.
     cite: Packages/PlannerTransfer/Sources/PlannerTransfer/Resources/catalog-item.schema.json:373-388
 
   - id: term.price.billing_class
@@ -1088,7 +1099,7 @@ terms:
     definition: >-
       Closed billing basis shared by rates and cost records, such as per million input tokens,
       per GPU hour or a one-time charge.
-    upper: upper.Offering
+    upper: upper.Measurement
     cite: Packages/PlannerCore/Sources/PlannerCore/Pricebook.swift:3-9
 
   - id: term.price.money
@@ -1393,6 +1404,7 @@ agents_md:
   references_kb_ssot: false
   inoculation_adopted: false
 
+# Draft cross-repository terminology proposal: https://github.com/Pick-Your-AI/Knowledge-Base/issues/62
 notes: >-
   Index and glossary sources are pinned to Apple main
   67d8e0cf2cfc235f67dacc31ce18b446a5610ebf. Apple leads still need to
