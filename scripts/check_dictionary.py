@@ -244,9 +244,13 @@ def report_ambiguous(concepts):
     if not path.exists():
         return
     try:
-        listed = {k.lower() for k in (json.loads(path.read_text(encoding="utf-8")).get("labels") or {})}
-    except (json.JSONDecodeError, AttributeError) as e:
-        err(f"{AMBIGUOUS}: invalid: {e}")
+        registry = json.loads(path.read_text(encoding="utf-8"))
+        labels = registry.get("labels") if isinstance(registry, dict) else None
+        if not isinstance(labels, dict):
+            raise ValueError("labels must be a mapping")
+        listed = {k.strip().lower() for k in labels}
+    except (json.JSONDecodeError, ValueError) as e:
+        notes.append(f"{AMBIGUOUS}: report unavailable: {e}")
         return
     hits = []
     for cid, c in concepts.items():
@@ -263,7 +267,12 @@ def report_ambiguous(concepts):
         for t in v.get("terms") or []:
             if not isinstance(t, dict):
                 continue
-            for lab in [t.get("label", "")] + list(t.get("alt_labels") or []):
+            alt = t.get("alt_labels") or []
+            if isinstance(alt, str):
+                alt = [alt]
+            elif not isinstance(alt, list):
+                alt = []
+            for lab in [t.get("label", "")] + alt:
                 if isinstance(lab, str) and lab.strip().lower() in listed:
                     hits.append(f"  {lab.strip().lower()!r}: vocab/{p.name} {t.get('id')}")
     notes.append(f"ambiguous common words used as a bare label ({AMBIGUOUS}; report only): {len(hits)}")
@@ -284,7 +293,7 @@ def main():
         check_freeze(a.base, UPPER, up)
         check_freeze(a.base, TERMS, te)
     report({**up, **te})
-    report_ambiguous({**up, **te})
+    report_ambiguous(te)
     frozen = sum(1 for c in {**up, **te}.values() if c.get("status") == "frozen")
     print(f"upper: {len(up)}  terms: {len(te)}  frozen: {frozen}  vocab files: {len(files)}")
     for n in notes:

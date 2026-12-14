@@ -138,25 +138,74 @@ class DictionaryLifecycleTests(unittest.TestCase):
 
 
 class AmbiguousLabelReportTests(unittest.TestCase):
-    """The ambiguous-label check reports bare common-word labels and never fails the gate."""
+    """Exercise the report using only synthetic vocabulary and registry entries."""
 
-    def test_bare_ambiguous_label_is_reported_not_failed(self) -> None:
-        with tempfile.TemporaryDirectory(prefix='ambiguous-labels-') as name:
-            root = Path(name)
-            for directory in ('dictionary', 'scripts', 'vocab'):
-                (root / directory).mkdir()
-            shutil.copy2(ROOT / 'scripts/check_dictionary.py', root / 'scripts/check_dictionary.py')
-            (root / 'dictionary/upper.json').write_text(json.dumps({'concepts': [
-                {'id': 'upper.Role', 'pref_label': 'Role', 'definition': 'A synthetic role class.', 'status': 'draft'}]}))
-            (root / 'dictionary/terms.json').write_text(json.dumps({'concepts': [
-                {'id': 'term.synthetic.scoped', 'pref_label': 'Provider', 'alt_labels': ['scoped provider'],
-                 'definition': 'A synthetic scoped meaning.', 'status': 'draft'},
-                {'id': 'term.synthetic.compound', 'pref_label': 'funding provider',
-                 'definition': 'A synthetic compound label.', 'status': 'draft'}]}))
-            (root / 'dictionary/ambiguous_labels.json').write_text(json.dumps({'labels': {'provider': {}}}))
-            result = subprocess.run([sys.executable, str(root / 'scripts/check_dictionary.py')],
-                                    capture_output=True, text=True)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertIn("report only): 1", result.stdout)
-            self.assertIn("'provider': dictionary/terms.json term.synthetic.scoped", result.stdout)
-            self.assertNotIn('term.synthetic.compound', result.stdout.split('report only')[1])
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='ambiguous-labels-')
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        for directory in ('dictionary', 'scripts', 'vocab'):
+            (self.root / directory).mkdir()
+        shutil.copy2(ROOT / 'scripts/check_dictionary.py', self.root / 'scripts/check_dictionary.py')
+        self.write_json('upper.json', {'concepts': [
+            {'id': 'upper.Role', 'pref_label': 'Widget', 'definition': 'Synthetic class.', 'status': 'draft'}]})
+        self.write_json('terms.json', {'concepts': [
+            {'id': 'term.synthetic.one', 'pref_label': ' Widget ', 'alt_labels': ['scoped widget'],
+             'definition': 'Synthetic meaning.', 'status': 'draft'},
+            {'id': 'term.synthetic.two', 'pref_label': 'scoped widget', 'alt_labels': ['WIDGET'],
+             'definition': 'Another meaning.', 'status': 'draft'}]})
+        self.write_json('ambiguous_labels.json', {'labels': {' widget ': {}}})
+        (self.root / 'vocab/synthetic.yaml').write_text("""repo: synthetic
+lead: '@synthetic'
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/synthetic/issues/1
+  glossary: https://github.com/Pick-Your-AI/synthetic/issues/2
+  codeowners: https://github.com/Pick-Your-AI/synthetic/issues/3
+  dictionary: https://github.com/Pick-Your-AI/synthetic/issues/4
+  llms: https://github.com/Pick-Your-AI/synthetic/issues/5
+terms:
+  - id: term.synthetic.three
+    upper: upper.Role
+    label: scoped widget
+    alt_labels: [Widget]
+    definition: Synthetic meaning.
+    cite: synthetic
+  - id: term.synthetic.four
+    upper: upper.Role
+    label: WIDGET
+    alt_labels: widget
+    definition: Synthetic meaning.
+    cite: synthetic
+""")
+
+    def write_json(self, name, content):
+        (self.root / 'dictionary' / name).write_text(json.dumps(content))
+
+    def run_gate(self):
+        return subprocess.run([sys.executable, str(self.root / 'scripts/check_dictionary.py')],
+                              capture_output=True, text=True, timeout=30)
+
+    def test_reports_terms_and_vocab_without_failing(self):
+        result = self.run_gate()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = result.stdout.split('report only): ')[1]
+        self.assertTrue(report.startswith('5\n'), report)
+        for cid in ('one', 'two'):
+            self.assertIn(f"'widget': dictionary/terms.json term.synthetic.{cid}", report)
+        for cid in ('three', 'four'):
+            self.assertIn(f"'widget': vocab/synthetic.yaml term.synthetic.{cid}", report)
+        self.assertNotIn('upper.Role', report)
+        self.assertNotIn('scoped widget', report)
+
+    def test_invalid_registry_does_not_change_gate_exit_code(self):
+        for registry in ({'labels': 'widget'}, {'labels': 123}, []):
+            with self.subTest(registry=registry):
+                self.write_json('ambiguous_labels.json', registry)
+                result = self.run_gate()
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn('report unavailable', result.stdout)
+        self.write_json('terms.json', {'concepts': [{'id': 'bad'}]})
+        result = self.run_gate()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn('ERROR', result.stdout)
