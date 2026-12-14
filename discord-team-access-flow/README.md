@@ -4,6 +4,10 @@ Download: [PDF](Pick-Your-AI-Discord-Team-Access-Flow.pdf) · [Word](Pick-Your-A
 
 How to join Pick Your AI, get onto a team, take on more, and step back, all through our Discord bot.
 
+## Illustrated walkthrough
+
+The [detailed walkthrough](team-access-flow.html) covers joining the organization, requesting repository access through a team, following multiple channels, and how approvals work. Open the HTML file on GitHub, choose **Download raw file**, then open the downloaded page in your browser.
+
 ## The whole journey
 
 Anyone in the organization can follow a team's channel right away. Contributing takes two approvals: an owner lets you into our GitHub organization, then the team votes you in. Every approval or decline needs a written reason.
