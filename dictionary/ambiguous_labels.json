@@ -37,8 +37,9 @@
     },
     "gemini": {
       "meanings": [
-        "Gemini app (L1)",
-        "Gemini API (L7)",
+        "Gemini app / Gemini Enterprise (L1)",
+        "Gemini Enterprise Agent Runtime (L6)",
+        "Gemini API / Vertex AI (L7)",
         "Gemini models (L9)"
       ],
       "source": "pick-your-ai-research#581"
@@ -61,7 +62,7 @@
       "meanings": [
         "GitHub Copilot (L1)",
         "Microsoft Copilot (L1)",
-        "Copilot Studio (L6)"
+        "Copilot Studio (L1; L6 test unresolved)"
       ],
       "source": "pick-your-ai-research#581"
     }

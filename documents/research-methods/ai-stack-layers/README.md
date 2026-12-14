@@ -33,11 +33,11 @@ These are not the contract **tiers** (T0–T6). Tiers are the decision steps a b
 2. **Compare only within a layer.** MCP (L4), LangGraph (L3) and Bedrock (L7) stack on each other; they are not alternatives.
 3. **A vendor is a group of products**, never a row in a comparison. "Anthropic" appears on six layers.
 4. **L6 is a tested label** (pick-your-ai-cloud-agents#19): agent-specific execution service, plus a deploy/invoke/operate lifecycle, plus at least one agent-ops facility beyond inference. Missing evidence gives "unresolved", not "failed".
-5. **Names repeat across layers.** "Claude", "Gemini", "Triton", "Bedrock" and "Copilot" each name products on two to five layers. Titles must say which one is meant (see the ambiguous-label entries below).
+5. **Names repeat across layers.** "Claude", "Gemini", "Triton", "Bedrock" and "Copilot" each name products on two to five layers. Titles must say which one is meant (see the ambiguous-label entries below). Boundary cases keep the snapshot's verdict: [Copilot Studio](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/6b618a3c529741e00625dd5e54aaf7208194349d/research/ai-stack/products/copilot-studio.md) is L1 with its L6 test unresolved (lifecycle API not read), and Gemini has an L6 product, [Gemini Enterprise Agent Runtime](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/6b618a3c529741e00625dd5e54aaf7208194349d/research/ai-stack/products/gemini-enterprise-agent-runtime.md), besides the L1 Gemini Enterprise workspace.
 
 ## Mapping: contract tiers (T0–T6) → stack layers (L0–L16)
 
-Mapped through each component kind in `contracts/v1/schemas/component-registry.json`:
+Mapped through each component kind in `contracts/v1/schemas/component-registry.json`. **Every cell is a proposal for the leads to accept or change; none is decided.**
 
 | tier | component kind → primary stack layer |
 |---|---|
