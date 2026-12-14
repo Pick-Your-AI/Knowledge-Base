@@ -610,7 +610,7 @@ flowchart TD
       <tr><td data-l="#">1</td><td data-l="When">Joins the Discord</td><td data-l="DM">Welcome, with step 1 only: <code>/join-org</code> (existing linked members start at step 2)</td><td data-l="Button">—</td></tr>
       <tr><td data-l="#">2</td><td data-l="When">Org invite unaccepted for 2 days</td><td data-l="DM">"Your GitHub invite is waiting. It expires in 5 days."</td><td data-l="Button">Open invite</td></tr>
       <tr><td data-l="#">3</td><td data-l="When"><b>Joins the org</b></td><td data-l="DM">"You're in! Step 2: Follow or Ask to join in #opt-in-channels."</td><td data-l="Button">—</td></tr>
-      <tr><td data-l="#">4</td><td data-l="When">In the org 3 days, following nothing</td><td data-l="DM">"Pick a team to follow in #opt-in-channels. 🔥 Android and iOS need people."</td><td data-l="Button">—</td></tr>
+      <tr><td data-l="#">4</td><td data-l="When">In the org 3 days, following nothing</td><td data-l="DM">"Pick a team to follow in #opt-in-channels. 🔥 Android and Apple/iOS need people."</td><td data-l="Button">—</td></tr>
       <tr><td data-l="#">5</td><td data-l="When">Following a team 7 days, not contributing</td><td data-l="DM">"Enjoying #android? Ready to help out?"</td><td data-l="Button">🙋 Ask to join</td></tr>
       <tr><td data-l="#">10</td><td data-l="When"><b>Asks to join a team</b></td><td data-l="DM">"Step 3: your request is in. Android's leads and maintainers will vote, and you'll get a DM with the result."</td><td data-l="Button">—</td></tr>
       <tr><td data-l="#">6</td><td data-l="When"><b>Approved onto a team</b></td><td data-l="DM">"Welcome to Android! Your lead is @x and your maintainers are @y and @z. Start with a good first issue, and say hi in #android." Plus: "Need a <b>@pickyour.ai</b> address for project work? Ask with <code>/mail-request</code>, and tell us why."</td><td data-l="Button">Good first issues</td></tr>
@@ -1309,9 +1309,9 @@ stateDiagram-v2
   });
   const rows=[3,4,5,6].map(n=>{const yes=Math.floor(n/2)+1,no=n-Math.floor(n/2);return `<tr><td class="n">${n}</td><td class="n">${yes}</td><td class="n">${no}</td></tr>`});
   document.getElementById('votes').innerHTML=rows.join('');
-  const teams=[['🔥','#android',0,3],['⚠️','#ios ⭐',1,1],['⚠️','#cross-platform',2,4],['✅','#mobile-design',3,2]];
+  const teams=[['🔥','#android',0,3],['⚠️','#apple-ios ⭐',1,1],['⚠️','#cross-platform',2,4],['✅','#mobile-design',3,2]];
   // Example pickers: open, choose, see the private reply, and the picker returns to its placeholder.
-  const pickTeams=[['🔥','#android','Android','Highly wanted',0,3],['⚠️','#ios','iOS','Needs people',1,1],['⚠️','#cross-platform','Cross-Platform','Needs people',2,4],['✅','#mobile-design','Mobile Design','Staffed',3,2]];
+  const pickTeams=[['🔥','#android','Android','Highly wanted',0,3],['⚠️','#apple-ios','Apple/iOS','Needs people',1,1],['⚠️','#cross-platform','Cross-Platform','Needs people',2,4],['✅','#mobile-design','Mobile Design','Staffed',3,2]];
   const followed=new Set();
   const counts=(c,f)=>`${c} contributor${c===1?'':'s'} · ${f} following`;
   const esc=(s)=>s.replace(/[&<>"]/g,(ch)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
@@ -1320,7 +1320,7 @@ stateDiagram-v2
       ?(followed.delete(name),`You've unfollowed <b>${name}</b>. To follow it again, open <b>Follow a channel</b> and choose it.`)
       :(followed.add(name),`You're following <b>${name}</b>. To follow another channel, open <b>Follow a channel</b> again and choose it. Choosing <b>${name}</b> again unfollows it.`)})),
     join:pickTeams.map(([b,ch,name,word,c,f])=>({icon:b,label:ch,desc:`${word} · ${counts(c,f)}`,reply:()=>`Request sent to the <b>${name}</b> leads and maintainers. You'll get a DM once they decide.`})),
-    volunteer:[['⭐','Lead Maintainers - iOS ⭐','⭐ Lead wanted · 0 leads','Lead Maintainers - iOS'],['⭐','Maintainers - iOS ⭐','⭐ Maintainer wanted · 0 maintainers','Maintainers - iOS'],['','Lead Maintainers - Android','1 lead','Lead Maintainers - Android'],['🛠️','Maintainers - Mobile Design','2 maintainers','Maintainers - Mobile Design']]
+    volunteer:[['⭐','Lead Maintainers - Apple/iOS ⭐','⭐ Lead wanted · 0 leads','Lead Maintainers - Apple/iOS'],['⭐','Maintainers - Apple/iOS ⭐','⭐ Maintainer wanted · 0 maintainers','Maintainers - Apple/iOS'],['','Lead Maintainers - Android','1 lead','Lead Maintainers - Android'],['🛠️','Maintainers - Mobile Design','2 maintainers','Maintainers - Mobile Design']]
       .map(([icon,label,desc,name])=>({icon,label,desc,reply:()=>`In Discord this opens a form: <b>Why would you be a good fit?</b> (50–1,000 characters). After you send it: Volunteer request sent for <b>${name}</b>. You'll get a DM when a final decision is made.`})),
   };
   const pickReply=document.getElementById('pick-reply');
