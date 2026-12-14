@@ -36,6 +36,10 @@ Each guide is also available as PDF, Word and a web page.
 - [Outreach workflows](outreach-workflows/README.md): how we approach companies, reporters and funders (proposed).
 - [CES 2027 workflow](ces-2027-workflow/README.md): the dated plan for CES (proposed).
 
+## Agent prompts
+
+Reusable, version-controlled [agent prompt templates](prompts/README.md) for repository workflows, including [repository issue-to-merge orchestration](prompts/repository-issue-to-merge.md).
+
 ## Community assets
 
 - [Discord video backdrops](assets/discord-backdrop/README.md): Pick Your AI backgrounds for video calls, dark and light, with versions for mirrored video.
