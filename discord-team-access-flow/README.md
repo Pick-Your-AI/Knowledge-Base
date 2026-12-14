@@ -132,4 +132,4 @@ Leaving the organization turns the mailbox off.
 
 Votes, reasons and requests stay in Discord and the bot's private storage, never in a public repository. See the [bot's privacy policy](https://pickyour.ai/legal#discord-bot-privacy).
 
-*Based on the bot's documentation as of December 10, 2026.*
+*Based on the bot's documentation as of December 14, 2026, the same date as the illustrated walkthrough.*
