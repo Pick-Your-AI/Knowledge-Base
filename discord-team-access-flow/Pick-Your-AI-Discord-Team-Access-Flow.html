@@ -487,14 +487,14 @@ main a{overflow-wrap:anywhere}.fig{border:0;margin:18px 0 22px}.shot{margin:10px
 </ol>
 <p>Your Discord roles arrive by themselves after that. Already in the organization? The same command links your accounts. If you're declined, you can ask again after 24 hours.</p>
 </section><section id="joining-a-team"><h2>Joining a team</h2>
-<p>In <code>#opt-in-channels</code>, choose <strong>Ask to join a team</strong>. That team's leads and maintainers vote.</p>
+<p>In <code>#opt-in-channels</code>, choose <strong>Ask to join a team</strong>. The new contributor voting rule takes effect when the bridge quorum update is deployed. Three distinct eligible reviewers must vote at the same level.</p>
 <ul>
-<li><strong>Approved:</strong> once more than half say yes.</li>
-<li><strong>Declined:</strong> once a majority is no longer possible.</li>
-<li><strong>No decision in three days:</strong> the request goes to the owners.</li>
-<li><strong>No leads or maintainers:</strong> the area's leads vote. If there are none, the owners decide.</li>
+<li><strong>Approved:</strong> after quorum, when more than half of the eligible roster votes yes.</li>
+<li><strong>Declined:</strong> after quorum, when a yes majority is no longer possible.</li>
+<li><strong>No decision in three days:</strong> the next level starts a fresh ballot.</li>
+<li><strong>Fewer than three eligible reviewers:</strong> skip that level and follow its reporting line. Earlier votes stay in the history.</li>
 </ul>
-<p>Owners can settle a request at any time, and they're alerted to every decline. You get a DM with the result and the reasons, but not who voted which way.</p>
+<p>Owners vote only at the final level. With fewer than three owner votes, the request stays open. You get a DM with the result and the reasons, but not who voted which way.</p>
 </section><section id="volunteering-to-maintain-or-lead"><h2>Volunteering to maintain or lead</h2>
 <p>Choose <strong>Volunteer to maintain or lead</strong> and say why you'd be a good fit. Your request moves up one level at a time, with the owners last. For example:</p>
 <div class="tbl"><table>

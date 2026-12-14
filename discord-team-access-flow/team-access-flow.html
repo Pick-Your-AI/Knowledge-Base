@@ -536,13 +536,12 @@ flowchart TD
   CH -- "approved by owner" --> LG["Bridge adds them to the maintainer or lead team&lt;br/&gt;and the team itself if needed"]
   CH -- "any level declines" --> DM2
   R --> V["Vote card in #35;x-leads&lt;br/&gt;leads + maintainers vote, each with a reason"]
-  V -- "more than 50% yes&lt;br/&gt;or an owner approves" --> ADD["Bridge adds them&lt;br/&gt;to the GitHub team"]
+  V -- "quorum and more than 50% yes" --> ADD["Bridge adds them&lt;br/&gt;to the GitHub team"]
   ADD --> ROLE["Next sync: team role,&lt;br/&gt;counted as a contributor"]
-  V -- "majority impossible&lt;br/&gt;or an owner declines" --> DM2["DM: declined"]
-  V -. "3 days, no decision" .-> OD["Escalated to #35;owners-desk"]
+  V -- "quorum and yes majority impossible" --> DM2["DM: declined"]
+  V -. "3 days, no decision" .-> OD["Next hierarchy level starts fresh"]
   V -. "any decline vote" .-> AL["Owners alerted&lt;br/&gt;with the reason"]
-  OD --> ADD
-  OD --> DM2
+  OD --> V
   classDef human fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#451a03
   classDef bridge fill:#ccfbf1,stroke:#0f766e,stroke-width:2px,color:#042f2e
   classDef stop fill:#ffe4e6,stroke:#e11d48,color:#4c0519
@@ -690,7 +689,7 @@ flowchart TD
       <thead><tr><th></th><th>👀 Follow</th><th>🙋 Contribute</th></tr></thead>
       <tbody>
         <tr><td data-l="">Picker</td><td data-l="Follow">Follow a channel</td><td data-l="Contribute">Ask to join a team</td></tr>
-        <tr><td data-l="">Approval</td><td data-l="Follow"><span class="tag y">None</span></td><td data-l="Contribute"><span class="tag am">Leads + maintainers majority</span></td></tr>
+        <tr><td data-l="">Approval</td><td data-l="Follow"><span class="tag y">None</span></td><td data-l="Contribute"><span class="tag am">Three voters and a yes majority</span></td></tr>
         <tr><td data-l="">Discord role</td><td data-l="Follow">Following · Android</td><td data-l="Contribute">Android (team role)</td></tr>
         <tr><td data-l="">GitHub</td><td data-l="Follow">Never touched</td><td data-l="Contribute">On the GitHub team</td></tr>
         <tr><td data-l="">Counted as</td><td data-l="Follow">following</td><td data-l="Contribute">contributors (staffing)</td></tr>
@@ -755,32 +754,29 @@ sequenceDiagram
 
 <section class="band" id="team"><div class="wrap two">
   <div>
-    <h2>Stage 2: the team's leads and maintainers vote, and the majority decides</h2>
-    <p>A contribute request posts a vote card in the leads channel for that team's section (for example <code>#android-leads</code>) and pings the team's leads and maintainers. Each eligible voter has one vote and can change it while voting is open. If the voter list shrinks and the remaining votes decide the outcome, the hourly check finishes the request. A copy goes to <code>#owners-desk</code>, where any owner can approve or decline at any time and overrule the vote.</p>
+    <h2>Stage 2: three voters at the same level</h2>
+    <p>The contributor voting rule in <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/70">bridge PR #70</a> takes effect when deployed. Three distinct eligible reviewers must vote at the active level. Changing a vote still counts as one voter.</p>
     <ul class="rules">
-      <li><b>Approved</b> once yes votes are more than half of the voters (the team's leads and maintainers together).</li>
-      <li><b>Declined</b> as soon as a majority is no longer possible.</li>
-      <li>Org owners' seats on lead teams are placeholders, so they don't count as voters; they act through the owner buttons instead.</li>
-      <li>Nobody votes on their own request.</li>
-      <li>Every vote and every owner decision needs a written reason (see below).</li>
-      <li>Each decline vote alerts the owners in <code>#owners-desk</code> right away, with who declined and why.</li>
-<li>If a module has no voting leads or maintainers, its area leads vote. With no eligible voters at either level, the request goes directly to the owners.</li>
+      <li>After quorum, approval requires more than half of the eligible roster to vote yes. A request is declined when a yes majority becomes impossible.</li>
+      <li>For Android, review goes from Android to Mobile Apps to organization owners. Each escalation starts a fresh ballot. Earlier votes remain in the history.</li>
+      <li>Skip levels with fewer than three eligible reviewers. An undecided lower level moves up after three days. At the owner level, the request stays open until there is quorum and a decision.</li>
+      <li>The requester cannot vote. Every ballot requires a written reason. Owners see the oversight copy while a lower level votes.</li>
     </ul>
     <div class="scroll">
       <table>
-        <thead><tr><th class="n">Voters</th><th class="n">Yes to approve</th><th class="n">No that declines</th></tr></thead>
+        <thead><tr><th class="n">Voters</th><th class="n">Yes votes to approve after quorum</th><th class="n">No votes to decline after quorum</th></tr></thead>
         <tbody id="votes"></tbody>
       </table>
     </div>
   </div>
   <div>
     <figure>
-      <div class="card" role="img" aria-label="Example vote card: one of two lead votes in, two yes votes needed">
+      <div class="card" role="img" aria-label="Example vote card with one ballot and a quorum of three">
         <div class="who"><div class="av">P</div><div><span class="name">Pick Your AI Sync</span><span class="bot">APP</span></div></div>
         🙋 <span class="mention">@Jane Doe</span> (GitHub <code>janedoe</code>) asks to contribute to <b>Android</b> (#android).<br>
-        Voters: <span class="mention">@lead-one</span> <span class="mention">@maintainer-one</span>
+        Review level: Android · quorum 3
         <div class="meter"><b></b></div>
-        <div class="small">1 of 2 voted · 1 yes · needs 2 yes · open 5 hours · escalates to owners in 2 days 19 hours</div>
+        <div class="small">1 of 3 voted · 1 yes · needs 2 yes and 3 total voters</div>
         <div class="small" style="margin-top:8px;color:#dbdee1">✅ <span class="mention">@lead-one</span>: "Already reviewing their Android PRs; ready for the team."</div>
         <div class="btns"><button class="btn g" type="button">Approve</button><button class="btn r" type="button">Decline</button></div>
       </div>
@@ -796,15 +792,15 @@ sequenceDiagram
   participant G as GitHub
   U->>D: Request to contribute (Android)
   D->>L: Vote card in #35;android-leads (pings them)
-  D->>O: Copy in #35;owners-desk (overrule buttons)
+  D->>O: Oversight copy in #35;owners-desk
   L->>D: Vote + reason (form), tally updates live
   opt Someone votes Decline
     D->>O: Alert in #35;owners-desk with the reason
   end
-  alt More than half say yes, or an owner approves
+  alt Quorum reached and more than half say yes
     D->>G: Add to the Android team
     D-->>U: DM: you're on the team
-  else Majority impossible, or an owner declines
+  else Quorum reached and yes majority impossible
     D->>O: Decline posted with all reasons
     D-->>U: DM: declined, with the reasons
   end
@@ -928,7 +924,7 @@ flowchart TD
 <p>Linked members who contribute to, maintain or lead a team can ask for a mailbox. The team normally votes first, then one owner signs off. The bridge creates the mailbox on sync under the approved name.</p>
     <ul class="rules">
 <li>Run <code>/mail-request mailbox:jane team:&lt;your team&gt;</code>. Choose one of your own teams, then enter a reason of 20–500 characters in the form. Followers must first join a GitHub team through <b>Ask to join</b>.</li>
-      <li><b>Step 1, team vote:</b> a vote card goes to that team's leads channel. Its leads and maintainers vote by majority, each with a reason, exactly like a contribute request. The request ends when a yes majority is no longer possible.</li>
+      <li><b>Step 1, team vote:</b> a vote card goes to that team's leads channel. Its leads and maintainers vote by majority, each with a reason. The request ends when a yes majority is no longer possible.</li>
       <li><b>Step 2, owner:</b> once the team approves, the card moves to <code>#owners-desk</code>, where any owner approves or declines with a reason. Owners can also decline at step 1.</li>
       <li>A team with no leads or maintainers goes straight to step 2.</li>
 <li><b>Approved</b> requests go to sync for provisioning. The bridge DMs a temporary password to change at first sign-in.</li>
@@ -1215,13 +1211,10 @@ flowchart TD
 <pre class="mermaid">
 stateDiagram-v2
   [*] --> Voting: request sent
-  Voting --> Approved: yes votes over half
-  Voting --> Declined: majority impossible
+  Voting --> Approved: quorum and yes votes over half
+  Voting --> Declined: quorum and yes majority impossible
   Voting --> Escalated: 3 days, no decision
-  Voting --> Approved: owner approves
-  Voting --> Declined: owner declines
-  Escalated --> Approved: owner approves
-  Escalated --> Declined: owner declines
+  Escalated --> Voting: next level starts fresh
   Approved --> OnTeam: bridge adds to GitHub team
   Approved --> NeedsHand: GitHub refuses the add
   NeedsHand --> OnTeam: owner adds by hand
@@ -1231,7 +1224,7 @@ stateDiagram-v2
   </figure>
   <div>
 <h2>Undecided team requests escalate after three days</h2>
-    <p>Undecided requests don't sit forever. At the hourly check after three days without a majority, the copy in <code>#owners-desk</code> is marked <b>Escalated</b> and Organization Owners are pinged. Owners can decide earlier or later. Escalation leaves the request open for a decision.</p>
+    <p>At the hourly check, an undecided lower level moves up after three days. The next level starts at zero. At the final owner level the ballot stays open until it reaches quorum and a decision.</p>
     <p>If GitHub refuses the add (for example, the person left the org in the meantime), the cards say so, nobody is told they're on the team, and an owner can finish it by hand from a link on the card.</p>
 <p>A member can replace an open team request or reapply after a decline once every 24 hours. An approval still being processed blocks duplicates. Requests for different teams can proceed independently.</p>
   </div>
@@ -1242,7 +1235,7 @@ stateDiagram-v2
     <h2>What stays protected</h2>
     <ul class="rules">
       <li>Org invitations and team additions require approval. Votes and owner decisions require an organization snapshot no more than 48 hours old with an owner list.</li>
-      <li>The team’s eligible leads and maintainers vote. Area leads can vote for a module with no voters of its own. Only owners can overrule. Others pressing the buttons get a private "not allowed" reply.</li>
+      <li>The team’s eligible leads and maintainers vote. Area reviewers vote when the request reaches their level. Each level requires its own quorum. Others pressing the buttons get a private "not allowed" reply.</li>
       <li>Follow grants only an unmanaged Discord role listed for that team in the organization snapshot and carrying zero server permissions. Channel permissions give followers access.</li>
       <li>Cards ping people only where they decide: leads in their channel, owners in #owners-desk.</li>
       <li>Requests and votes are kept in the bridge's private storage on Cloudflare, not in Git or Actions logs.</li>
@@ -1262,7 +1255,7 @@ stateDiagram-v2
         <tr><td data-l="Event">Team request sent</td><td data-l="Requester">Private reply</td><td data-l="Leads">Card + ping</td><td data-l="Owners">Copy card</td></tr>
         <tr><td data-l="Event">Approve vote</td><td data-l="Requester">—</td><td data-l="Leads">Tally + reason</td><td data-l="Owners">Tally + reason</td></tr>
         <tr><td data-l="Event">Decline vote</td><td data-l="Requester">—</td><td data-l="Leads">Tally + reason</td><td data-l="Owners">Alert with reason</td></tr>
-        <tr><td data-l="Event">3 days, undecided</td><td data-l="Requester">—</td><td data-l="Leads">Card marked escalated</td><td data-l="Owners">Ping</td></tr>
+        <tr><td data-l="Event">3 days, undecided</td><td data-l="Requester">—</td><td data-l="Leads">Next review level notified</td><td data-l="Owners">Oversight copy or final ballot</td></tr>
         <tr><td data-l="Event">Approved / declined</td><td data-l="Requester">DM with reasons</td><td data-l="Leads">Card closed</td><td data-l="Owners">Card closed</td></tr>
       </tbody>
     </table></div>
@@ -1302,7 +1295,7 @@ stateDiagram-v2
     heading.tabIndex = -1;
     heading.focus({preventScroll:true});
   });
-  const rows=[1,2,3,4,5,6].map(n=>{const yes=Math.floor(n/2)+1,no=n-Math.floor(n/2);return `<tr><td class="n">${n}</td><td class="n">${yes}</td><td class="n">${no}</td></tr>`});
+  const rows=[3,4,5,6].map(n=>{const yes=Math.floor(n/2)+1,no=n-Math.floor(n/2);return `<tr><td class="n">${n}</td><td class="n">${yes}</td><td class="n">${no}</td></tr>`});
   document.getElementById('votes').innerHTML=rows.join('');
   const teams=[['🔥','#android',0,3],['⚠️','#ios ⭐',1,1],['⚠️','#cross-platform',2,4],['✅','#mobile-design',3,2]];
   document.getElementById('board').innerHTML=teams.map(([b,n,c,f])=>`<div class="row"><span class="t">${b} ${n}</span><span class="bars">${'🟩'.repeat(c)}${'⬜'.repeat(f)}</span><span class="lbl">${c} contributor${c===1?'':'s'} · ${f} following</span></div>`).join('');

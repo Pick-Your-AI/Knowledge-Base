@@ -53,14 +53,14 @@ Your Discord roles arrive by themselves after that. Already in the organization?
 
 ## Joining a team
 
-In `#opt-in-channels`, choose **Ask to join a team**. That team's leads and maintainers vote.
+In `#opt-in-channels`, choose **Ask to join a team**. The new contributor voting rule takes effect when the bridge quorum update is deployed. Three distinct eligible reviewers must vote at the same level.
 
-- **Approved:** once more than half say yes.
-- **Declined:** once a majority is no longer possible.
-- **No decision in three days:** the request goes to the owners.
-- **No leads or maintainers:** the area's leads vote. If there are none, the owners decide.
+- **Approved:** after quorum, when more than half of the eligible roster votes yes.
+- **Declined:** after quorum, when a yes majority is no longer possible.
+- **No decision in three days:** the next level starts a fresh ballot.
+- **Fewer than three eligible reviewers:** skip that level and follow its reporting line. Earlier votes stay in the history.
 
-Owners can settle a request at any time, and they're alerted to every decline. You get a DM with the result and the reasons, but not who voted which way.
+Owners vote only at the final level. With fewer than three owner votes, the request stays open. You get a DM with the result and the reasons, but not who voted which way.
 
 ## Volunteering to maintain or lead
 
