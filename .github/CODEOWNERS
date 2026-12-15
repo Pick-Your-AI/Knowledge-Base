@@ -9,10 +9,13 @@
 /vocab/cert.complete.tech.yaml                           @CompleteDotTech @Pick-Your-AI/review-leads
 /vocab/internal-discussion.yaml                          @Pick-Your-AI/organization-maintainers @Pick-Your-AI/review-leads
 /vocab/Knowledge-Base.yaml                               @Pick-Your-AI/review-leads
+# Renamed repositories keep their original hand-back path; the organization's repository
+# lifecycle register maps each path to the immutable repository ID.
 /vocab/meeting-transcriptions-pipeline.yaml              @Pick-Your-AI/lead-maintainers-meeting-transcriptions-pipeline @Pick-Your-AI/review-leads
 /vocab/pick-your-ai-android.yaml                         @Pick-Your-AI/lead-maintainers-android @Pick-Your-AI/review-leads
 /vocab/pick-your-ai-apple.yaml                           @Pick-Your-AI/lead-maintainers-apple-ios @Pick-Your-AI/review-leads
 /vocab/pick-your-ai-applications.yaml                    @Pick-Your-AI/lead-maintainers-ai-applications @Pick-Your-AI/review-leads
+/vocab/pick-your-ai-brand-kit.yaml                       @zabyxc01 @3x3xX3N0N @Pick-Your-AI/lead-maintainers-marketing @Pick-Your-AI/review-leads
 /vocab/pick-your-ai-catalog-pipeline.yaml                @Pick-Your-AI/lead-maintainers-catalog-pipeline @Pick-Your-AI/review-leads
 /vocab/pick-your-ai-cloud-agents.yaml                    @Pick-Your-AI/lead-maintainers-cloud-agents @Pick-Your-AI/review-leads
 /vocab/pick-your-ai-data-quality.yaml                    @Pick-Your-AI/lead-maintainers-data-quality @Pick-Your-AI/review-leads
