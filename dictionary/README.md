@@ -33,6 +33,12 @@ Run locally: `pip install pyyaml && python3 scripts/check_dictionary.py --base o
 1. Each repo has hand-off issues linked from the matching epics here (#6 index, #7 glossary, #8 CODEOWNERS, #9 dictionary, #11 llms.txt + `AGENTS.md`, roadmap #10).
 2. Each repo lead publishes/confirms their repo's local **index**, **glossary**, and **roadmap**, fills `vocab/<repo>.yaml` from `vocab/_template.yaml`, and opens a PR.
 3. Merging it with `handback: ready` checks the ball back: the handback workflow ticks the repo on the tracker and epics.
+
+### Hand-back paths, renames and private repositories
+
+- Every `vocab/<file>.yaml` needs a line for that exact path in `.github/CODEOWNERS` that names its lead, and a checklist row with the same name on the tracker and epics. `dictionary-gate` fails a pull request whose hand-back path has no CODEOWNERS entry, so the file can't merge past its lead or miss its row silently.
+- **A renamed repository keeps its original hand-back path and row.** GitHub redirects the old name, but CODEOWNERS and the tracker match literal file names. The organization's [repository lifecycle register](https://github.com/Pick-Your-AI/.github/blob/main/docs/governance/REPOSITORY_LIFECYCLE.md) maps each path to the immutable repository ID and reports a missing owner entry or row.
+- **New repositories:** add the CODEOWNERS line and the tracker and epic rows in the same pull request as the first hand-back. Private repositories that are not already listed here don't hand back in this public repository. They use the private route recorded in the lifecycle register.
 4. Once all repos are back, the Roadmap epic (#10) converges the hand-backs into the consolidated `Knowledge-Base` Single Source of Truth and freezes dictionary v1.0; from then on `dictionary-gate` keeps frozen concepts immutable.
 5. Post-consolidation, every repository's `AGENTS.md` across the entire organization is updated to reference the consolidated `Knowledge-Base` Single Source of Truth (`agents_md.references_kb_ssot: true`).
 
