@@ -3,11 +3,14 @@
 
 Checks
   1. dictionary/upper.json and dictionary/terms.json: shape, unique IDs, references resolve.
-  2. vocab/<repo>.yaml hand-back files: shape, required issue links, attachments resolve.
+  2. vocab/<repo>.yaml hand-back files: shape, required issue links, attachments resolve, and a
+     CODEOWNERS entry for the exact path that names the file's lead (so a renamed or new hand-back
+     path cannot merge without its lead's review or miss its tracker row silently).
   3. Freeze (with --base <git ref>): a concept that is `frozen` on the base branch may not be removed or
      changed. The only allowed change is `frozen` -> `deprecated` with `deprecated_by` pointing at a live concept.
 
-Reports (never fails): concepts with no `broader`, and labels that map to more than one concept.
+Reports (never fails): concepts with no `broader`, labels that map to more than one concept, and bare
+labels that are listed ambiguous common words (dictionary/ambiguous_labels.json).
 
 Usage: python3 scripts/check_dictionary.py [--base origin/main]
 Exit 0 = pass, 1 = errors.
@@ -147,8 +150,22 @@ def check_freeze(ref, path, head):
             err(f"FREEZE {path} {cid}: frozen concept moved back to {h.get('status')}")
 
 
+def codeowners_paths():
+    """Map /vocab/<file>.yaml -> owners from .github/CODEOWNERS; None when there is no file."""
+    path = ROOT / ".github" / "CODEOWNERS"
+    if not path.exists():
+        return None
+    owners = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        parts = line.split("#", 1)[0].split()
+        if len(parts) >= 2 and parts[0].startswith("/vocab/"):
+            owners[parts[0][1:]] = parts[1:]
+    return owners
+
+
 def check_vocab(all_ids):
     files = sorted(p for p in (ROOT / "vocab").glob("*.yaml") if not p.name.startswith("_"))
+    owners = codeowners_paths()
     for p in files:
         where = f"vocab/{p.name}"
         try:
@@ -160,6 +177,13 @@ def check_vocab(all_ids):
             err(f"{where}: repo must equal the file name ({p.stem})")
         if not v.get("lead"):
             err(f"{where}: lead is required (@user or @Pick-Your-AI/team)")
+        elif owners is not None:
+            line = owners.get(where)
+            if line is None:
+                err(f"{where}: no CODEOWNERS entry for this path. Add `/{where}` with its lead to .github/CODEOWNERS "
+                    "and a checklist row to the tracker. A renamed repository keeps its original hand-back path.")
+            elif not any(owner in line for owner in re.findall(r"@[A-Za-z0-9-]+(?:/[A-Za-z0-9-]+)?", str(v["lead"]))):
+                notes.append(f"NOTE {where}: lead {v['lead']} is not named on its CODEOWNERS line; confirm the review route")
         if v.get("handback") not in HANDBACK:
             err(f"{where}: handback must be one of {sorted(HANDBACK)}")
         issues = v.get("issues") or {}
@@ -234,6 +258,50 @@ def report(concepts):
     notes.append(f"term.* concepts with no broader (not yet under an upper class): {len(unattached)}")
 
 
+AMBIGUOUS = "dictionary/ambiguous_labels.json"
+
+
+def report_ambiguous(concepts):
+    """Report (never fail) concepts whose bare pref/alt label is a listed ambiguous common word."""
+    path = ROOT / AMBIGUOUS
+    if not path.exists():
+        return
+    try:
+        registry = json.loads(path.read_text(encoding="utf-8"))
+        labels = registry.get("labels") if isinstance(registry, dict) else None
+        if not isinstance(labels, dict):
+            raise ValueError("labels must be a mapping")
+        listed = {k.strip().lower() for k in labels}
+    except (json.JSONDecodeError, ValueError) as e:
+        notes.append(f"{AMBIGUOUS}: report unavailable: {e}")
+        return
+    hits = []
+    for cid, c in concepts.items():
+        for lab in [c.get("pref_label", "")] + list(c.get("alt_labels") or []):
+            if isinstance(lab, str) and lab.strip().lower() in listed:
+                hits.append(f"  {lab.strip().lower()!r}: {TERMS} {cid}")
+    for p in sorted((ROOT / "vocab").glob("*.yaml")):
+        if p.name.startswith("_"):
+            continue
+        try:
+            v = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        except yaml.YAMLError:
+            continue  # check_vocab already reports invalid YAML
+        for t in v.get("terms") or []:
+            if not isinstance(t, dict):
+                continue
+            alt = t.get("alt_labels") or []
+            if isinstance(alt, str):
+                alt = [alt]
+            elif not isinstance(alt, list):
+                alt = []
+            for lab in [t.get("label", "")] + alt:
+                if isinstance(lab, str) and lab.strip().lower() in listed:
+                    hits.append(f"  {lab.strip().lower()!r}: vocab/{p.name} {t.get('id')}")
+    notes.append(f"ambiguous common words used as a bare label ({AMBIGUOUS}; report only): {len(hits)}")
+    notes.extend(sorted(hits))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", help="git ref of the target branch, enables the freeze check")
@@ -248,6 +316,7 @@ def main():
         check_freeze(a.base, UPPER, up)
         check_freeze(a.base, TERMS, te)
     report({**up, **te})
+    report_ambiguous(te)
     frozen = sum(1 for c in {**up, **te}.values() if c.get("status") == "frozen")
     print(f"upper: {len(up)}  terms: {len(te)}  frozen: {frozen}  vocab files: {len(files)}")
     for n in notes:
