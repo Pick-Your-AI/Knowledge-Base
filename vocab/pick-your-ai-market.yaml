@@ -57,7 +57,7 @@ index:
   - path: tests/test_index.py
     what: Offline verification that INDEX.md links resolve and tracked files are indexed or excluded with a reason.
   - path: research/ces-2027/competitor-shortlist.md
-    what: CES 2027 competitor shortlist on main.
+    what: CES 2027 eight-exhibitor shortlist with organizer locators, official online fallbacks, and public-source evidence grade boundaries.
 terms:
   - id: term.meta.index
     label: index
@@ -110,7 +110,7 @@ terms:
     label: evidence class
     definition: "Graded provenance category separating observed, documented, vendor claim, published claim, independent measurement, estimate, program description, participant report (reserved for #63), and unknown."
     upper: upper.Evidence
-    cite: research/ces-2027/public-observation.md:22
+    cite: research/ces-2027/public-observation.md:34
   - id: term.evidence.confidence
     label: evidence confidence
     definition: "Epistemic confidence assessment recorded alongside limitations; distinct from term.evidence.class."
@@ -121,7 +121,7 @@ terms:
     alt_labels: [not stated, not observable]
     definition: "Explicit state indicating insufficient evidence (unknown, not stated, not observable); never coerced to zero, free ($0), false, or capability support."
     upper: upper.Status
-    cite: research/ces-2027/public-observation.md:17
+    cite: research/ces-2027/public-observation.md:29
   - id: term.time.checked_at
     label: access date
     alt_labels: [date/time checked]
@@ -142,7 +142,7 @@ terms:
     label: observation row
     definition: "Structured nine-field record (candidate | task | surface/version | date | exact action | outcome | evidence class | public locator | limits), one row per product x task x surface."
     upper: upper.Evidence
-    cite: research/ces-2027/public-observation.md:22
+    cite: research/ces-2027/public-observation.md:34
   - id: term.market.stop_record
     label: stop record
     definition: "Structured seven-field CES discovery-route record (public URL | date/time checked | question | observation or documented claim | unit / version | exclusion | next owner)."
@@ -157,12 +157,12 @@ terms:
     label: fieldwork gate
     definition: "Pre-contact approval requirement routed to pick-your-ai-research#63 covering recruitment channel, consent text, access owner, storage, retention/deletion, and aggregate-release controls."
     upper: upper.Rule
-    cite: research/ces-2027/public-observation.md:34
+    cite: research/ces-2027/public-observation.md:46
   - id: term.market.hypothesis
     label: market hypothesis
     definition: "Unconfirmed proposition (H1-H3) paired with neutral prompts and explicit falsification conditions awaiting authorized research."
     upper: upper.Claim
-    cite: research/ces-2027/public-observation.md:28
+    cite: research/ces-2027/public-observation.md:40
   - id: term.market.quoted_figure
     label: quoted figure
     definition: "Market-observed number or percentage carrying explicit unit, period, currency, region, baseline, and exclusions; never promoted to a catalog price without an explicit baseline and Research ownership."
