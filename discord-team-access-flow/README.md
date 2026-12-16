@@ -64,7 +64,7 @@ In `#opt-in-channels`, choose **Ask to join a team**. The new contributor voting
 
 Owners vote only at the final level. With fewer than three owner votes, the request stays open. You get a DM with the result and the reasons, but not who voted which way.
 
-Some teams have sub-teams, named like **Android - UI/UX**. The sub-team steps take effect when the bridge's sub-team update ([#90](https://github.com/Pick-Your-AI/pick-your-ai-worker-discord-bridge/pull/90) and [#92](https://github.com/Pick-Your-AI/pick-your-ai-worker-discord-bridge/pull/92)) is deployed.
+Some teams have sub-teams, named like **Android - UI/UX**. The sub-team steps take effect when the bridge's sub-team update is deployed.
 
 - **Picking a team with sub-teams:** a second picker lets you ask for one of its sub-teams. It's optional: submit the team on its own to skip it.
 - **Already on the team:** pick it again in **Ask to join a team** to ask for one of its sub-teams that you aren't on yet.
@@ -156,4 +156,4 @@ Leaving the organization turns the mailbox off.
 
 Votes, reasons and requests stay in Discord and the bot's private storage, never in a public repository. See the [bot's privacy policy](https://pickyour.ai/legal#discord-bot-privacy).
 
-*Based on the bot's documentation as of December 14, 2026, the same date as the illustrated walkthrough. The sub-team sections follow bridge pull requests [#90](https://github.com/Pick-Your-AI/pick-your-ai-worker-discord-bridge/pull/90) and [#92](https://github.com/Pick-Your-AI/pick-your-ai-worker-discord-bridge/pull/92) as of December 16, 2026, before they were merged.*
+*Based on the bot's documentation as of December 14, 2026, the same date as the illustrated walkthrough. The sub-team sections describe the bridge's sub-team update as of December 16, 2026, before it was deployed.*
