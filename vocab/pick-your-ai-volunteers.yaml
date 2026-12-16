@@ -17,7 +17,7 @@ index:
   # Verified on pick-your-ai-volunteers main 24ae6aa15b9e12bedf833cf9fb373ea74768bab4 (2026-12-16).
   # Schemas: field names and enum values here are the repo's controlled vocabulary.
   - path: schemas/directory.v1.schema.json
-    what: "Directory v1 schema: teams, repositories, projects, roles, opportunities and routing_policies; opportunity enums status (recruiting, paused, filled), staffing_need (confirmed_vacancy … recruitment_paused), priority (high, normal, unconfirmed), beginner_suitability and mentoring/onboarding_capacity (confirmed, unavailable, unknown)."
+    what: "Directory v1 schema: teams, repositories, projects, roles, opportunities and routing_policies; opportunity enums status (recruiting, paused, filled), staffing_need (confirmed_vacancy … recruitment_paused), priority (high, normal, unconfirmed), beginner_suitability (yes, no, unknown) and mentoring/onboarding_capacity (confirmed, unavailable, unknown)."
   - path: schemas/application.v1.schema.json
     what: "Application v1 schema: public-safe application fields (interests, alternatives, desired_role, skills, public_work_examples, availability, mentoring_needs, public_consent) and referral_consent (ask_each_time, do_not_refer)."
   - path: schemas/authority.v2.schema.json
@@ -45,7 +45,7 @@ index:
   - path: scripts/validate.py
     what: "Validation of data against the schemas, authority policy checks (reviewer IDs, lead-name guard) and local link checks."
   - path: scripts/generate.py
-    what: "Builds the public export, docs/directory.md and Issue Form choice lists from canonical v1 data; --check rejects drift."
+    what: "Builds the public export, docs/directory.md, docs/opportunities.md and Issue Form choice lists from canonical v1 data; --check rejects drift."
   - path: scripts/project_sync.py
     what: "Operator-run sync of ledger state into the Project fields (Kind, Volunteer state, Staffing need); reads only this repo."
   # Public intake forms (labels a volunteer sees).
@@ -69,7 +69,7 @@ index:
   - path: docs/leadership.md
     what: "Separates team leadership, repository maintenance, Project administration and governance from volunteer reviewer authority; reviewer mandate contents."
   - path: docs/opportunities.md
-    what: "Opportunity table (op-* IDs) with staffing need, priority, recruiting status and onboarding capacity."
+    what: "Generated opportunity table (op-* IDs) with staffing need, priority, recruiting status and onboarding capacity."
   - path: docs/directory.md
     what: "Generated Team / Repository / Project directory tables keyed by stable IDs; team membership is distinct from decision authority."
   - path: docs/volunteer-guide.md
@@ -244,4 +244,4 @@ agents_md:
   references_kb_ssot: false
   inoculation_adopted: false
 
-notes: "Draft handback paired with open Pick-Your-AI/pick-your-ai-volunteers PR #25 (https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/25, head 8bbccff81219b4efc13d26c4cdf9ac69570afd31), grounded in volunteers main b8dddadd4ec1ea7593b664f5d9c3db637030de63 and Knowledge-Base main 2927363c509d91bd800086ca124be5f181ae9a02. index lists the vocabulary-defining paths verified on volunteers main 24ae6aa15b9e12bedf833cf9fb373ea74768bab4 on 2026-12-16 (volunteers#20); INDEX.md, GLOSSARY.md, ROADMAP.md and llms.txt are still proposed in open PR #25, so local_docs and the GLOSSARY.md cites stay pending until it merges. Nine draft term.volunteers.* concepts are grounded in README.md:2 (planned nonprofit; legal status unverified) and seven term.meta.* entries are reused verbatim from dictionary/terms.json. handback remains draft and freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-volunteers review and PR #25 merge. Volunteers ruleset 26186265 currently sets require_code_owner_review: false, so enforcement is configured separately. llms.inoculation_adopted, agents_md.references_kb_ssot, and agents_md.inoculation_adopted remain false pre-merge and pending Knowledge-Base#10/#11 consolidation and runtime fixture verification."
+notes: "Draft handback paired with open Pick-Your-AI/pick-your-ai-volunteers PR #25 (https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/25, head a427793d9a2445a51030bf66ac58fd44afbf6cfa), grounded in volunteers main b8dddadd4ec1ea7593b664f5d9c3db637030de63 and Knowledge-Base main 2927363c509d91bd800086ca124be5f181ae9a02. index lists the vocabulary-defining paths verified on volunteers main 24ae6aa15b9e12bedf833cf9fb373ea74768bab4 on 2026-12-16 (volunteers#20); INDEX.md, GLOSSARY.md, ROADMAP.md and llms.txt are still proposed in open PR #25, so local_docs and the GLOSSARY.md cites stay pending until it merges. Nine draft term.volunteers.* concepts are grounded in README.md:2 (planned nonprofit; legal status unverified) and seven term.meta.* entries are reused verbatim from dictionary/terms.json. handback remains draft and freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-volunteers review and PR #25 merge. Volunteers ruleset 26186265 currently sets require_code_owner_review: false, so enforcement is configured separately. llms.inoculation_adopted, agents_md.references_kb_ssot, and agents_md.inoculation_adopted remain false pre-merge and pending Knowledge-Base#10/#11 consolidation and runtime fixture verification."
