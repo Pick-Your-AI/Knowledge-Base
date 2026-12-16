@@ -226,15 +226,17 @@ codeowners:
   - "@Pick-Your-AI/lead-maintainers-marketing"
 
 llms:
-  publishes_agent_readable: false
+  publishes_agent_readable: false  # No site, API, data feed or data contract; llms.txt is the repository's own entry point.
   llms_txt: llms.txt
   skills_reading_untrusted_text:
-    - .github/workflows/pullfrog.yml
-  inoculation_adopted: false
+    - .github/workflows/pullfrog.yml  # Manual workflow_dispatch runner; caller-supplied prompt input.
+  inoculation_adopted: false  # llms.txt and AGENTS.md carry local untrusted-text rules; the Pullfrog prompt does not yet carry the shared data-quality#9 block.
   fixture_candidates:
-    - GitHub issue and pull request bodies and comments (#1, #6, #9–#13)
-    - Inbound press, media, and partnership inquiry text (proposed in PR #1)
-    - External social comments, DMs, and quoted copy referenced in campaign drafts
+    - "Pullfrog workflow prompt input (.github/workflows/pullfrog.yml)"
+    - "GitHub issue and pull request bodies, review comments and bot comments in pick-your-ai-marketing"
+    - "SVG title, desc and aria-label text in assets/bluesky/cover.svg and assets/linkedin/cover.svg"
+    - "Quoted external copy, social comments and DMs, and on-screen facts in campaign drafts (PR #6)"
+    - "Inbound press, media and partnership inquiry text (workflows proposed in PR #1, not on main)"
 
 agents_md:
   path: AGENTS.md
@@ -259,3 +261,7 @@ notes: >-
   llms.inoculation_adopted, agents_md.references_kb_ssot, and
   agents_md.inoculation_adopted remain false pre-merge and pending
   Knowledge-Base#10/#11 consolidation and fixture verification.
+  Update for pick-your-ai-marketing#13: PR #14 has since merged, so llms.txt,
+  AGENTS.md and the other vocabulary foundation files are on main; the llms
+  block above is refreshed to match pick-your-ai-marketing PR #22, and PR #8
+  closed without merging.
