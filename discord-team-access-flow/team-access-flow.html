@@ -705,7 +705,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
 <section class="band" id="team"><div class="wrap two">
   <div>
     <h2>Stage 2: three voters at the same level</h2>
-    <p>The contributor voting rule in <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/70">bridge PR #70</a> takes effect when deployed. Three distinct eligible reviewers must vote at the active level. Changing a vote still counts as one voter.</p>
+    <p>The contributor voting rule takes effect when the bridge quorum update is deployed. Three distinct eligible reviewers must vote at the active level. Changing a vote still counts as one voter.</p>
     <ul class="rules">
       <li>After quorum, approval requires more than half of the eligible roster to vote yes. A request is declined when a yes majority becomes impossible.</li>
       <li>For Android, review goes from Android to Mobile Apps to organization owners. Each escalation starts a fresh ballot. Earlier votes remain in the history.</li>
@@ -1128,13 +1128,13 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
 
 <section class="band" id="setup"><div class="wrap">
 <h2>Repository status · 14 December 2026</h2>
-<p>This guide describes the bridge at <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/tree/bb899240b95f49d8cb4020e5ec82e6ecfaf5cc5e">main, revision bb89924</a>.</p>
+<p>This guide describes the bridge as of 14 December 2026.</p>
   <h3>Implemented on main</h3>
   <ul class="rules">
-    <li><b>Mailbox requests</b> — Team members request an address with <code>/mail-request</code>. <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/34" aria-label="Pull request 34">#34</a></li>
-    <li><b>Meetings</b> — Owner-created Discord events drive reminders and starting notices. <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/33" aria-label="Pull request 33">#33</a> · <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/39" aria-label="Pull request 39">#39</a></li>
-    <li><b>Team profiles</b> — Members use <code>/profile edit</code>. Approved profiles appear in <code>/team.json</code>. <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/37" aria-label="Pull request 37">#37</a> · <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/47" aria-label="Pull request 47">#47</a></li>
-    <li><b>Onboarding DMs</b> — <code>/join-org</code> starts sign-in. The bot sends one step at a time. <a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/pull/36" aria-label="Pull request 36">#36</a></li>
+    <li><b>Mailbox requests</b> — Team members request an address with <code>/mail-request</code>.</li>
+    <li><b>Meetings</b> — Owner-created Discord events drive reminders and starting notices.</li>
+    <li><b>Team profiles</b> — Members use <code>/profile edit</code>. Approved profiles appear in <code>/team.json</code>.</li>
+    <li><b>Onboarding DMs</b> — <code>/join-org</code> starts sign-in. The bot sends one step at a time.</li>
   </ul>
   <h3>Upcoming</h3>
   <ul class="rules">
@@ -1147,7 +1147,6 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
     <li>Qualifying moderator actions create a private check-in DM and a card in <code>#moderator-only</code>.</li>
     <li>Mail sent to the same username at <code>@pickyour.si</code> or <code>@pickyoursi.com</code> reaches the primary mailbox. Members send from <code>@pickyour.ai</code>.</li>
   </ul>
-  <p><a href="https://github.com/Pick-Your-AI/pick-your-ai-discord-github-bridge/blob/main/README.md">Current setup and operator instructions</a></p>
 
 </div></section>
 
