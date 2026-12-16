@@ -265,8 +265,8 @@ terms:
     cite: docs/identity-v2.md:64
 
   - id: term.volunteers.opportunity
-    label: opportunity
-    alt_labels: [opportunity record]
+    label: volunteer opportunity
+    alt_labels: [opportunity, opportunity record]
     definition: A directory record for a work area that needs people, with role, skills, prerequisites, time commitment, beginner suitability, mentoring and onboarding capacity, openings, recruitment status, staffing need, priority rationale and routing policy. It describes a need, never a person, and is not a promise of placement.
     upper: upper.WorkItem
     cite: docs/model.md:9
