@@ -14,30 +14,49 @@ local_docs:
   roadmap: ROADMAP.md
 
 index:
+  # Verified on pick-your-ai-marketing main 3564557280815083bcfebcad2b84196d3d5bdb3c (2026-12-16).
+  # The repo has no schemas, enums, data files or type definitions; its terms are defined in prose docs and cover metadata.
+  # Prose definitions and local vocabulary docs.
   - path: README.md
-    what: Repository title and scope line (README.md:2) covering brand kit, social media, public relations, content, campaigns, community, and events.
+    what: "Repository title and scope line (README.md:2): marketing for Pick Your AI across social media, public relations, content, campaigns, community and events, following the brand kit. README.md:4 says the brand kit lives in its own repository, pick-your-ai-brand-kit, and is linked rather than copied here."
+  - path: GLOSSARY.md
+    what: "Draft local glossary: 13 term.marketing.* concepts (brand kit, workstreams, campaign, event, tagline, wordmark, platform cover, cover preview, platform channel, sourced claim) with upper classes, 7 term.meta.* entries reused from dictionary/terms.json, label disambiguations and excluded terms."
+  - path: INDEX.md
+    what: "Local inventory of the files on main with each file's role, the pinned Knowledge-Base dictionary revision, and the open or closed proposals (PRs #1, #6, #8) that must not be read as live."
+  - path: ROADMAP.md
+    what: "Local milestones M1 to M4 (vocabulary foundation, initial repository structure in PR #1, X announcement animation in PR #6, dictionary freeze and AGENTS.md sync) with their status."
+  - path: llms.txt
+    what: "Static entry point for AI readers: scope, authoritative references, repository boundaries (no site, API or data feed; unmerged PR folders are not live) and the untrusted-text rules from data-quality#9."
+  - path: AGENTS.md
+    what: "Agent rules for this repo: main versus open PRs, no fabricated marketing facts, legal-status wording (planned non-profit, status unverified), privacy, brand and styling rules from the brand kit, and untrusted-text handling (flag suspected_injection). Cites the Knowledge-Base dictionary at a pinned revision."
+  # Ownership and CI.
+  - path: .github/CODEOWNERS
+    what: "Scoped review ownership: the six vocabulary and agent-reading files and .brand-check.yml exceptions go to @Pick-Your-AI/lead-maintainers-marketing; there is no repo-wide default owner."
+  - path: .github/workflows/brand-check.yml
+    what: "Calls the brand kit's reusable brand-check workflow at @v1 in warn mode (kit decision 0005) on pull requests and pushes to main; reports the brand-check / brand-check status."
+  - path: .github/workflows/pullfrog.yml
+    what: "Manual workflow_dispatch Pullfrog runner (pullfrog/pullfrog@v0) taking caller prompt and name inputs and listing provider API key and hosted endpoint env-var slots; CI configuration, not marketing vocabulary."
   - path: LICENSE
     what: MIT License (Copyright (c) 2026 Pick Your AI).
-  - path: .github/workflows/pullfrog.yml
-    what: Manual workflow_dispatch Pullfrog runner (pullfrog/pullfrog@v0) taking caller prompt/name inputs and listing provider API key / hosted endpoint env-var slots.
+  # Brand assets: cover metadata carries the title, description and tagline.
   - path: assets/bluesky/cover.svg
-    what: SVG Bluesky cover (1500x500) carrying title, description, tagline ("Build a compatible AI stack, part by part."), and teal palette hex colors.
+    what: "Bluesky cover (1500x500) with title Pick Your AI, a description holding the tagline \"Build a compatible AI stack, part by part.\", the kit's unmodified lockup-horizontal-on-light.svg (brand kit v1.0.1), the tagline set in DM Sans and converted to outlines, and kit palette colours."
   - path: assets/bluesky/cover.jpg
-    what: Rasterized Bluesky cover image derived from assets/bluesky/cover.svg.
+    what: Rasterized Bluesky cover image (1500x500) derived from assets/bluesky/cover.svg.
   - path: assets/bluesky/previews/360.png
-    what: Bluesky avatar/crop clearance preview rendered at 360px width.
+    what: Bluesky avatar and crop clearance preview at 360px width.
   - path: assets/bluesky/previews/600.png
-    what: Bluesky avatar/crop clearance preview rendered at 600px width.
+    what: Bluesky avatar and crop clearance preview at 600px width.
   - path: assets/linkedin/cover.svg
-    what: SVG LinkedIn cover (1512x256) carrying title, description (wordmark, modular components), tagline ("Build a compatible AI stack, part by part."), and teal palette hex colors.
+    what: "LinkedIn cover (1512x256) with title Pick Your AI, a description holding the tagline \"Build a compatible AI stack, part by part.\" and the modular components beside the wordmark, the kit's unmodified lockup-horizontal-on-dark.svg (brand kit v1.0.1), the tagline set in DM Sans and converted to outlines, and kit palette colours."
   - path: assets/linkedin/cover.png
-    what: Rasterized LinkedIn cover image derived from assets/linkedin/cover.svg.
+    what: Rasterized LinkedIn cover image (1512x256) derived from assets/linkedin/cover.svg.
   - path: assets/linkedin/previews/375.png
-    what: LinkedIn avatar/crop clearance preview for a 375px viewport width (360px image width).
+    what: LinkedIn avatar and crop clearance preview for a 375px viewport width (360px image width).
   - path: assets/linkedin/previews/941.png
-    what: LinkedIn avatar/crop clearance preview for a 941px viewport width (720px image width).
+    what: LinkedIn avatar and crop clearance preview for a 941px viewport width (720px image width).
   - path: assets/linkedin/previews/1440.png
-    what: LinkedIn avatar/crop clearance preview for a 1440px viewport width (792px image width).
+    what: LinkedIn avatar and crop clearance preview for a 1440px viewport width (792px image width).
 
 terms:
   # Reviewed for pick-your-ai-marketing#10 against pick-your-ai-marketing main 20e630c and the
