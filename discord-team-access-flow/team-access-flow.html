@@ -1200,7 +1200,6 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
       btn.setAttribute('aria-pressed',String(on));
       btn.textContent=btn.textContent.replace(/: (on|off)$/,on?': on':': off');
       btn.classList.toggle('g',on);
-      if(btn.style.background)btn.style.background=on?'#248046':'#4e5058';
     });
   });
   document.addEventListener('click',(e)=>{document.querySelectorAll('details.sel[open]').forEach((m)=>{if(!m.contains(e.target))m.open=false})});
