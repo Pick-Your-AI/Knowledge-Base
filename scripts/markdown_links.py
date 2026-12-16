@@ -983,6 +983,22 @@ def _check_script_reference(
                 ),
                 False,
             )
+        if referrer.startswith(("documents/", "_Documents2CodeAudit/", "_MeMyselfandI/")) and (
+            not referrer.startswith("documents/build/")
+            or referrer.startswith("documents/build/sources/")
+        ):
+            return (
+                Finding(
+                    status="unverified",
+                    file=referrer,
+                    line=lineno,
+                    target=token,
+                    rule="cross_repo_script_ref",
+                    message=f"cross-repo script reference '{token}' from '{referrer}' cannot be verified in this repository",
+                    kind="script",
+                ),
+                False,
+            )
         if resolved.startswith(LOCAL_SCRIPT_ROOTS) or token.startswith(("./", "../")):
             return (
                 Finding(
@@ -1169,7 +1185,9 @@ def validate_file(
 def select_pilot_files(root: Path, tree: RepoTree) -> list[str]:
     """Select README.md, prompts/**/*.md, and any tracked Markdown linking into prompts/."""
     selected: set[str] = set()
-    all_md = sorted(f for f in tree.files if f.endswith(".md"))
+    all_md = sorted(
+        f for f in tree.files if f.endswith(".md") and not f.startswith("tests/fixtures/")
+    )
     for md in all_md:
         if md == "README.md" or md.startswith("prompts/"):
             selected.add(md)
@@ -1211,7 +1229,9 @@ def validate_markdown_links(
     if paths:
         checked = sorted(PurePosixPath(p).as_posix().lstrip("./") for p in paths)
     elif include_all:
-        checked = sorted(f for f in tree.files if f.endswith(".md"))
+        checked = sorted(
+            f for f in tree.files if f.endswith(".md") and not f.startswith("tests/fixtures/")
+        )
     else:
         checked = select_pilot_files(root_path, tree)
 

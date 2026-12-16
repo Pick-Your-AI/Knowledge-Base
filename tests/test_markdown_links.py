@@ -48,8 +48,28 @@ class MarkdownLinksTests(unittest.TestCase):
 
     def test_live_repo_all_markdown_links_have_zero_broken_paths_or_anchors(self):
         report = markdown_links.validate_markdown_links(ROOT, include_all=True)
-        link_errors = [f for f in report.broken if f.kind != "script"]
-        self.assertEqual(link_errors, [], markdown_links.format_report(report))
+        self.assertEqual(report.exit_code, 0, markdown_links.format_report(report))
+        self.assertEqual(report.broken, [], markdown_links.format_report(report))
+
+    def test_cross_repo_script_ref_unverified_and_fixtures_excluded(self):
+        doc = self.root / "documents/website-operations/README.md"
+        doc.parent.mkdir(parents=True, exist_ok=True)
+        doc.write_text("Run `scripts/deploy/remote-release.sh`.\n", encoding="utf-8")
+        (self.root / "prompts/broken.md").write_text("Run `scripts/nonexistent.py`.\n", encoding="utf-8")
+        fix = self.root / "tests/fixtures/example.md"
+        fix.parent.mkdir(parents=True, exist_ok=True)
+        fix.write_text("Broken [link](missing.md) and `scripts/missing.py`.\n", encoding="utf-8")
+
+        report = markdown_links.validate_markdown_links(self.root, include_all=True)
+        self.assertNotIn("tests/fixtures/example.md", report.checked_files)
+        self.assertTrue(
+            any(f.file == "documents/website-operations/README.md" and f.rule == "cross_repo_script_ref" for f in report.unverified),
+            markdown_links.format_report(report),
+        )
+        self.assertTrue(
+            any(f.file == "prompts/broken.md" and f.rule == "missing_script_path" for f in report.broken),
+            markdown_links.format_report(report),
+        )
 
     def test_fixture_positive_baseline_passes_all_constructs(self):
         report = markdown_links.validate_markdown_links(self.root)
