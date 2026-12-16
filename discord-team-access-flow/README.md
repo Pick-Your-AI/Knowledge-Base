@@ -10,6 +10,12 @@ The [detailed walkthrough](team-access-flow.html) covers joining the organizatio
 
 During the command rename, Discord may still show `/leave`. It opens the same picker as `/leave-team`.
 
+## What stays private
+
+Votes, reasons and requests stay in Discord and the bot's private storage, never in a public repository. See the [bot's privacy policy](https://pickyour.ai/legal#discord-bot-privacy).
+
+*The illustrated walkthrough is based on the bot's documentation from December 14, 2026. The FAQ also covers the account recovery update.*
+
 ## The whole journey
 
 Anyone in the organization can follow a team's channel right away. Contributing takes two approvals: an owner lets you into our GitHub organization, then the team votes you in. Every approval or decline needs a written reason.
@@ -49,7 +55,7 @@ Following never changes anything on GitHub, and you don't need to follow a team 
 3. Back in Discord, select **Continue**. Your request goes to the organization owners.
 4. If an owner approves, accept the [GitHub invitation](https://github.com/orgs/Pick-Your-AI/invitation) within seven days.
 
-Your Discord roles arrive by themselves after that. Already in the organization? The same command links your accounts. If you're declined, you can ask again after 24 hours.
+Your Discord roles appear after the next sync. Already in the organization? The same command links your accounts. If you chose the wrong account or an owner declined your request, see the [FAQ](#frequently-asked-questions).
 
 ## Joining a team
 
@@ -128,8 +134,36 @@ Anyone on a team can ask for a mailbox with `/mail-request`. The team's leads an
 
 Leaving the organization turns the mailbox off.
 
-## What stays private
+## Frequently asked questions
 
-Votes, reasons and requests stay in Discord and the bot's private storage, never in a public repository. See the [bot's privacy policy](https://pickyour.ai/legal#discord-bot-privacy).
+### My sign-in link expired. What should I do?
 
-*Based on the bot's documentation as of December 14, 2026, the same date as the illustrated walkthrough.*
+Run `/join-org` again. Use the newest link and code within 10 minutes, then select **Continue** in Discord.
+
+### I used the wrong GitHub account. How do I switch?
+
+If you haven't selected **Continue**, restart `/join-org`. If your request is awaiting review, ask an owner privately to decline it. When you retry, open the link in a private window and check both usernames before entering the code.
+
+### Can an owner let me retry early after a decline?
+
+Once the bot is updated, an owner can grant **one early retry** when declining your request or later. Otherwise, wait **24 hours after the decline**, even if you switch GitHub accounts. Run `/join-org` to sign in again and request approval.
+
+### What if an owner already approved the wrong GitHub account?
+
+Don't accept the invite. Ask an owner privately to cancel it or review your access if you've joined. Canceled invites can block a switch for up to seven days. Leaving won't unlink your accounts. After the update, owners can use **Reset GitHub link**. Wait for confirmation before retrying. Team access and mailboxes don't transfer automatically.
+
+### An owner approved me. Why can't I see `#opt-in-channels`?
+
+[Accept the invitation](https://github.com/orgs/Pick-Your-AI/invitation) within seven days using the GitHub account you verified. The bot then syncs your roles.
+
+### I can chat in a team's channel. How do I get repository access?
+
+Following a channel lets you read and chat in Discord. In `#opt-in-channels`, choose **Ask to join a team**. Once you're approved, you get the team's GitHub permissions.
+
+### Can I ask to join more than one team?
+
+Yes. Reopen **Ask to join a team** and pick another team. Each team reviews its own request.
+
+### How do I unfollow one channel?
+
+In `#opt-in-channels`, open **Follow a channel** and select that channel again. Your other follows stay active.
