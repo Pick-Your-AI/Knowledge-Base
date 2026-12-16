@@ -26,7 +26,7 @@ index:
     what: "Decision command v2 schema: reviewer and applicant actions (accept, decline, request_information, refer, agree_referral, request_escalation, withdraw, begin_onboarding, request_invitation …) and unavailability causes (no_designated_reviewer, recorded_absence, conflict_of_interest, response_period_expired)."
   # Canonical data and generated exports.
   - path: data/directory.v1.json
-    what: "Canonical directory records with stable local IDs built from GitHub entity IDs (team-*, repo-*, op-* opportunity IDs) and per-record evidence and verification time; null means unknown, not zero."
+    what: "Canonical directory records with stable local IDs (team-*, repo-* and project-* from GitHub entity IDs; op-* and role-* as stable slugs) and per-record evidence and verification time; null means unknown, not zero."
   - path: public/directory.v1.json
     what: "Generated public-only export of the directory (scripts/generate.py); the read contract for the future volunteer.pickyour.ai site. Same schema as data/directory.v1.json."
   - path: data/authority.v2.json
@@ -39,15 +39,15 @@ index:
     what: "Dated verification record adding evidence_level, dependencies, commands and independently_authored_acceptance_tests."
   # Code that enforces the lifecycle and policy (term meanings as behaviour).
   - path: scripts/program.py
-    what: "Pure policy engine: REVIEW_STATES and TARGETS (application lifecycle new → awaiting_* → accepted → onboarding → invitation_* → active; declined, withdrawn, closed), ACTIONS, UNAVAILABILITY, referral/escalation handoffs and the deterministic recommend() ranking."
+    what: "Pure policy engine: REVIEW_STATES and TARGETS (lifecycle new → awaiting_* → accepted → onboarding → invitation_* → active, plus referral_pending and awaiting_escalation_approval; declined, withdrawn and closed are terminal, with withdrawn set by transition()), ACTIONS, UNAVAILABILITY, referral/escalation handoffs and the deterministic recommend() ranking."
   - path: scripts/github_intake.py
     what: "Issue-comment intake: volunteer-ledger:v2 append-only state comments, visibility consent text, REFERRAL_CHOICES labels mapped to referral_consent values, and command parsing limits."
   - path: scripts/validate.py
-    what: "Validation of data against the schemas, authority policy checks (reviewer IDs, lead-name guard) and local link checks."
+    what: "Validation of the directory and authority data against their schemas, authority policy checks (reviewer IDs, lead-name guard) and local link checks."
   - path: scripts/generate.py
-    what: "Builds the public export, docs/directory.md, docs/opportunities.md and Issue Form choice lists from canonical v1 data; --check rejects drift."
+    what: "Builds the public export, docs/directory.md, docs/opportunities.md and the four Issue Form files from canonical v1 data; --check rejects drift."
   - path: scripts/project_sync.py
-    what: "Operator-run sync of ledger state into the Project fields (Kind, Volunteer state, Staffing need); reads only this repo."
+    what: "Operator-run sync of ledger state into the Project fields (Kind, Volunteer state, Staffing need, Readiness); reads only this repo."
   # Public intake forms (labels a volunteer sees).
   - path: .github/ISSUE_TEMPLATE/application.yml
     what: "Volunteer application / expression of interest form; generated Team, Repository, Project and Opportunity choices and the public-review consent checkbox."
@@ -83,11 +83,11 @@ index:
   - path: docs/verification.md
     what: "Dated verification log (2026-10-30, 2026-11-19, 2026-12-10) and what remains unverified."
   - path: opportunities/ces-2027-role-brief.md
-    what: "Draft, unconfirmed opt-in CES 2027 task roles, each with its output, handoff and stop condition; only checked public sources are published."
+    what: "Draft, unconfirmed CES 2027 volunteer task roles, each with its output, handoff and stop condition; publishes only role, broad window and unconfirmed/covered/needs-handoff status, never a roster."
   - path: AGENTS.md
     what: "Agent rules for this repo: authority is never implied by titles or membership, no private applicant data, generated files come from scripts/generate.py. Does not yet cite the Knowledge-Base dictionary."
   - path: .github/workflows/pullfrog.yml
-    what: "Manual workflow_dispatch agent runner (pullfrog/pullfrog@v0) taking a caller prompt; reads untrusted issue text, defines no domain terms."
+    what: "Manual workflow_dispatch agent runner (pullfrog/pullfrog pinned to commit bc44c37, v0.1.187) taking an untrusted caller prompt; defines no domain terms."
 
 terms:
   # Re-checked on pick-your-ai-volunteers main 24ae6aa15b9e12bedf833cf9fb373ea74768bab4 (2026-12-16); term.volunteers.* cites point at that main.
@@ -484,4 +484,4 @@ agents_md:
   references_kb_ssot: false
   inoculation_adopted: false
 
-notes: "Draft handback paired with open Pick-Your-AI/pick-your-ai-volunteers PR #25 (https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/25, head a427793d9a2445a51030bf66ac58fd44afbf6cfa), grounded in volunteers main b8dddadd4ec1ea7593b664f5d9c3db637030de63 and Knowledge-Base main 2927363c509d91bd800086ca124be5f181ae9a02. index lists the vocabulary-defining paths verified on volunteers main 24ae6aa15b9e12bedf833cf9fb373ea74768bab4 on 2026-12-16 (volunteers#20); INDEX.md, GLOSSARY.md, ROADMAP.md and llms.txt are still proposed in open PR #25, so local_docs and the GLOSSARY.md cites stay pending until it merges. The term.volunteers.* entries are drafts maintained under the glossary issue (volunteers#21), and the term.meta.* entries are reused verbatim from dictionary/terms.json. handback remains draft and freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-volunteers review and PR #25 merge. Volunteers ruleset 26186265 currently sets require_code_owner_review: false, so enforcement is configured separately. llms.inoculation_adopted, agents_md.references_kb_ssot, and agents_md.inoculation_adopted remain false pre-merge and pending Knowledge-Base#10/#11 consolidation and runtime fixture verification."
+notes: "Draft handback paired with open Pick-Your-AI/pick-your-ai-volunteers PR #25 (https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/25, head a427793d9a2445a51030bf66ac58fd44afbf6cfa), first drafted against volunteers main b8dddadd4ec1ea7593b664f5d9c3db637030de63 and Knowledge-Base main 2927363c509d91bd800086ca124be5f181ae9a02. index lists the vocabulary-defining paths verified on volunteers main 24ae6aa15b9e12bedf833cf9fb373ea74768bab4 on 2026-12-16 (volunteers#20); INDEX.md, GLOSSARY.md, ROADMAP.md and llms.txt are still proposed in open PR #25, so local_docs, the roadmap cites to ROADMAP.md and the term.meta.* cites to GLOSSARY.md stay pending until it merges. The term.volunteers.* entries are drafts maintained under the glossary issue (volunteers#21) and cite files on volunteers main 24ae6aa, and the term.meta.* entries are reused verbatim from dictionary/terms.json. handback remains draft and freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-volunteers review and PR #25 merge. Volunteers ruleset 26186265 currently sets require_code_owner_review: false, so enforcement is configured separately. llms.inoculation_adopted, agents_md.references_kb_ssot, and agents_md.inoculation_adopted remain false pre-merge and pending Knowledge-Base#10/#11 consolidation and runtime fixture verification."
