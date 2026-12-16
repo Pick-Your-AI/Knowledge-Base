@@ -14,10 +14,80 @@ local_docs:
   roadmap: ROADMAP.md
 
 index:
+  # Verified on pick-your-ai-volunteers main 24ae6aa15b9e12bedf833cf9fb373ea74768bab4 (2026-12-16).
+  # Schemas: field names and enum values here are the repo's controlled vocabulary.
+  - path: schemas/directory.v1.schema.json
+    what: "Directory v1 schema: teams, repositories, projects, roles, opportunities and routing_policies; opportunity enums status (recruiting, paused, filled), staffing_need (confirmed_vacancy … recruitment_paused), priority (high, normal, unconfirmed), beginner_suitability and mentoring/onboarding_capacity (confirmed, unavailable, unknown)."
+  - path: schemas/application.v1.schema.json
+    what: "Application v1 schema: public-safe application fields (interests, alternatives, desired_role, skills, public_work_examples, availability, mentoring_needs, public_consent) and referral_consent (ask_each_time, do_not_refer)."
+  - path: schemas/authority.v2.schema.json
+    what: "Decision authority v2 schema: reviewer mandates (github_user_id, availability available/absent/unknown/conflict, allowed actions), fallbacks, response_period_days and route steps (team_reviewer → repository_maintainer → repository_lead → parent_team_reviewer → organization_fallback)."
+  - path: schemas/decision.v2.schema.json
+    what: "Decision command v2 schema: reviewer and applicant actions (accept, decline, request_information, refer, agree_referral, request_escalation, withdraw, begin_onboarding, request_invitation …) and unavailability causes (no_designated_reviewer, recorded_absence, conflict_of_interest, response_period_expired)."
+  # Canonical data and generated exports.
+  - path: data/directory.v1.json
+    what: "Canonical directory records with stable local IDs built from GitHub entity IDs (team-*, repo-*, op-* opportunity IDs) and per-record evidence and verification time; null means unknown, not zero."
+  - path: public/directory.v1.json
+    what: "Generated public-only export of the directory (scripts/generate.py); the read contract for the future volunteer.pickyour.ai site. Same schema as data/directory.v1.json."
+  - path: data/authority.v2.json
+    what: "Fail-closed decision authority policy instance (schema_version 2.0.0); disabled, with no reviewers, routes or fallback appointments."
+  - path: data/project.v1.json
+    what: "Operator Project definition and its named views (New applications, Awaiting information, Awaiting reviewer, Accepted and onboarding, Active placements, Open opportunities, Priority staffing needs …)."
+  - path: data/verification.v1.json
+    what: "Verification record format (verified_at, environment, tests, checks, source_sha256, not_verified) for program checks."
+  - path: data/verification.2026-11-19.json
+    what: "Dated verification record adding evidence_level, dependencies, commands and independently_authored_acceptance_tests."
+  # Code that enforces the lifecycle and policy (term meanings as behaviour).
+  - path: scripts/program.py
+    what: "Pure policy engine: REVIEW_STATES and TARGETS (application lifecycle new → awaiting_* → accepted → onboarding → invitation_* → active; declined, withdrawn, closed), ACTIONS, UNAVAILABILITY, referral/escalation handoffs and the deterministic recommend() ranking."
+  - path: scripts/github_intake.py
+    what: "Issue-comment intake: volunteer-ledger:v2 append-only state comments, visibility consent text, REFERRAL_CHOICES labels mapped to referral_consent values, and command parsing limits."
+  - path: scripts/validate.py
+    what: "Validation of data against the schemas, authority policy checks (reviewer IDs, lead-name guard) and local link checks."
+  - path: scripts/generate.py
+    what: "Builds the public export, docs/directory.md and Issue Form choice lists from canonical v1 data; --check rejects drift."
+  - path: scripts/project_sync.py
+    what: "Operator-run sync of ledger state into the Project fields (Kind, Volunteer state, Staffing need); reads only this repo."
+  # Public intake forms (labels a volunteer sees).
+  - path: .github/ISSUE_TEMPLATE/application.yml
+    what: "Volunteer application / expression of interest form; generated Team, Repository, Project and Opportunity choices and the public-review consent checkbox."
+  - path: .github/ISSUE_TEMPLATE/referral.yml
+    what: "Referral or placement change request; links an application and proposed destination, no change without the applicant's agreement."
+  - path: .github/ISSUE_TEMPLATE/availability.yml
+    what: "Staffing or reviewer availability update: evidence of role authority, availability and onboarding capacity (membership alone is insufficient)."
+  - path: .github/ISSUE_TEMPLATE/opportunity.yml
+    what: "Propose or update an opportunity (a work need, no applicant details)."
+  # Prose definitions.
   - path: README.md
-    what: Only domain-scope source on main (README.md:2) defining volunteer directory, public-safe intake, placement review, onboarding, planned nonprofit, and unverified legal status.
+    what: "Program scope and status boundaries: planned US 501(c)(3) status not established, public application, recruiting capacity unconfirmed, decision automation disabled."
+  - path: docs/model.md
+    what: "Versioned data model: canonical vs public directory, stable IDs, opportunity fields, null-means-unknown, versioning rule for field meanings, and recommend() ordering."
+  - path: docs/identity-v2.md
+    what: "Intake identity v2: numeric GitHub account IDs (github_user_id, applicant_id, actor_id, reviewer_id) versus logins and policy aliases; consent, recovery, withdrawal and pending handoffs."
+  - path: docs/review.md
+    what: "Review, referral and escalation: route order, reviewer availability values, unavailability causes, lifecycle states and the referral_pending flow."
+  - path: docs/leadership.md
+    what: "Separates team leadership, repository maintenance, Project administration and governance from volunteer reviewer authority; reviewer mandate contents."
+  - path: docs/opportunities.md
+    what: "Opportunity table (op-* IDs) with staffing need, priority, recruiting status and onboarding capacity."
+  - path: docs/directory.md
+    what: "Generated Team / Repository / Project directory tables keyed by stable IDs; team membership is distinct from decision authority."
+  - path: docs/volunteer-guide.md
+    what: "Volunteer-facing meaning of applying, referrals, acceptance, onboarding and leaving, and what not to share."
+  - path: docs/operators.md
+    what: "Operator guide: Project fields, append-only audit comments, governance activation checklist and intake safety rules."
+  - path: docs/integration.md
+    what: "Read contract for volunteer.pickyour.ai: public directory URL, stable-ID resolution and server-side recommend()."
+  - path: docs/unblocking.md
+    what: "Maps opportunity issues to canonical op-* IDs and lists the evidence still missing before staffing or integration."
+  - path: docs/verification.md
+    what: "Dated verification log (2026-10-30, 2026-11-19, 2026-12-10) and what remains unverified."
+  - path: opportunities/ces-2027-role-brief.md
+    what: "Draft, unconfirmed opt-in CES 2027 task roles, each with its output, handoff and stop condition; only checked public sources are published."
+  - path: AGENTS.md
+    what: "Agent rules for this repo: authority is never implied by titles or membership, no private applicant data, generated files come from scripts/generate.py. Does not yet cite the Knowledge-Base dictionary."
   - path: .github/workflows/pullfrog.yml
-    what: Manual workflow_dispatch Pullfrog agent runner (pullfrog/pullfrog@v0) taking an explicit caller prompt; defines no domain schemas.
+    what: "Manual workflow_dispatch agent runner (pullfrog/pullfrog@v0) taking a caller prompt; reads untrusted issue text, defines no domain terms."
 
 terms:
   - id: term.volunteers.volunteer
@@ -174,4 +244,4 @@ agents_md:
   references_kb_ssot: false
   inoculation_adopted: false
 
-notes: "Draft handback paired with open Pick-Your-AI/pick-your-ai-volunteers PR #25 (https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/25, head 8bbccff81219b4efc13d26c4cdf9ac69570afd31), grounded in volunteers main b8dddadd4ec1ea7593b664f5d9c3db637030de63 and Knowledge-Base main 2927363c509d91bd800086ca124be5f181ae9a02. index lists only paths verified on volunteers main (README.md, .github/workflows/pullfrog.yml); the six new vocabulary foundation docs (INDEX.md, GLOSSARY.md, ROADMAP.md, llms.txt, AGENTS.md, .github/CODEOWNERS) live in open PR #25, and open PRs #1, #14, #15, and #18 remain unmerged. Nine draft term.volunteers.* concepts are grounded in README.md:2 (planned nonprofit; legal status unverified) and seven term.meta.* entries are reused verbatim from dictionary/terms.json. handback remains draft and freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-volunteers review and PR #25 merge. Volunteers ruleset 26186265 currently sets require_code_owner_review: false, so enforcement is configured separately. llms.inoculation_adopted, agents_md.references_kb_ssot, and agents_md.inoculation_adopted remain false pre-merge and pending Knowledge-Base#10/#11 consolidation and runtime fixture verification."
+notes: "Draft handback paired with open Pick-Your-AI/pick-your-ai-volunteers PR #25 (https://github.com/Pick-Your-AI/pick-your-ai-volunteers/pull/25, head 8bbccff81219b4efc13d26c4cdf9ac69570afd31), grounded in volunteers main b8dddadd4ec1ea7593b664f5d9c3db637030de63 and Knowledge-Base main 2927363c509d91bd800086ca124be5f181ae9a02. index lists the vocabulary-defining paths verified on volunteers main 24ae6aa15b9e12bedf833cf9fb373ea74768bab4 on 2026-12-16 (volunteers#20); INDEX.md, GLOSSARY.md, ROADMAP.md and llms.txt are still proposed in open PR #25, so local_docs and the GLOSSARY.md cites stay pending until it merges. Nine draft term.volunteers.* concepts are grounded in README.md:2 (planned nonprofit; legal status unverified) and seven term.meta.* entries are reused verbatim from dictionary/terms.json. handback remains draft and freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-volunteers review and PR #25 merge. Volunteers ruleset 26186265 currently sets require_code_owner_review: false, so enforcement is configured separately. llms.inoculation_adopted, agents_md.references_kb_ssot, and agents_md.inoculation_adopted remain false pre-merge and pending Knowledge-Base#10/#11 consolidation and runtime fixture verification."
