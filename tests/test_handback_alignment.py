@@ -143,6 +143,10 @@ class HandbackAlignmentTests(unittest.TestCase):
         self.assertEqual(self.codes(findings), [("unknown", "handback_source_unknown")])
         self.assertIn("local_docs.glossary", findings[0].detail)
         self.assertIn("UNKNOWN", align.render(findings, [], 1))
+        # An unread source is never reported as a pass.
+        self.assertEqual(align.outcome(findings), "INCONCLUSIVE")
+        self.assertNotIn("PASS", align.render(findings, [], 1))
+        self.assertEqual(align.EXIT["INCONCLUSIVE"], 3)
 
     def test_inaccessible_repository_is_unknown(self):
         self.vocab()
@@ -157,6 +161,13 @@ class HandbackAlignmentTests(unittest.TestCase):
         findings = self.run_check()
         self.assertEqual(self.codes(findings), [("unknown", "handback_source_unknown")])
         self.assertEqual(findings[0].where, "issue #6")
+        self.assertEqual(align.outcome(findings), "INCONCLUSIVE")
+
+    def test_error_outranks_unknown(self):
+        self.vocab()
+        self.issue(6, None, status=502)
+        self.issue(7, checklist("other"))
+        self.assertEqual(align.outcome(self.run_check()), "FAIL")
 
     def test_missing_epic_row_names_the_epic(self):
         self.vocab()

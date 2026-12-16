@@ -27,7 +27,9 @@ Usage:
   python3 scripts/check_handback_alignment.py                     # every vocab/*.yaml
   python3 scripts/check_handback_alignment.py vocab/example.yaml  # only these files
   python3 scripts/check_handback_alignment.py --changed-from origin/main
-Reads GH_TOKEN or GITHUB_TOKEN when set. Exit 0 = no errors, 1 = errors, 2 = bad input.
+Reads GH_TOKEN or GITHUB_TOKEN when set.
+Exit 0 = PASS, 1 = FAIL (errors), 2 = bad input, 3 = INCONCLUSIVE (no errors, but a source
+could not be read, so the result is not a pass).
 """
 import argparse
 import json
@@ -260,6 +262,15 @@ def vocab_files(root, names=None, changed_from=None):
     return files
 
 
+def outcome(findings):
+    """FAIL on any error; INCONCLUSIVE when a source could not be read; otherwise PASS."""
+    severities = {f.severity for f in findings}
+    return "FAIL" if "error" in severities else "INCONCLUSIVE" if "unknown" in severities else "PASS"
+
+
+EXIT = {"PASS": 0, "FAIL": 1, "INCONCLUSIVE": 3}
+
+
 def render(findings, notes, checked, markdown=False):
     out = [f"hand-backs checked: {checked}  " +
            "  ".join(f"{s}: {sum(f.severity == s for f in findings)}" for s in SEVERITIES)]
@@ -267,7 +278,7 @@ def render(findings, notes, checked, markdown=False):
     order = {s: i for i, s in enumerate(SEVERITIES)}
     for f in sorted(findings, key=lambda f: (order[f.severity], f.where, f.code, f.detail)):
         out.append(f.line())
-    out.append("FAIL" if any(f.severity == "error" for f in findings) else "PASS")
+    out.append(outcome(findings))
     text = "\n".join(out)
     return f"### Hand-back alignment\n\n```\n{text}\n```\n" if markdown else text
 
@@ -297,7 +308,7 @@ def main(argv=None):
     if a.summary:
         with open(a.summary, "a", encoding="utf-8") as fh:
             fh.write(render(findings, checker.notes, len(files), markdown=True))
-    return 1 if any(f.severity == "error" for f in findings) else 0
+    return EXIT[outcome(findings)]
 
 
 if __name__ == "__main__":
