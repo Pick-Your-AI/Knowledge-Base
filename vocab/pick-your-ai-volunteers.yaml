@@ -20,77 +20,317 @@ index:
     what: Manual workflow_dispatch Pullfrog agent runner (pullfrog/pullfrog@v0) taking an explicit caller prompt; defines no domain schemas.
 
 terms:
+  # Re-checked on pick-your-ai-volunteers main 24ae6aa15b9e12bedf833cf9fb373ea74768bab4 (2026-12-16); term.volunteers.* cites point at that main.
   - id: term.volunteers.volunteer
     label: volunteer
-    definition: A role held in time by a person (upper.Agent) who offers time or skills to Pick Your AI; never implied by team membership, repository access, or an unaccepted expression of interest.
+    definition: A role held in time by a person (upper.Agent) who contributes time or skills to Pick Your AI work after an accepted application. Never implied by team membership, repository access or an expression of interest, which promises no acceptance, mentor or access.
     upper: upper.Role
-    cite: GLOSSARY.md:12
+    cite: README.md:19
     not_to_confuse_with:
+      - term.volunteers.application
       - term.volunteers.placement
 
   - id: term.volunteers.volunteer_directory
     label: volunteer directory
-    definition: A versioned registry of Pick Your AI teams, repositories, projects, and opportunity needs maintained by the project; kept strictly separate from private applicant PII and unconsented personal records.
-    upper: upper.Artifact
-    cite: GLOSSARY.md:13
+    alt_labels: [directory, canonical directory]
+    definition: The canonical, versioned record (data/directory.v1.json, version 1.0.0) of Team, Repository, Project and Opportunity entities with stable local IDs built from GitHub entity IDs and many-to-many references. It describes needs and relationships, never people; applications never enter it.
+    upper: upper.Document
+    cite: docs/model.md:3
+    not_to_confuse_with:
+      - term.volunteers.public_directory_export
+      - term.volunteers.application
+
+  - id: term.volunteers.public_directory_export
+    label: public directory export
+    alt_labels: [public/directory.v1.json]
+    definition: The export generated from the canonical directory for public readers. It excludes applications, member identities, restricted repositories and lead names carried in GitHub team descriptions; scripts/generate.py --check rejects drift from the canonical record.
+    upper: upper.Document
+    cite: docs/model.md:3
+    not_to_confuse_with:
+      - term.volunteers.volunteer_directory
+
+  - id: term.volunteers.application
+    label: application
+    alt_labels: [expression of interest, volunteer application]
+    definition: A public GitHub issue opened from the application form that selects any mix of Team, Repository, Project and Opportunity interests (or asks for help choosing), with role, public-safe skills, approximate availability, mentoring needs, a referral preference and visibility consent. Visible to everyone; submitting it promises no acceptance, mentor or access.
+    upper: upper.Document
+    cite: docs/volunteer-guide.md:5
     not_to_confuse_with:
       - term.volunteers.public_safe_intake
+      - term.volunteers.opportunity
 
   - id: term.volunteers.public_safe_intake
     label: public-safe intake
-    definition: The process of collecting volunteer applications or expressions of interest through public channels under disclosure rules that prevent leaking private contact, travel, or personal data.
+    alt_labels: [intake]
+    definition: The process of receiving applications only through public GitHub issue forms, limited to GitHub identity, interests, public-safe skills, approximate availability and support needs. No restricted or confidential intake is installed, and private repositories are not used for intake.
     upper: upper.Activity
-    cite: GLOSSARY.md:14
+    cite: README.md:19
     not_to_confuse_with:
+      - term.volunteers.application
       - term.volunteers.public_safe
-      - term.volunteers.placement_review
 
   - id: term.volunteers.public_safe
     label: public-safe
-    definition: A privacy and disclosure constraint requiring published records, issues, and exports to exclude unconsented PII, private contact details, and unverified authority or legal claims.
+    definition: A disclosure rule that content in applications, comments, logs, exports and Project fields excludes legal names, contact details, health information, sensitive background, passwords and customer material, because applications and status comments are public and indexed.
     upper: upper.Rule
-    cite: GLOSSARY.md:15
+    cite: docs/volunteer-guide.md:7
     not_to_confuse_with:
       - term.volunteers.public_safe_intake
 
+  - id: term.volunteers.visibility_consent
+    label: visibility consent
+    alt_labels: [public_consent]
+    definition: The applicant's explicit checked consent to public application review, taken only from the trusted issue-opening event or a fresh applicant-authored /volunteer-apply recovery comment. Required (public_consent true) before an application is initialized or synchronized to the Project.
+    upper: upper.Rule
+    cite: docs/identity-v2.md:25
+    not_to_confuse_with:
+      - term.volunteers.referral_preference
+
+  - id: term.volunteers.referral_preference
+    label: referral preference
+    alt_labels: [referral_consent]
+    definition: The applicant's choice on the application, ask_each_time or do_not_refer. Only ask_each_time permits a reviewer to propose a referral, and each proposed placement change still needs the applicant's agreement.
+    upper: upper.Configuration
+    cite: schemas/application.v1.schema.json:60
+    not_to_confuse_with:
+      - term.volunteers.visibility_consent
+      - term.volunteers.referral
+
   - id: term.volunteers.placement_review
-    label: placement review
-    definition: A human-authorized review activity that checks consent, role fit, receiving capacity, and route authority before any volunteer is assigned to a role or team.
+    label: application review
+    alt_labels: [placement review, review]
+    definition: The human review of one application by a designated reviewer, who first confirms a bounded task, authority and capacity, then may request information, accept, decline with a reason, propose a referral or request escalation. Unknown capacity means waiting, not rejection. Not a pull-request or evidence review.
     upper: upper.Activity
-    cite: GLOSSARY.md:16
+    cite: docs/volunteer-guide.md:9
     not_to_confuse_with:
       - term.volunteers.placement
+      - term.volunteers.reviewer_escalation
+
+  - id: term.volunteers.application_state
+    label: application lifecycle state
+    alt_labels: [volunteer state, lifecycle]
+    definition: "The state of one application in a closed scheme: new, awaiting_information, awaiting_reviewer, accepted, onboarding, active, and the terminal declined, withdrawn and closed. invitation_requested, invitation_sent and invitation_accepted are optional steps between onboarding and active; referral_pending and awaiting_escalation_approval hold a pending handoff and restore the originating state when resolved. Independent of the opportunity's recruitment status."
+    upper: upper.Status
+    cite: docs/review.md:11
+    not_to_confuse_with:
+      - term.volunteers.recruitment_status
 
   - id: term.volunteers.placement
     label: placement
-    definition: The accepted, consented assignment of a volunteer to a specific role or team following placement review and capacity confirmation; submitting interest is not a placement.
+    alt_labels: [active placement]
+    definition: The consented assignment of an accepted applicant to a receiving scope, active once onboarding completes. Acceptance alone is not a placement; changing it needs the applicant's agreement to a referral, and a new placement after completion needs a new linked consented application.
     upper: upper.Activity
-    cite: GLOSSARY.md:17
+    cite: docs/review.md:13
     not_to_confuse_with:
       - term.volunteers.placement_review
       - term.volunteers.volunteer
 
   - id: term.volunteers.onboarding
     label: onboarding
-    definition: The activity of bringing an accepted volunteer into an assigned role with orientation, documentation, and separately authorized access steps if needed.
+    definition: The lifecycle step after acceptance in which the applicant and receiving owner agree a small first task, success criteria, time and communication expectations, review contact and support needs. Invitations are separate, manual, separately authorized steps; a placement needing no extra access completes onboarding directly.
     upper: upper.Activity
-    cite: GLOSSARY.md:18
+    cite: docs/volunteer-guide.md:13
     not_to_confuse_with:
       - term.volunteers.placement
+      - term.volunteers.onboarding_capacity
+
+  - id: term.volunteers.referral
+    label: referral
+    definition: A reviewer's proposal to move an application to another receiving route. It needs the ask_each_time preference, enters referral_pending, and changes the receiving reviewer only after the applicant answers agree_referral with the current proposal_id; decline_referral keeps the current route.
+    upper: upper.Activity
+    cite: docs/review.md:13
+    not_to_confuse_with:
+      - term.volunteers.reviewer_escalation
+      - term.volunteers.referral_preference
+
+  - id: term.volunteers.reviewer_escalation
+    label: reviewer escalation
+    alt_labels: [escalation]
+    definition: A request to hand an application to another reviewer when the current one is unavailable (no designated reviewer, recorded absence, conflict of interest or expired response period). A distinct, already designated escalation approver decides; it changes only the reviewer, never the placement, and a timeout never approves it.
+    upper: upper.Activity
+    cite: docs/review.md:9
+    not_to_confuse_with:
+      - term.volunteers.referral
+
+  - id: term.volunteers.reviewer
+    label: reviewer
+    alt_labels: [designated reviewer, receiving reviewer]
+    definition: The role of a person with a written reviewer mandate who decides on assigned applications. GitHub team maintainer status, repository permissions, issue assignment or Project administration alone never confer it.
+    upper: upper.Role
+    cite: docs/leadership.md:7
+    not_to_confuse_with:
+      - term.volunteers.operator
+      - term.volunteers.reviewer_mandate
+
+  - id: term.volunteers.operator
+    label: operator
+    alt_labels: [maintainer and operator]
+    definition: The role that maintains the hub through reviewed pull requests, moderates intake for public-safe content, runs Project synchronization and reconciles Assignees with the audit. It holds no volunteer selection authority and records governance dependencies instead of guessing authority.
+    upper: upper.Role
+    cite: docs/operators.md:5
+    not_to_confuse_with:
+      - term.volunteers.reviewer
+
+  - id: term.volunteers.reviewer_mandate
+    label: reviewer mandate
+    alt_labels: [mandate]
+    definition: The written grant that lets one numeric GitHub account act as a reviewer, listing exact actions, receiving scope, fallback destinations, escalation approvers, availability verification date and approval reference. Accepting an application under it never authorizes membership, admin privileges, spending, contracts, legal filings or public representation.
+    upper: upper.Rule
+    cite: docs/leadership.md:7
+    not_to_confuse_with:
+      - term.volunteers.authority_policy
+      - term.volunteers.route
+
+  - id: term.volunteers.authority_policy
+    label: authority policy
+    alt_labels: [data/authority.v2.json]
+    definition: The fail-closed policy file holding reviewer mandates, routes, escalation approvers and the empty-route fallback. It stays disabled (enabled false) until a recorded organization decision supplies them; while inactive it permits only applicant withdrawal and cancellation of the applicant's pending referral.
+    upper: upper.Rule
+    cite: docs/review.md:7
+    not_to_confuse_with:
+      - term.volunteers.reviewer_mandate
+
+  - id: term.volunteers.route
+    label: route
+    alt_labels: [routing policy, approved route]
+    definition: An approved mapping from one canonical selected ID to ordered role and reviewer steps (team_reviewer, repository_maintainer, repository_lead, parent_team_reviewer, organization_fallback), each with its own approval reference. A selected scope with no route or an empty route stays unresolved; routes are never derived from team membership.
+    upper: upper.Rule
+    cite: docs/review.md:23
+    not_to_confuse_with:
+      - term.volunteers.empty_route_fallback
+      - term.volunteers.reviewer_mandate
+
+  - id: term.volunteers.empty_route_fallback
+    label: empty-route fallback
+    definition: The single organization-level fallback that the route resolver may select only for an explicit Help or No preference choice with no selected scope, and only after explicit approval. It never applies to a named scope whose route is missing or empty, and a reviewer cannot claim it by command.
+    upper: upper.Rule
+    cite: docs/identity-v2.md:27
+    not_to_confuse_with:
+      - term.volunteers.route
+
+  - id: term.volunteers.reviewer_availability
+    label: reviewer availability
+    alt_labels: [availability]
+    definition: "A reviewer's recorded disposition in a closed scheme: available, absent, conflict or unknown, verified within 30 days. Unknown, missing, future-dated or stale availability prevents decisions."
+    upper: upper.Status
+    cite: docs/review.md:7
+    not_to_confuse_with:
+      - term.volunteers.onboarding_capacity
+
+  - id: term.volunteers.numeric_account_id
+    label: numeric account ID
+    alt_labels: [github_user_id, applicant_id, actor_id]
+    definition: The positive numeric GitHub account ID that binds the applicant, reviewers, audit actor and pending recipient. Logins and reviewer aliases are display and routing labels only, so a rename or reused login cannot block withdrawal or inherit a mandate.
+    upper: upper.Identifier
+    cite: docs/identity-v2.md:5
+    not_to_confuse_with:
+      - term.volunteers.reviewer_alias
+
+  - id: term.volunteers.reviewer_alias
+    label: reviewer alias
+    alt_labels: [reviewer map key]
+    definition: A stable policy alias that routes and escalation lists use to name a reviewer entry in the authority policy. It is never assigned as a GitHub login without resolving its numeric account ID.
+    upper: upper.Identifier
+    cite: docs/identity-v2.md:11
+    not_to_confuse_with:
+      - term.volunteers.numeric_account_id
+
+  - id: term.volunteers.proposal_id
+    label: proposal ID
+    alt_labels: [proposal_id, pending_proposal_id]
+    definition: The source comment ID of a pending referral or escalation. Every resolution (agree_referral, decline_referral, approve_escalation, reject_escalation) must carry the proposal_id equal to the recorded pending_proposal_id, so a late answer cannot authorize a superseded proposal.
+    upper: upper.Identifier
+    cite: docs/identity-v2.md:58
+
+  - id: term.volunteers.case_handoff_grant
+    label: case handoff grant
+    alt_labels: [assignment_grant]
+    definition: The continuing authority created by a completed consented referral or an independently approved escalation, recorded with its origin reviewer, action and proposal ID. It stays conditional on both parties' current identity, mandate and availability and is revocable.
+    upper: upper.Rule
+    cite: docs/identity-v2.md:62
+    not_to_confuse_with:
+      - term.volunteers.route
+
+  - id: term.volunteers.decision_ledger
+    label: decision ledger
+    alt_labels: [audit ledger, bot record, volunteer-ledger:v2]
+    definition: The append-only bot state comments on an application, one bounded audit delta per accepted command, plus a replay cursor (the highest processed comment ID) that rejected commands advance. An operational audit, not tamper-proof storage; a visibly edited or legacy ledger stops for manual reconciliation.
+    upper: upper.Document
+    cite: docs/identity-v2.md:68
+
+  - id: term.volunteers.invitation_receipt
+    label: invitation receipt
+    definition: A public HTTP(S) reference that an operator records for invitation sent or accepted. It is the operator's attestation; the workflow does not verify the invitation, and automation never creates invitations or changes permissions.
+    upper: upper.Evidence
+    cite: docs/identity-v2.md:64
+
+  - id: term.volunteers.opportunity
+    label: opportunity
+    alt_labels: [opportunity record]
+    definition: A directory record for a work area that needs people, with role, skills, prerequisites, time commitment, beginner suitability, mentoring and onboarding capacity, openings, recruitment status, staffing need, priority rationale and routing policy. It describes a need, never a person, and is not a promise of placement.
+    upper: upper.WorkItem
+    cite: docs/model.md:9
+    not_to_confuse_with:
+      - term.volunteers.application
+
+  - id: term.volunteers.staffing_need
+    label: staffing need
+    definition: "An opportunity's classification in a closed scheme of separate values: confirmed_vacancy, additional_help_wanted, no_active_contributors, leader_needed, maintainer_needed, availability_unknown and recruitment_paused. Member count never establishes active contributors."
+    upper: upper.Classification
+    cite: docs/model.md:9
+    not_to_confuse_with:
+      - term.volunteers.recruitment_status
+
+  - id: term.volunteers.recruitment_status
+    label: recruitment status
+    alt_labels: [recruiting]
+    definition: "An opportunity's status in a closed scheme: recruiting, paused or filled. Accepting a person does not change an opening count by itself; opportunity records are updated by reviewed change when capacity changes."
+    upper: upper.Status
+    cite: schemas/directory.v1.schema.json:481
+    not_to_confuse_with:
+      - term.volunteers.application_state
+      - term.volunteers.staffing_need
+
+  - id: term.volunteers.onboarding_capacity
+    label: onboarding capacity
+    alt_labels: [receiving capacity]
+    definition: "Whether the receiving owner can onboard someone for an opportunity, in a closed scheme: confirmed, unavailable or unknown. Null or unknown means unknown, never zero; unconfirmed capacity means waiting."
+    upper: upper.Status
+    cite: docs/model.md:9
+    not_to_confuse_with:
+      - term.volunteers.mentoring_capacity
+      - term.volunteers.reviewer_availability
+
+  - id: term.volunteers.mentoring_capacity
+    label: mentoring capacity
+    definition: "Whether mentoring is available for an opportunity, in a closed scheme: confirmed, unavailable or unknown. Recommendations exclude opportunities whose required mentoring is unavailable; no named mentor is assumed available."
+    upper: upper.Status
+    cite: docs/model.md:11
+    not_to_confuse_with:
+      - term.volunteers.onboarding_capacity
+
+  - id: term.volunteers.verification_time
+    label: verification time
+    alt_labels: [verified_at]
+    definition: The as-of time at which a public directory entity and the directory as a whole were last checked against authenticated GitHub reads. A 30-day freshness threshold fails closed, and dates are not bumped without source checks.
+    upper: upper.Scope
+    cite: docs/operators.md:15
 
   - id: term.volunteers.planned_nonprofit
-    label: planned nonprofit
-    definition: An organizational legal-form status indicating Pick Your AI intends nonprofit operation without claiming completed incorporation or tax-exempt registration.
+    label: intended 501(c)(3) status
+    alt_labels: [planned nonprofit]
+    definition: The stated intent that Pick Your AI pursue US 501(c)(3) status. An intent only; the program neither solicits donations nor authorizes financial or legal commitments.
     upper: upper.Status
-    cite: GLOSSARY.md:19
+    cite: README.md:15
     not_to_confuse_with:
       - term.volunteers.legal_status_unverified
 
   - id: term.volunteers.legal_status_unverified
-    label: legal status unverified
-    definition: A verification status recording that the organization's legal entity status has not been independently confirmed; never treat as verified standing.
+    label: legal status not established
+    alt_labels: [legal status unverified]
+    definition: The verification status that incorporation, tax-exempt recognition, fiscal sponsorship and tax-deductible donation eligibility are not established by this program; never present as verified standing.
     upper: upper.Status
-    cite: GLOSSARY.md:20
+    cite: README.md:15
     not_to_confuse_with:
       - term.volunteers.planned_nonprofit
 
