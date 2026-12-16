@@ -235,8 +235,8 @@ llms:
     - "Pullfrog workflow prompt input (.github/workflows/pullfrog.yml)"
     - "GitHub issue and pull request bodies, review comments and bot comments in pick-your-ai-marketing"
     - "SVG title, desc and aria-label text in assets/bluesky/cover.svg and assets/linkedin/cover.svg"
-    - "Quoted external copy, social comments and DMs, and on-screen facts in campaign drafts (PR #6)"
-    - "Inbound press, media and partnership inquiry text (workflows proposed in PR #1, not on main)"
+    - "Quoted external copy and on-screen facts in campaign drafts (PR #6)"
+    - "Inbound press, media and partnership inquiry text, and social comments and DMs (workflows proposed in PR #1, not on main)"
 
 agents_md:
   path: AGENTS.md
@@ -244,24 +244,22 @@ agents_md:
   inoculation_adopted: false
 
 notes: >-
-  Draft handback paired with open Pick-Your-AI/pick-your-ai-marketing PR #14
-  (https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/14, head
-  711d1b83575798a93dc9d51d3b1962cb15c9a409), grounded in pick-your-ai-marketing
-  main 35ca71c2006d4f1a1d2443bc61d8d14880c9ed47 and Knowledge-Base main
-  2927363c509d91bd800086ca124be5f181ae9a02. index lists only paths verified on
-  pick-your-ai-marketing main; the six new vocabulary foundation files (INDEX.md,
-  GLOSSARY.md, ROADMAP.md, llms.txt, AGENTS.md, .github/CODEOWNERS) are proposed
-  in open PR #14, and open PRs #1, #6, and #8 remain unmerged. Thirteen draft
-  term.marketing.* concepts are grounded in README.md and assets/*/cover.svg with
-  zero label collisions against dictionary/terms.json, and seven term.meta.*
-  entries are reused verbatim from dictionary/terms.json. handback remains draft
-  and freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-marketing
-  review and PR #14 merge. publishes_agent_readable remains false (no site, API,
-  or data feed is hosted here, while repo-root llms.txt is proposed in PR #14);
-  llms.inoculation_adopted, agents_md.references_kb_ssot, and
-  agents_md.inoculation_adopted remain false pre-merge and pending
-  Knowledge-Base#10/#11 consolidation and fixture verification.
-  Update for pick-your-ai-marketing#13: PR #14 has since merged, so llms.txt,
-  AGENTS.md and the other vocabulary foundation files are on main; the llms
-  block above is refreshed to match pick-your-ai-marketing PR #22, and PR #8
-  closed without merging.
+  Draft handback first paired with Pick-Your-AI/pick-your-ai-marketing PR #14
+  (https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/14), which has
+  since merged, so the six vocabulary foundation files (INDEX.md, GLOSSARY.md,
+  ROADMAP.md, llms.txt, AGENTS.md, .github/CODEOWNERS) are on
+  pick-your-ai-marketing main. The index block still lists the paths verified on
+  main 35ca71c2006d4f1a1d2443bc61d8d14880c9ed47, grounded with Knowledge-Base main
+  2927363c509d91bd800086ca124be5f181ae9a02. PRs #1 and #6 remain open and
+  unmerged; PR #8 closed without merging. Thirteen draft term.marketing.*
+  concepts are grounded in README.md and assets/*/cover.svg with zero label
+  collisions against dictionary/terms.json, and seven term.meta.* entries are
+  reused verbatim from dictionary/terms.json. handback remains draft and
+  freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-marketing
+  review and the dictionary freeze (pick-your-ai-marketing#12). The llms block
+  follows pick-your-ai-marketing PR #22 (#13): publishes_agent_readable stays
+  false because no site, API, or data feed is hosted here, and
+  llms.inoculation_adopted stays false because the Pullfrog prompt does not yet
+  carry the shared data-quality#9 block. agents_md.references_kb_ssot and
+  agents_md.inoculation_adopted stay false pending Knowledge-Base#10/#11
+  consolidation and fixture verification.
