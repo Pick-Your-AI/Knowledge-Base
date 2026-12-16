@@ -687,6 +687,7 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
     <p>Anyone in the Discord server can ask to join the organization with <code>/join-org</code>. Signing in with GitHub tells the bridge exactly which account to invite, so nobody types a username.</p>
     <p>Any Organization Owner can press <b>Approve</b> or <b>Decline</b> on the card in <code>#owners-desk</code>, then writes why in a short form before it counts. Approving sends the real GitHub invitation. Once they accept it, their Discord account is already linked, so org-wide channels, Follow and contribute requests open up on the next sync.</p>
 <p>Check the GitHub and Discord accounts shown in the browser, enter the one-time code from your own Discord reply, then press <b>Continue</b> back in Discord. Existing members are linked. Anyone with a pending invitation is prompted to accept it.</p>
+    <p>If you chose the wrong account or an owner declined your request, see the <a href="#faq">FAQ</a>.</p>
 
   </div>
 </div></section>
@@ -1122,13 +1123,13 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
       <p>Run <code>/join-org</code> again. Use the newest link and code within 10 minutes, then select <b>Continue</b> in Discord.</p>
 
       <h3>I used the wrong GitHub account. How do I switch?</h3>
-      <p>If you haven't selected <b>Continue</b>, restart <code>/join-org</code>. If your request is awaiting review, ask an owner to decline it. When you retry, open the new link in a private window and check both usernames before entering the code.</p>
+      <p>If you haven't selected <b>Continue</b>, restart <code>/join-org</code>. If your request is awaiting review, ask an owner privately to decline it. When you retry, open the link in a private window and check both usernames before entering the code.</p>
 
       <h3>Can an owner let me retry early after a decline?</h3>
-      <p>No. You can send a new organization request <b>24 hours after the decline</b>. The wait applies to your Discord account even if you switch GitHub accounts. If you try sooner, the bot tells you when to retry.</p>
+      <p>Once the bot is updated, an owner can grant <b>one early retry</b> when declining your request or later. Otherwise, wait <b>24 hours after the decline</b>, even if you switch GitHub accounts. Run <code>/join-org</code> to sign in again and request approval.</p>
 
       <h3>What if an owner already approved the wrong GitHub account?</h3>
-      <p>If the invitation is pending, ask an owner privately to cancel it. The bot can still block a switch for seven days after it last paired your accounts. If you accepted, ask the owner to review your access and account link. Leaving the organization won't unlink your accounts.</p>
+      <p>Don't accept the invite. Ask an owner privately to cancel it or review your access if you've joined. Canceled invites can block a switch for up to seven days. Leaving won't unlink your accounts. After the update, owners can use <b>Reset GitHub link</b>. Wait for confirmation before retrying. Team access and mailboxes don't transfer automatically.</p>
     </div>
     <div>
       <h3>An owner approved me. Why can't I see <code>#opt-in-channels</code>?</h3>

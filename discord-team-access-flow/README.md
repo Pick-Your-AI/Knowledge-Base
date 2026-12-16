@@ -14,7 +14,7 @@ During the command rename, Discord may still show `/leave`. It opens the same pi
 
 Votes, reasons and requests stay in Discord and the bot's private storage, never in a public repository. See the [bot's privacy policy](https://pickyour.ai/legal#discord-bot-privacy).
 
-*Based on the bot's documentation as of December 14, 2026, the same date as the illustrated walkthrough.*
+*The illustrated walkthrough is based on the bot's documentation from December 14, 2026. The FAQ also covers the account recovery update.*
 
 ## The whole journey
 
@@ -55,7 +55,7 @@ Following never changes anything on GitHub, and you don't need to follow a team 
 3. Back in Discord, select **Continue**. Your request goes to the organization owners.
 4. If an owner approves, accept the [GitHub invitation](https://github.com/orgs/Pick-Your-AI/invitation) within seven days.
 
-Your Discord roles arrive by themselves after that. Already in the organization? The same command links your accounts. If you're declined, you can ask again after 24 hours.
+Your Discord roles appear after the next sync. Already in the organization? The same command links your accounts. If you chose the wrong account or an owner declined your request, see the [FAQ](#frequently-asked-questions).
 
 ## Joining a team
 
@@ -142,15 +142,15 @@ Run `/join-org` again. Use the newest link and code within 10 minutes, then sele
 
 ### I used the wrong GitHub account. How do I switch?
 
-If you haven't selected **Continue**, restart `/join-org`. If your request is awaiting review, ask an owner to decline it. When you retry, open the new link in a private window and check both usernames before entering the code.
+If you haven't selected **Continue**, restart `/join-org`. If your request is awaiting review, ask an owner privately to decline it. When you retry, open the link in a private window and check both usernames before entering the code.
 
 ### Can an owner let me retry early after a decline?
 
-No. You can send a new organization request **24 hours after the decline**. The wait applies to your Discord account even if you switch GitHub accounts. If you try sooner, the bot tells you when to retry.
+Once the bot is updated, an owner can grant **one early retry** when declining your request or later. Otherwise, wait **24 hours after the decline**, even if you switch GitHub accounts. Run `/join-org` to sign in again and request approval.
 
 ### What if an owner already approved the wrong GitHub account?
 
-If the invitation is pending, ask an owner privately to cancel it. The bot can still block a switch for seven days after it last paired your accounts. If you accepted, ask the owner to review your access and account link. Leaving the organization won't unlink your accounts.
+Don't accept the invite. Ask an owner privately to cancel it or review your access if you've joined. Canceled invites can block a switch for up to seven days. Leaving won't unlink your accounts. After the update, owners can use **Reset GitHub link**. Wait for confirmation before retrying. Team access and mailboxes don't transfer automatically.
 
 ### An owner approved me. Why can't I see `#opt-in-channels`?
 
