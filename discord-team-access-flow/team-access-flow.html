@@ -1116,17 +1116,23 @@ div.sel{display:flex;justify-content:space-between;padding:10px 12px}
 
 <section class="band" id="faq" tabindex="-1" aria-labelledby="faq-heading"><div class="wrap">
   <h2 id="faq-heading">Frequently asked questions</h2>
-  <div class="two">
+  <div class="two flip">
     <div>
       <h3>My sign-in link expired. What should I do?</h3>
       <p>Run <code>/join-org</code> again. Use the newest link and code within 10 minutes, then select <b>Continue</b> in Discord.</p>
 
       <h3>I used the wrong GitHub account. How do I switch?</h3>
-      <p>Before you select <b>Continue</b>, you can start over immediately. If your request is awaiting review, ask an organization owner to decline it. You can reapply <b>24 hours after the decline</b>. To retry, run <code>/join-org</code> from the same Discord account. Open the sign-in link in a private browser window and check both usernames before entering the code. If the wrong account is already invited or linked, ask an owner privately to cancel the invitation or review the link.</p>
+      <p>If you haven't selected <b>Continue</b>, restart <code>/join-org</code>. If your request is awaiting review, ask an owner to decline it. When you retry, open the new link in a private window and check both usernames before entering the code.</p>
+
+      <h3>Can an owner let me retry early after a decline?</h3>
+      <p>No. You can send a new organization request <b>24 hours after the decline</b>. The wait applies to your Discord account even if you switch GitHub accounts. If you try sooner, the bot tells you when to retry.</p>
+
+      <h3>What if an owner already approved the wrong GitHub account?</h3>
+      <p>If the invitation is pending, ask an owner privately to cancel it. The bot can still block a switch for seven days after it last paired your accounts. If you accepted, ask the owner to review your access and account link. Leaving the organization won't unlink your accounts.</p>
     </div>
     <div>
       <h3>An owner approved me. Why can't I see <code>#opt-in-channels</code>?</h3>
-      <p>Sign in to the GitHub account you verified and <a href="https://github.com/orgs/Pick-Your-AI/invitation">accept the invitation</a> within seven days. The channel appears when the bot syncs your Discord roles.</p>
+      <p><a href="https://github.com/orgs/Pick-Your-AI/invitation">Accept the invitation</a> within seven days using the GitHub account you verified. The bot then syncs your roles.</p>
 
       <h3>I can chat in a team's channel. How do I get repository access?</h3>
       <p>Following a channel lets you read and chat in Discord. In <code>#opt-in-channels</code>, choose <b>Ask to join a team</b>. Once you're approved, you get the team's GitHub permissions.</p>
