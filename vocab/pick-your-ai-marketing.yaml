@@ -267,8 +267,9 @@ notes: >-
   (https://github.com/Pick-Your-AI/pick-your-ai-marketing/pull/14), which has
   since merged, so the six vocabulary foundation files (INDEX.md, GLOSSARY.md,
   ROADMAP.md, llms.txt, AGENTS.md, .github/CODEOWNERS) are on
-  pick-your-ai-marketing main. The index block still lists the paths verified on
-  main 35ca71c2006d4f1a1d2443bc61d8d14880c9ed47, grounded with Knowledge-Base main
+  pick-your-ai-marketing main. The index block lists the files verified on
+  pick-your-ai-marketing main 3564557280815083bcfebcad2b84196d3d5bdb3c, and the
+  dictionary is pinned at Knowledge-Base main
   2927363c509d91bd800086ca124be5f181ae9a02. PRs #1 and #6 remain open and
   unmerged; PR #8 closed without merging. Thirteen draft term.marketing.*
   concepts are grounded in README.md and assets/*/cover.svg with zero label
