@@ -62,6 +62,10 @@ index:
     what: "Public scope: organization, repository, workstream, dates, Project, role and merge target filters, with their versions."
   - path: packages/contracts/src/pull-request-merge-target.ts
     what: The exact branch name a pull request merged into.
+  - path: packages/contracts/src/public-project-context.ts
+    what: Project IDs bound to a contribution at the event or at the current read, with unknown membership kept explicit.
+  - path: packages/contracts/src/pull-request-decision-history.ts
+    what: A pull request's closing, reopening and merging decisions as seen in one scan.
   - path: packages/contracts/src/public-windows.ts
     what: Named public window periods (7d, 30d, 90d, month, quarter, year, all).
   - path: docs/public-date-windows.md
@@ -267,7 +271,6 @@ terms:
     label: "occurrence time"
     alt_labels:
       - "occurredAt"
-      - "occurrence time"
     definition: "The source event time (occurredAt). Keep it null when unknown, even if the collector recorded the event."
     upper: upper.Scope
     cite: "packages/contracts/src/v1/schemas.ts:133"
@@ -279,7 +282,6 @@ terms:
     label: "observation time"
     alt_labels:
       - "observedAt"
-      - "observation time"
     definition: "When the collector recorded the event (observedAt). Every source event requires this timestamp."
     upper: upper.Scope
     cite: "packages/contracts/src/v1/schemas.ts:134"
