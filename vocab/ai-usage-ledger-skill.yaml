@@ -2,7 +2,7 @@
 # Grounded in ai-usage-ledger-skill main at 41b0fcad7b07dd1fecc03cdce8736155f7c18e33 (2026-12-14)
 # and paired with open source-repo PR https://github.com/Pick-Your-AI/pick-your-ai-skills-usage-ledger/pull/5.
 repo: ai-usage-ledger-skill
-lead: "@CompleteDotTech"
+lead: "@Pick-Your-AI/review-leads"
 handback: draft
 issues:
   index: https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/issues/13
@@ -209,7 +209,7 @@ terms:
   - id: term.ledger.priced_as_model
     label: priced-as model
     definition: Model whose list-price row is applied to price an event; may be an explicit sibling model when marked assumed.
-    upper: upper.Offering
+    upper: upper.Artifact
     cite: references/log-formats.md:88; SKILL.md:103
     not_to_confuse_with:
       - term.ledger.configured_model
@@ -257,12 +257,12 @@ terms:
   - id: term.ledger.invocation_kind
     label: invocation kind
     definition: Execution role of a recorded event, either main (primary session) or subagent (spawned child agent).
-    upper: upper.Role
+    upper: upper.Classification
     cite: references/log-formats.md:88; SKILL.md:263
 
   - id: term.ledger.input_uncached_tokens
     label: input uncached tokens
-    definition: Fresh non-cached prompt tokens (0 to 9007199254740991), normalized from tool-specific inclusive or exclusive input counts.
+    definition: Fresh non-cached prompt tokens, normalized from tool-specific inclusive or exclusive input counts.
     unit: tokens
     upper: upper.Measurement
     cite: SKILL.md:301; scripts/ledger_store.py:35
@@ -280,7 +280,7 @@ terms:
 
   - id: term.ledger.cache_write_tokens
     label: cache write tokens
-    definition: Prompt tokens written to provider prompt cache, split into 5-minute (1.25x) and 1-hour (2x) TTL buckets where recorded.
+    definition: Prompt tokens written to provider prompt cache, split into cache_write_5m and cache_write_1h by cache TTL where recorded.
     unit: tokens
     upper: upper.Measurement
     cite: SKILL.md:301; scripts/ledger_store.py:35-36
@@ -322,13 +322,24 @@ terms:
 
   - id: term.ledger.api_equivalent_cost_usd
     label: API-equivalent cost USD
-    definition: Estimated USD cost (cost_usd / api_cost_usd) computed by multiplying tokens by snapshot list prices; explicitly not an invoice.
+    definition: "Estimated USD cost (api_cost_usd) computed by report from token counts and the pricing snapshot's list rates; explicitly not an invoice."
     unit: USD
     upper: upper.Measurement
-    cite: SKILL.md:53,301; scripts/ledger_store.py:37
+    cite: SKILL.md:53,301; references/log-formats.md:88; scripts/compile_ai_logs.py:1419
     not_to_confuse_with:
+      - term.ledger.logged_cost_usd
       - term.ledger.reported_charge_usd
       - term.ledger.cache_savings_usd
+
+  - id: term.ledger.logged_cost_usd
+    label: logged cost USD
+    definition: "Cost the harness log itself recorded for a call or session (cost_usd); null when the log has none; not a list-price estimate."
+    unit: USD
+    upper: upper.Measurement
+    cite: scripts/ledger_store.py:37; scripts/compile_ai_logs.py:1141
+    not_to_confuse_with:
+      - term.ledger.api_equivalent_cost_usd
+      - term.ledger.reported_charge_usd
 
   - id: term.ledger.reported_charge_usd
     label: reported charge USD
@@ -470,4 +481,4 @@ agents_md:
   references_kb_ssot: false
   inoculation_adopted: false
 
-notes: "Draft hand-back covering issues #13, #14, #15, and #17, grounded in Pick-Your-AI/ai-usage-ledger-skill main at 41b0fcad7b07dd1fecc03cdce8736155f7c18e33 and paired with open source-repo PR https://github.com/Pick-Your-AI/pick-your-ai-skills-usage-ledger/pull/5 (which adds .github/CODEOWNERS, INDEX.md, GLOSSARY.md, llms.txt, SKILL.md/openai.yaml inoculation, and synthetic injection tests). handback remains draft, freeze_request stays empty, and inoculation_adopted remains false until @CompleteDotTech reviews and merges PR #5 and Knowledge-Base#16 freezes terms. Rebase after Knowledge-Base PR #93 lands."
+notes: "Draft hand-back covering issues #13, #14, #15, and #17, grounded in Pick-Your-AI/pick-your-ai-skills-usage-ledger main at 41b0fcad7b07dd1fecc03cdce8736155f7c18e33 and paired with open source-repo PR https://github.com/Pick-Your-AI/pick-your-ai-skills-usage-ledger/pull/5 (which adds .github/CODEOWNERS, INDEX.md, GLOSSARY.md, llms.txt, SKILL.md/openai.yaml inoculation, and synthetic injection tests). handback remains draft, freeze_request stays empty, and inoculation_adopted remains false until the source-repo CODEOWNERS review and merge PR #5 and Knowledge-Base#16 freezes terms. Rebase after Knowledge-Base PR #93 lands."
