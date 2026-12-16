@@ -257,7 +257,9 @@ notes: >-
   reused verbatim from dictionary/terms.json. handback remains draft and
   freeze_request stays empty pending @Pick-Your-AI/lead-maintainers-marketing
   review and the dictionary freeze (pick-your-ai-marketing#12). The llms block
-  follows pick-your-ai-marketing PR #22 (#13): publishes_agent_readable stays
+  (pick-your-ai-marketing#13) names only files on pick-your-ai-marketing main
+  (llms.txt, .github/workflows/pullfrog.yml, assets/*/cover.svg) and the open
+  proposals PR #1 and PR #6: publishes_agent_readable stays
   false because no site, API, or data feed is hosted here, and
   llms.inoculation_adopted stays false because the Pullfrog prompt does not yet
   carry the shared data-quality#9 block. agents_md.references_kb_ssot and
