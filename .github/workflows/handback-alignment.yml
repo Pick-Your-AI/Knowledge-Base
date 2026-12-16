@@ -1,0 +1,46 @@
+name: handback-alignment
+# Compares each vocab/<repo>.yaml with its CODEOWNERS line, its tracker and epic checklist rows and the
+# local documents it declares on the live repository's default branch (Knowledge-Base#75).
+# Pull requests check only the hand-backs they add or change, so another repository's state can't fail an
+# unrelated pull request. The weekly and manual runs check every hand-back. Read-only.
+on:
+  pull_request:
+    paths:
+      - "vocab/*.yaml"
+      - "dictionary/epics.json"
+      - "scripts/check_handback_alignment.py"
+      - ".github/workflows/handback-alignment.yml"
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Check hand-back alignment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          scope=()
+          if [ "$EVENT" = pull_request ]; then
+            # A change to the checker itself or to the checklist list re-checks every hand-back.
+            if ! git diff --quiet "origin/$BASE_REF...HEAD" -- dictionary/epics.json \
+                 scripts/check_handback_alignment.py .github/workflows/handback-alignment.yml; then
+              echo "Checker or checklist list changed: checking every hand-back"
+            else
+              scope=(--changed-from "origin/$BASE_REF")
+            fi
+          fi
+          python3 scripts/check_handback_alignment.py "${scope[@]}" --summary "$GITHUB_STEP_SUMMARY"
