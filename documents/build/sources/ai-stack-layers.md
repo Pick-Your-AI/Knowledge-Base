@@ -33,7 +33,7 @@ These are not the contract **tiers** (T0–T6). Tiers are the decision steps a b
 2. **Compare only within a layer.** MCP (L4), LangGraph (L3) and Bedrock (L7) stack on each other; they are not alternatives.
 3. **A vendor is a group of products**, never a row in a comparison. "Anthropic" appears on six layers.
 4. **L6 is a tested label** (pick-your-ai-cloud-agents#19): agent-specific execution service, plus a deploy/invoke/operate lifecycle, plus at least one agent-ops facility beyond inference. Missing evidence gives "unresolved", not "failed".
-5. **Names repeat across layers.** "Claude", "Gemini", "Triton", "Bedrock" and "Copilot" each name products on two to five layers. Titles must say which one is meant (see the ambiguous-label entries below). Boundary cases keep the snapshot's verdict: [Copilot Studio](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/6b618a3c529741e00625dd5e54aaf7208194349d/research/ai-stack/products/copilot-studio.md) is L1 with its L6 test unresolved (lifecycle API not read), and Gemini has an L6 product, [Gemini Enterprise Agent Runtime](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/6b618a3c529741e00625dd5e54aaf7208194349d/research/ai-stack/products/gemini-enterprise-agent-runtime.md), besides the L1 Gemini Enterprise workspace.
+5. **Names repeat across layers.** "Claude", "Gemini", "Triton" and "Bedrock" each name products on two to five layers; "Copilot" names several separate L1 products plus one unresolved L6 candidate. Titles must say which one is meant (see [`dictionary/ambiguous_labels.json`](../../dictionary/ambiguous_labels.json)). Boundary cases keep the snapshot's verdict: [Copilot Studio](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/6b618a3c529741e00625dd5e54aaf7208194349d/research/ai-stack/products/copilot-studio.md) is L1 with its L6 test unresolved (lifecycle API not read), and Gemini has an L6 product, [Gemini Enterprise Agent Runtime](https://github.com/Pick-Your-AI/pick-your-ai-research/blob/6b618a3c529741e00625dd5e54aaf7208194349d/research/ai-stack/products/gemini-enterprise-agent-runtime.md), besides the L1 Gemini Enterprise workspace.
 
 ## Mapping: contract tiers (T0–T6) → stack layers (L0–L16)
 
@@ -45,11 +45,11 @@ Mapped through each component kind in `contracts/v1/schemas/component-registry.j
 | T1 Models | model → L9 · context_policy → setting on L7/L8 · model_provider → *a vendor* (a group of products across layers, not a layer) |
 | T2 Infrastructure | inference_engine → L8 · hosting_platform → L14 (L7 when it is a hosted API) · compute_profile → L14 · accelerator → L16 · storage → L14 |
 | T3 Knowledge & Retrieval | embedding_model → L9 · vector_database, knowledge_base, data_source → L5 · rag_pipeline → L3 |
-| T4 Agents & Integrations | agent_framework → L3 · mcp_server → L4 · tool, memory_store, integration → L5 · **(missing) managed agent platform → L6 · agent definition → L2** |
+| T4 Agents & Integrations | agent_framework → L3 · mcp_server → L5 (speaks the L4 MCP protocol) · tool, memory_store, integration → L5 · **(missing) managed agent platform → L6 · agent definition → L2** |
 | T5 Training & Fine-Tuning | training_framework → L10 · training_compute → L14 · fine_tuned_model → L9 · training_dataset → *data, not a layer* |
 | T6 Deployment & Operations | guardrail, evaluation_suite, monitoring_stack → L5 · deployment_target → L14 or L6 · cost_policy → *policy, not a layer* |
 
-**L11, L12, L13 and L15** (kernels, GPU runtime/compiler, drivers/OS, ISA) have no component kind. They are implied by the accelerator and inference engine a builder picks, and are deliberately below the decision line.
+**L4, L11, L12, L13 and L15** (protocols, kernels, GPU runtime/compiler, drivers/OS, ISA) have no component kind. L4 is a property of components (an MCP server speaks MCP), not a pick of its own; the rest are implied by the accelerator and inference engine a builder picks, and are deliberately below the decision line.
 
 **Gaps found:** there is no kind for **L6 managed agent platform** (the subject of cloud-agents#11) or **L2 agent definition**. `model_provider` is a vendor in this model (the same collision as Knowledge-Base#57).
 
