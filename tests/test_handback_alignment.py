@@ -1,6 +1,7 @@
 """Offline tests for scripts/check_handback_alignment.py with a fake GitHub API (Knowledge-Base#75)."""
 import importlib.util
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -64,8 +65,8 @@ class HandbackAlignmentTests(unittest.TestCase):
         self.routes[f"/repositories/{repo_id}/contents/{path}?ref={branch}"] = (
             status, {"type": kind, "path": path} if status == 200 else None)
 
-    def vocab(self, name="example", stage="ready", lead=LEAD, docs=DOCS):
-        lines = [f"repo: {name}", f'lead: "{lead}"', f"handback: {stage}", "issues:", ISSUES]
+    def vocab(self, name="example", stage="ready", lead=LEAD, docs=DOCS, issues=ISSUES):
+        lines = [f"repo: {name}", f'lead: "{lead}"', f"handback: {stage}", "issues:", issues]
         if docs is not None:
             lines.append("local_docs:")
             lines += [f"  {k}: {v}" for k, v in docs.items()]
@@ -197,6 +198,59 @@ class HandbackAlignmentTests(unittest.TestCase):
         self.assertEqual(self.run_check(), [])
         self.assertTrue(any("resolved by ID 101 to Pick-Your-AI/example-renamed" in n for n in self.notes))
         self.assertIn("/repositories/101/contents/GLOSSARY.md?ref=main", self.calls)
+
+    def test_renamed_repository_without_redirect_uses_its_issue_links(self):
+        # The old name no longer resolves at all; the hand-back's issue links name the current repository.
+        self.vocab(issues=ISSUES.replace("/example/", "/example-new/"))
+        del self.routes["/repos/Pick-Your-AI/example"]
+        self.repo("example-new", 202, "Pick-Your-AI/example-new")
+        for path in DOCS.values():
+            self.doc(202, path)
+        self.assertEqual(self.run_check(), [])
+        self.assertTrue(any("using Pick-Your-AI/example-new (ID 202) from its issues links" in n for n in self.notes))
+        del self.routes["/repositories/202/contents/GLOSSARY.md?ref=main"]
+        self.assertEqual(self.codes(self.run_check()), [("error", "handback_doc_missing")])
+
+    def test_issue_links_that_disagree_leave_the_repository_unknown(self):
+        mixed = ISSUES.replace("example/issues/1", "first/issues/1").replace("example/issues/2", "second/issues/2")
+        self.vocab(issues=mixed)
+        del self.routes["/repos/Pick-Your-AI/example"]
+        findings = self.run_check()
+        self.assertEqual(self.codes(findings), [("unknown", "handback_source_unknown")])
+        self.assertIn("HTTP 404", findings[0].detail)
+
+    def test_issue_links_are_not_used_when_the_name_is_only_unreadable(self):
+        # A 403 means "can't see it", not "gone": don't switch repositories.
+        self.vocab(issues=ISSUES.replace("/example/", "/example-new/"))
+        self.repo("example", 0, "", status=403)
+        self.repo("example-new", 202, "Pick-Your-AI/example-new")
+        self.assertEqual(self.codes(self.run_check()), [("unknown", "handback_source_unknown")])
+        self.assertNotIn("/repos/Pick-Your-AI/example-new", self.calls)
+
+    def test_changed_from_selects_only_changed_handbacks(self):
+        def git(*args):
+            subprocess.run(["git", "-C", str(self.root), *args], check=True, capture_output=True,
+                           env={"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
+                                "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid",
+                                "HOME": str(self.root), "PATH": "/usr/bin:/bin:/usr/local/bin"})
+        self.vocab("kept")
+        self.vocab("removed")
+        git("init", "-q", "-b", "main")
+        git("add", "-A")
+        git("commit", "-q", "-m", "base")
+        git("branch", "base")
+        self.vocab("kept", stage="draft")
+        self.vocab("added")
+        (self.root / "vocab/removed.yaml").unlink()
+        (self.root / "vocab/_template.yaml").write_text("repo: x\n", encoding="utf-8")
+        git("add", "-A")
+        git("commit", "-q", "-m", "change")
+        names = [p.name for p in align.vocab_files(self.root, changed_from="base")]
+        self.assertEqual(sorted(names), ["added.yaml", "kept.yaml"])
+        git("checkout", "-q", "base")
+        self.assertEqual(align.vocab_files(self.root, changed_from="base"), [])
+        with self.assertRaises(SystemExit):
+            align.vocab_files(self.root, changed_from="no-such-ref")
 
     def test_correction_clears_the_finding(self):
         self.vocab(docs={**DOCS, "glossary": "GLOSARY.md"})

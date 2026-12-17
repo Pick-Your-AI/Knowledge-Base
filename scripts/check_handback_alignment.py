@@ -10,7 +10,9 @@ compares every public hand-back with the things it points at and reports where t
      the tracker and on every epic listed in `dictionary/epics.json`.
   3. Local documents: each declared `local_docs` path exists on the default branch of the live
      repository. The repository is looked up under the hand-back key, then read by its immutable
-     ID, so a renamed repository keeps its original hand-back file and row and still passes.
+     ID, so a renamed repository keeps its original hand-back file and row and still passes. When
+     the original name no longer resolves at all, the one repository named by the hand-back's own
+     `issues` links is used instead.
 
 A hand-back is assessed against its declared stage: a missing document is an error for `ready`
 and a warning for `draft`. A source that cannot be read (no access, rate limit, network) is
@@ -55,6 +57,7 @@ API = "https://api.github.com"
 LOCAL_DOCS = ("index", "glossary", "roadmap")
 HANDLE = re.compile(r"@[A-Za-z0-9-]+(?:/[A-Za-z0-9-]+)?")
 COMMENT = re.compile(r"<!--.*?-->", re.S)
+ISSUE_URL = re.compile(r"^https://github\.com/([A-Za-z0-9-]+)/([A-Za-z0-9._-]+)/issues/\d+/?$")
 SEVERITIES = ("error", "warning", "unknown")
 
 
@@ -183,19 +186,40 @@ class Checker:
                 self.add("warning", "handback_row_duplicate", where,
                          f"issue #{n} has {counts[key]} checklist rows `{key}`; keep one")
 
-    def check_docs(self, where, key, stage, local_docs):
+    def issue_repos(self, issue_links):
+        """Repository names that the hand-back's own `issues` links point at, in this organization."""
+        names = set()
+        for url in (issue_links or {}).values():
+            m = ISSUE_URL.match(str(url or "").strip())
+            if m and m.group(1).lower() == self.org.lower():
+                names.add(m.group(2))
+        return names
+
+    def check_docs(self, where, key, stage, local_docs, issue_links=None):
         declared = [(k, local_docs[k].strip()) for k in LOCAL_DOCS
                     if isinstance(local_docs.get(k), str) and local_docs[k].strip()]
         if not declared:
             return
         resolved = self.repo(key)
+        via_links = False
+        if resolved == 404:
+            # No repository answers to the original name any more (for example, the rename redirect was
+            # lost). Fall back to the one repository the hand-back's own issue links name, if they agree.
+            linked = self.issue_repos(issue_links) - {key}
+            if len(linked) == 1:
+                current = linked.pop()
+                fallback = self.repo(current)
+                if isinstance(fallback, tuple):
+                    self.notes.append(f"NOTE {where}: {self.org}/{key} not found; using {fallback[1] or current} "
+                                      f"(ID {fallback[0]}) from its issues links")
+                    resolved, via_links = fallback, True
         if not isinstance(resolved, tuple):
             self.add("unknown", "handback_source_unknown", where,
                      f"could not read repository {self.org}/{key} (HTTP {resolved or 'error'}); "
                      f"local_docs not checked")
             return
         repo_id, full_name, branch = resolved
-        if full_name and full_name.lower() != f"{self.org}/{key}".lower():
+        if not via_links and full_name and full_name.lower() != f"{self.org}/{key}".lower():
             self.notes.append(f"NOTE {where}: resolved by ID {repo_id} to {full_name}")
         severity = "error" if stage == "ready" else "warning"
         for k, path in declared:
@@ -236,7 +260,9 @@ class Checker:
             self.check_owner(where, v.get("lead"), owners)
             self.check_rows(where, key, issues)
             ld = v.get("local_docs")
-            self.check_docs(where, key, stage, ld if isinstance(ld, dict) else {})
+            links = v.get("issues")
+            self.check_docs(where, key, stage, ld if isinstance(ld, dict) else {},
+                            links if isinstance(links, dict) else {})
         return self.findings
 
 
