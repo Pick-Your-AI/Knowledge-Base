@@ -29,10 +29,12 @@ jobs:
       - run: pip install pyyaml==6.0.5
       - name: Check hand-back alignment
         env:
-          # The workflow token reads public repositories only. A private repository with a hand-back here
-          # reads as UNKNOWN unless the optional HANDBACK_READ_TOKEN secret (read-only: contents and
-          # metadata on the organization's repositories) is set.
-          GH_TOKEN: ${{ secrets.HANDBACK_READ_TOKEN || github.token }}
+          # The workflow token reads public repositories only, so a private repository with a hand-back here
+          # reads as UNKNOWN. The optional HANDBACK_READ_TOKEN secret is used only by the scheduled and manual
+          # runs on main, never by pull requests, which run their own copy of this file and the checker.
+          # If an owner adds it: a fine-grained token, read-only contents and metadata, limited to the
+          # private repositories that hand back here, ideally as an environment secret limited to main.
+          GH_TOKEN: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.HANDBACK_READ_TOKEN || github.token }}
           EVENT: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
         run: |
@@ -42,6 +44,8 @@ jobs:
             if ! git diff --quiet "origin/$BASE_REF...HEAD" -- dictionary/epics.json \
                  scripts/check_handback_alignment.py .github/workflows/handback-alignment.yml; then
               echo "Checker or checklist list changed: checking every hand-back"
+              # Another repository this run can't read doesn't fail a pull request that didn't change its hand-back.
+              scope=(--blocking-from "origin/$BASE_REF")
             else
               scope=(--changed-from "origin/$BASE_REF")
             fi

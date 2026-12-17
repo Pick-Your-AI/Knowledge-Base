@@ -221,6 +221,29 @@ class HandbackAlignmentTests(unittest.TestCase):
         self.assertIn("private repository", findings[0].detail)
         self.assertEqual(align.EXIT[align.outcome(findings)], 3)
 
+    def test_unreadable_source_fails_only_changed_handbacks_when_scoped(self):
+        with (self.root / ".github/CODEOWNERS").open("a", encoding="utf-8") as fh:
+            fh.write(f"/vocab/other.yaml  {LEAD}\n")
+        self.vocab("other")
+        self.repo("other", 0, "", status=403)
+        self.vocab()
+        findings = self.run_check()
+        self.assertEqual(align.outcome(findings), "INCONCLUSIVE")
+        findings = align.scope_unknowns(findings, {"vocab/example.yaml"})
+        self.assertEqual(self.codes(findings), [("warning", "handback_source_unknown")])
+        self.assertEqual(align.outcome(findings), "PASS")
+        findings = self.run_check()
+        findings = align.scope_unknowns(findings, {"vocab/other.yaml"})
+        self.assertEqual(align.outcome(findings), "INCONCLUSIVE")
+        self.repo("example", 0, "", status=0)
+        self.repo("other", 300, "Pick-Your-AI/other")
+        for path in DOCS.values():
+            self.doc(300, path)
+        self.routes[f"/repos/{KB}/issues/5"] = (502, None)
+        findings = self.run_check()
+        findings = align.scope_unknowns(findings, set())
+        self.assertEqual(align.outcome(findings), "INCONCLUSIVE")  # this repository's own issues still block
+
     def test_issue_links_that_disagree_leave_the_repository_unknown(self):
         mixed = ISSUES.replace("example/issues/1", "first/issues/1").replace("example/issues/2", "second/issues/2")
         self.vocab(issues=mixed)

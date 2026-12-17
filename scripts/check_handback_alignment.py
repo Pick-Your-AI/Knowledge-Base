@@ -292,6 +292,20 @@ def vocab_files(root, names=None, changed_from=None):
     return files
 
 
+def scope_unknowns(findings, changed):
+    """Keep an unreadable source from failing a pull request that didn't change its hand-back.
+
+    A pull request that changes the checker re-checks every hand-back. Another repository that the
+    workflow can't read (a private one, say) is no fault of that pull request, so its UNKNOWN finding
+    becomes a warning there; the weekly and manual runs still report it as UNKNOWN. UNKNOWN findings
+    on hand-backs the pull request changed, and on this repository's own issues, still block.
+    """
+    return [Finding("warning", f.code, f.where,
+                    f.detail + "; this pull request doesn't change that hand-back, so it doesn't fail it")
+            if f.severity == "unknown" and f.where.startswith("vocab/") and f.where not in changed else f
+            for f in findings]
+
+
 def outcome(findings):
     """FAIL on any error; INCONCLUSIVE when a source could not be read; otherwise PASS."""
     severities = {f.severity for f in findings}
@@ -317,10 +331,15 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("files", nargs="*", help="vocab/<file>.yaml paths (default: all)")
     ap.add_argument("--changed-from", metavar="REF", help="only hand-backs added or changed since REF")
+    ap.add_argument("--blocking-from", metavar="REF",
+                    help="check every hand-back, but an unreadable source only fails hand-backs changed since REF")
     ap.add_argument("--summary", metavar="PATH", help="also append a Markdown report to PATH")
     a = ap.parse_args(argv)
     try:
         files = vocab_files(ROOT, a.files or None, a.changed_from)
+        changed = None
+        if a.blocking_from:
+            changed = {str(p.relative_to(ROOT)) for p in vocab_files(ROOT, changed_from=a.blocking_from)}
     except SystemExit as e:
         print(f"ERROR {e}", file=sys.stderr)
         return 2
@@ -331,6 +350,8 @@ def main(argv=None):
     checker = Checker(ROOT, GitHub(token), kb_repo=os.environ.get("GITHUB_REPOSITORY"))
     try:
         findings = checker.run(files)
+        if changed is not None:
+            findings = scope_unknowns(findings, changed)
     except SystemExit as e:
         print(f"ERROR {e}", file=sys.stderr)
         return 2
