@@ -454,7 +454,7 @@ terms:
 roadmap: []
 freeze_request: []
 codeowners:
-  - "@CompleteDotTech"
+  - "@Pick-Your-AI/review-leads"
 
 llms:
   publishes_agent_readable: true
