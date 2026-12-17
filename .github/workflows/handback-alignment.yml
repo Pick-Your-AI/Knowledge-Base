@@ -29,7 +29,10 @@ jobs:
       - run: pip install pyyaml==6.0.5
       - name: Check hand-back alignment
         env:
-          GH_TOKEN: ${{ github.token }}
+          # The workflow token reads public repositories only. A private repository with a hand-back here
+          # reads as UNKNOWN unless the optional HANDBACK_READ_TOKEN secret (read-only: contents and
+          # metadata on the organization's repositories) is set.
+          GH_TOKEN: ${{ secrets.HANDBACK_READ_TOKEN || github.token }}
           EVENT: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
         run: |

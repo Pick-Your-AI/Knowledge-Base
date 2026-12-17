@@ -211,6 +211,16 @@ class HandbackAlignmentTests(unittest.TestCase):
         del self.routes["/repositories/202/contents/GLOSSARY.md?ref=main"]
         self.assertEqual(self.codes(self.run_check()), [("error", "handback_doc_missing")])
 
+    def test_unreadable_issue_link_repository_stays_unknown_and_says_so(self):
+        # A private repository answers 404 to a token that can't read it.
+        self.vocab(issues=ISSUES.replace("/example/", "/example-new/"))
+        del self.routes["/repos/Pick-Your-AI/example"]
+        findings = self.run_check()
+        self.assertEqual(self.codes(findings), [("unknown", "handback_source_unknown")])
+        self.assertIn("Pick-Your-AI/example-new from its issues links (HTTP 404)", findings[0].detail)
+        self.assertIn("private repository", findings[0].detail)
+        self.assertEqual(align.EXIT[align.outcome(findings)], 3)
+
     def test_issue_links_that_disagree_leave_the_repository_unknown(self):
         mixed = ISSUES.replace("example/issues/1", "first/issues/1").replace("example/issues/2", "second/issues/2")
         self.vocab(issues=mixed)

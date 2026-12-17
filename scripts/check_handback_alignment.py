@@ -202,6 +202,7 @@ class Checker:
             return
         resolved = self.repo(key)
         via_links = False
+        tried = ""
         if resolved == 404:
             # No repository answers to the original name any more (for example, the rename redirect was
             # lost). Fall back to the one repository the hand-back's own issue links name, if they agree.
@@ -213,10 +214,13 @@ class Checker:
                     self.notes.append(f"NOTE {where}: {self.org}/{key} not found; using {fallback[1] or current} "
                                       f"(ID {fallback[0]}) from its issues links")
                     resolved, via_links = fallback, True
+                else:
+                    tried = f" or {self.org}/{current} from its issues links (HTTP {fallback or 'error'})"
         if not isinstance(resolved, tuple):
+            hint = "; a private repository needs a token that can read it" if 404 in (resolved,) else ""
             self.add("unknown", "handback_source_unknown", where,
-                     f"could not read repository {self.org}/{key} (HTTP {resolved or 'error'}); "
-                     f"local_docs not checked")
+                     f"could not read repository {self.org}/{key} (HTTP {resolved or 'error'}){tried}; "
+                     f"local_docs not checked{hint}")
             return
         repo_id, full_name, branch = resolved
         if not via_links and full_name and full_name.lower() != f"{self.org}/{key}".lower():
