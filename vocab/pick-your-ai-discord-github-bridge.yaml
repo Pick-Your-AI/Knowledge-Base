@@ -1,0 +1,87 @@
+repo: pick-your-ai-discord-github-bridge   # original name; the repository is now pick-your-ai-worker-discord-bridge
+lead: "@Pick-Your-AI/organization-maintainers"
+handback: draft
+issues:
+  index: https://github.com/Pick-Your-AI/pick-your-ai-worker-discord-bridge/issues/9
+  glossary: https://github.com/Pick-Your-AI/pick-your-ai-worker-discord-bridge/issues/10
+  codeowners: https://github.com/Pick-Your-AI/pick-your-ai-worker-discord-bridge/issues/11
+  dictionary: https://github.com/Pick-Your-AI/pick-your-ai-worker-discord-bridge/issues/12
+  llms: https://github.com/Pick-Your-AI/pick-your-ai-worker-discord-bridge/issues/13
+
+# Verified on pick-your-ai-worker-discord-bridge main a5385c27a8a95ace474199d2e7f9ad4c66bbc21c (2026-12-16).
+local_docs:
+  index: INDEX.md
+  glossary: GLOSSARY.md
+  roadmap: ""                       # no local roadmap yet; needed before handback: ready
+
+index:
+  - path: INDEX.md
+    what: "Location inventory of where the bridge's terms are defined (bridge issue #9)."
+  - path: GLOSSARY.md
+    what: "Draft local glossary with proposed term IDs, upper classes and tested source citations (bridge issue #10)."
+  - path: README.md
+    what: Main source of behaviour and terms (team mapping, reporting lines, staffing badges, mailboxes, account links).
+  - path: bridge/sync.py
+    what: Constant tables for areas, team prefixes, synthetic and follow roles, missing-member labels, staffing thresholds and the Discord reconcile.
+  - path: bridge/mail_sync.py
+    what: SmarterMail mailbox, team address, protected-account and bridge metadata terms.
+
+# Only the terms the lead chose to freeze on bridge issue #12 are listed here so far.
+# The rest of GLOSSARY.md is handed back under bridge issue #10 and stays draft.
+terms:
+  - id: term.discord.staffing_badge
+    label: staffing badge
+    alt_labels: [Highly wanted, Needs people, Staffed]
+    definition: "A team's headcount band on the opt-in board, counted from contributors only: Highly wanted (0), Needs people (1 to 2), Staffed (3 or more)."
+    unit: contributors
+    upper: upper.Status
+    cite: bridge/sync.py:119
+  - id: term.discord.missing_label
+    label: missing label
+    alt_labels: [not-in-server, no-link, unverified]
+    definition: "Why a team member is listed as missing from Discord: not-in-server, no-link or unverified (enum MISSING_LABEL)."
+    upper: upper.Status
+    cite: bridge/sync.py:104-106
+  - id: term.org.area_team
+    label: area team
+    definition: "One of the seven top-level GitHub teams that become Discord categories, in order: organization-maintainers (Org-wide), research, hardware-infrastructure, mobile-apps, websites, education, marketing."
+    upper: upper.Classification
+    cite: bridge/sync.py:55-64
+  - id: term.org.project_team
+    label: project team
+    definition: A GitHub team under an area team. It gets a private Discord channel in its area's category.
+    upper: upper.Scope
+    cite: README.md:12
+  - id: term.org.sub_lane
+    label: sub-lane
+    definition: "A child team of a project team. It gets a Discord role only: no channel, no voice room and no team address."
+    upper: upper.Scope
+    cite: README.md:15
+
+roadmap: []
+
+# Lead decision on bridge issue #12 (comment of 2026-12-16 03:53 UTC): freeze these; everything else stays draft.
+freeze_request:
+  - term.discord.staffing_badge
+  - term.discord.missing_label
+  - term.org.area_team
+  - term.org.project_team
+  - term.org.sub_lane
+
+codeowners:
+  - "@Pick-Your-AI/organization-maintainers"
+  - "@Pick-Your-AI/review-leads"
+
+llms:
+  publishes_agent_readable: false
+  llms_txt: ""                      # bridge issue #13
+  skills_reading_untrusted_text: []
+  inoculation_adopted: false
+  fixture_candidates: []
+
+agents_md:
+  path: AGENTS.md
+  references_kb_ssot: false
+  inoculation_adopted: false
+
+notes: "Draft. Before handback: ready, the bridge needs a local roadmap (local_docs.roadmap), the rest of its glossary terms (bridge #10), CODEOWNERS for its lead (bridge #11) and the llms block (bridge #13)."
