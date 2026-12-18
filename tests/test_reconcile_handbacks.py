@@ -196,3 +196,28 @@ Text can quote `<!--` without starting a comment.
             self.assertEqual([blob_present(blob) for blob in blobs], [False, False])
             starts = [json.loads(line) for line in trace.read_text().splitlines()]
             self.assertFalse(any("fetch" in event.get("argv", []) for event in starts))
+
+
+class GitPrerequisiteTests(unittest.TestCase):
+    def test_old_git_without_no_lazy_fetch_gets_clear_prerequisite_error(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            bindir = root / "bin"
+            bindir.mkdir()
+            fake = bindir / "git"
+            fake.write_text("#!/bin/sh\n"
+                            "echo \"unknown option: $1\" >&2\n"
+                            "echo 'usage: git [--version] [--help]' >&2\n"
+                            "exit 129\n")
+            fake.chmod(0o755)
+            inventory = root / "inventory.json"
+            inventory.write_text("[]")
+            issue_path = root / "5.json"
+            issue_path.write_text(json.dumps(issue(5, [])))
+            env = {**os.environ, "PATH": f"{bindir}{os.pathsep}{os.environ.get('PATH', '')}"}
+            result = subprocess.run([sys.executable, str(SCRIPT), "--ref", "HEAD", "--inventory",
+                                     str(inventory), str(issue_path)],
+                                    cwd=root, capture_output=True, text=True, env=env)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("Git 2.44 or newer is required", result.stderr)
+            self.assertNotIn("Invalid snapshot", result.stderr)

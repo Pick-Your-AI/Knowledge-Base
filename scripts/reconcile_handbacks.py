@@ -102,6 +102,17 @@ def git(*args):
                           capture_output=True, env=env).stdout
 
 
+class GitPrerequisiteError(Exception):
+    """The local Git cannot run without lazy fetching."""
+
+
+def require_no_lazy_fetch():
+    probe = subprocess.run(["git", "--no-lazy-fetch", "version"], capture_output=True,
+                           env={**os.environ, "GIT_ALLOW_PROTOCOL": ""})
+    if probe.returncode != 0:
+        raise GitPrerequisiteError()
+
+
 def load_snapshot(ref):
     commit = git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
     policy = json.loads(git("show", commit + ":dictionary/epics.json"))
@@ -220,6 +231,11 @@ def main():
     parser.add_argument("--renames", type=Path)
     parser.add_argument("issues", nargs="+", type=Path)
     args = parser.parse_args()
+    try:
+        require_no_lazy_fetch()
+    except (OSError, GitPrerequisiteError):
+        parser.exit(2, "Git 2.44 or newer is required: this audit runs git --no-lazy-fetch "
+                       "so it never fetches missing objects, and the local git does not support it.\n")
     try:
         commit, policy, handbacks = load_snapshot(args.ref)
         inventory = json.loads(args.inventory.read_bytes())
