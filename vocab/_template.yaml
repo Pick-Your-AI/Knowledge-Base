@@ -9,7 +9,8 @@
 # Setting `handback: ready` and merging it "checks the ball back": the handback workflow ticks your repo
 # on the tracker (Knowledge-Base#5) and comments on the epics.
 # Put "Closes Pick-Your-AI/<repo>#<n>" for your repo issues in the PR body.
-repo: pick-your-ai-example          # must equal the file name
+repo: pick-your-ai-example          # must equal the file name; a renamed repo keeps its original file name
+# The path needs a matching line in .github/CODEOWNERS that names `lead`, and a tracker row (dictionary-gate checks CODEOWNERS).
 lead: "@Pick-Your-AI/lead-maintainers-example"
 handback: draft                     # draft | ready
 issues:                             # your repo's hand-off issues
