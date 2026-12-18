@@ -103,4 +103,4 @@ The Google and NSF rows now match the proposed canonical receiving records, with
 
 ---
 
-Copy of [docs/funding-pipeline.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/54992c2c298d1ff777be9c9dc704496b19a38b06/docs/funding-pipeline.md) in `pick-your-ai-sustainability`, version `54992c2`. The original is the official version.
+Copy of [docs/funding-pipeline.md](https://github.com/Pick-Your-AI/pick-your-ai-sustainability/blob/main/docs/funding-pipeline.md) in `pick-your-ai-sustainability`, version `141415d`. The original is the official version.
