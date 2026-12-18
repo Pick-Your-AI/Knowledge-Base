@@ -90,6 +90,7 @@ Each guide is also available as PDF, Word, and a web page:
 - [Discord raid response](discord-raid-response/README.md): how mods spot a raid and pause invites or DMs with Security Actions.
 - [Outreach workflows](outreach-workflows/README.md): how we approach companies, reporters and funders (proposed).
 - [CES 2027 workflow](ces-2027-workflow/README.md): the dated plan for CES (proposed).
+
 ### Concept dictionary and vocabulary hand-backs
 
 [`dictionary/README.md`](dictionary/README.md) governs how shared Pick Your AI concepts move from `draft` to `frozen` or `deprecated`. Public repositories submit vocabulary hand-backs under [`vocab/`](vocab/) with a matching `.github/CODEOWNERS` entry; automated workflows enforce lifecycle immutability and owner coverage.
