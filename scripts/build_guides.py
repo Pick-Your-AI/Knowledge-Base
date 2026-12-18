@@ -43,7 +43,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = Path(__file__).resolve().parent / 'guides'
-BLOB = 'https://github.com/Pick-Your-AI/Knowledge-Base/blob/main/'
+BLOB = 'https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/blob/main/'
 MERMAID_CLI = '@mermaid-js/mermaid-cli@11'
 
 # Folder -> file name after "Pick-Your-AI-". Best practices is built separately.
@@ -162,6 +162,11 @@ def tidy_docx(path):
     zo.close()
 
 
+def css_string(s):
+    """Escape text for a double-quoted CSS string."""
+    return re.sub(r'[\\"\n\r<>]', lambda m: f'\\{ord(m[0]):x} ', s)
+
+
 def absolute_link(slug, target):
     """Relative links don't work in a downloaded file, so point them at GitHub."""
     if re.match(r'[a-z][a-z0-9+.-]*:|#', target):
@@ -169,6 +174,8 @@ def absolute_link(slug, target):
     parts = []
     for p in (slug + '/' + target).split('/'):
         if p == '..':
+            if not parts:
+                raise ValueError(f'{slug}: link {target!r} points outside the repository')
             parts.pop()
         elif p and p != '.':
             parts.append(p)
@@ -220,8 +227,9 @@ class Builder:
         raw = (O / 'README.md').read_bytes()
         nl = '\r\n' if b'\r\n' in raw else '\n'
         md = raw.decode().replace('\r\n', '\n')
-        md = re.sub(r'\n\nDownload: .*', '', md)
+        md = re.sub(r'\n\nDownload: .*', '', md, count=1)
         title = re.match(r'# Pick Your AI — (.*)', md)[1]
+        title_html = html.escape(title)
         download = f'Download: [PDF]({N}.pdf) · [Word]({N}.docx) · [web page]({N}.html) (download and open in a browser)'
         (O / 'README.md').write_bytes(md.replace('\n', f'\n\n{download}\n', 1).replace('\n', nl).encode())
 
@@ -290,7 +298,7 @@ class Builder:
             if light:
                 printed = ('<style>@page{size:Letter;margin:16mm 16mm 18mm;'
                            '@bottom-right{content:counter(page);font:10px sans-serif;color:#52716e}'
-                           f'@bottom-left{{content:"Pick Your AI — {title}";font:10px sans-serif;color:#52716e}}}}'
+                           f'@bottom-left{{content:"Pick Your AI — {css_string(title)}";font:10px sans-serif;color:#52716e}}}}'
                            '*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#ffffff;font-size:13px}'
                            '.wrap{padding:0;max-width:none}header{padding:26px 28px 30px;border-radius:12px}header .wrap{padding:0}'
                            'header h1{margin-top:28px;font-size:38px}.lead{font-size:16px}.cols{display:block;padding:24px 0}main{max-width:none}'
@@ -302,11 +310,11 @@ class Builder:
             theme = ' data-theme="light"' if light else ''
             return f'''<!DOCTYPE html>
 <html lang="en"{theme}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pick Your AI — {title}</title>
+<title>Pick Your AI — {title_html}</title>
 <link rel="icon" href="{self.favicon}" type="image/svg+xml">
 <style>{self.tokens}</style><style>{self.fonts}</style><style>{css}</style>{printed}</head><body>
 <header data-theme="dark"><div class="wrap"><div class="bar"><img src="{self.lockup_dark}" alt="Pick Your AI" width="163" height="36">{button}</div>
-<h1>{title}</h1><p class="lead">{lead_html}</p></div></header>
+<h1>{title_html}</h1><p class="lead">{lead_html}</p></div></header>
 <div class="wrap cols">{nav}<main>{x}</main></div>
 <footer><div class="wrap">{FOOTER}</div></footer>
 {js}</body></html>
@@ -325,7 +333,7 @@ class Builder:
 
         dx = re.sub(r'<p>(?:FIG|SHOT)_([\w-]+?)_END</p>', word_image, h)
         (T / 'd.html').write_text(f'<html><head></head><body><p><img src="{self.logo}" alt="Pick Your AI" width="2in"></p>'
-                                  f'<h1>{title}</h1><p>{lead_html}</p>{dx}<p>{FOOTER}</p></body></html>')
+                                  f'<h1>{title_html}</h1><p>{lead_html}</p>{dx}<p>{FOOTER}</p></body></html>')
         run('pandoc', '-f', 'html', '-t', 'docx', '--syntax-highlighting=none', f'--reference-doc={self.refdoc}',
             '--metadata', f'pagetitle=Pick Your AI — {title}', '-o', f'{O / N}.docx', str(T / 'd.html'))
         tidy_docx(O / f'{N}.docx')
