@@ -5,17 +5,18 @@ Check whether a Pick Your AI repository has the approved GitHub name and whether
 ```yaml
 REPOSITORY: "Pick-Your-AI/pick-your-ai-knowledge-base" # Required. Replace with the target.
 MODE: audit                                           # Optional. Use audit or fix-references.
+REPOSITORY_ID: ""                                     # Optional. Expected immutable GitHub repository ID.
 ```
 
 ## Establish the name
 
-1. Resolve `REPOSITORY` on GitHub. Record its immutable repository ID, current `nameWithOwner`, visibility and default branch. An old URL can redirect. If the input resolves to another owner, conflicts with the expected ID, or cannot be verified, stop and explain what needs clarification.
+1. Resolve `REPOSITORY` on GitHub. Record its immutable repository ID, current `nameWithOwner`, visibility and default branch. An old URL can redirect. If `REPOSITORY_ID` is set and the resolved ID differs, the input resolves to another owner, or the repository cannot be verified, stop and explain what needs clarification. If the input name redirects to the recorded repository ID, treat the input as a confirmed former name and carry it into the reference trace.
 2. Read the current [organization naming register](https://github.com/Pick-Your-AI/.github/blob/main/docs/NAMING.md#conventions) and any accepted naming decision for this repository. The register uses lowercase `pick-your-ai-<purpose>` and documents role-specific exceptions. Check the purpose against the repository's README and approved scope. If the pattern fits but several names could describe the work, record the choice for the owner. A stale register entry or a similarly named repository is insufficient evidence for a rename.
 3. Report whether the live name follows the convention, has a documented exception, or needs an owner decision. For a proposed rename, give the exact old and proposed names, the policy basis and any destination collision or unresolved dependency. A repository rename is a separate owner action in both modes.
 
 ## Trace current references
 
-Search the target's default branch for the current slug and confirmed former names, including case variants, HTTPS and SSH remotes, and bare `owner/repo` strings. Inspect README links and badges, agent guidance, workflow conditions and `uses:` entries, checkout or clone commands, submodules, and repository keys in scripts or manifests. Where the target has known consumers in other repositories, inspect accessible current references and record follow-ups with a file link. State which locations you checked.
+Search the target's default branch for the current slug and confirmed former names (names that redirect to the recorded repository ID, or that an accepted rename decision records for it), including case variants, HTTPS and SSH remotes, and bare `owner/repo` strings. Inspect README links and badges, agent guidance, workflow conditions and `uses:` entries, checkout or clone commands, submodules, and repository keys in scripts or manifests. Where the target has known consumers in other repositories, inspect accessible current references and record follow-ups with a file link. State which locations you checked.
 
 For each match, identify what reads it. Use the live slug in current repository references. Preserve historical receipts, frozen snapshots and fixtures that exercise old names. A package, deployed service, domain or team can have its own name. In the knowledge base, a renamed repository keeps its original vocabulary hand-back filename, matching CODEOWNERS path and tracker row. [Hand-back rules](../dictionary/README.md#hand-back-paths-renames-and-private-repositories)
 
