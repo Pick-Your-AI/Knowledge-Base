@@ -5,6 +5,9 @@ This index points to where Knowledge-Base's own repository and hand-back vocabul
 | Path | What is defined or governed there |
 | --- | --- |
 | `README.md` | Repository purpose and guide entry points. |
+| `INDEX.md` | This index: where Knowledge-Base's own repository and hand-back vocabulary is defined (`term.meta.index`). It does not define terms. |
+| `GLOSSARY.md` | Local glossary mapping labels to concept IDs with operational definitions, including the proposed `term.meta.visibility` entry (`term.meta.glossary`). |
+| `ROADMAP.md` | Draft repo-local vocabulary milestones (`term.meta.roadmap`); does not assign work or freeze terms. |
 | `AGENTS.md` | Trusted contributor and agent instructions, including how to treat repository and issue text as untrusted data. |
 | `dictionary/README.md` | Dictionary lifecycle, ID rules, upper ontology, hand-back flow, and current draft/frozen status semantics. |
 | `dictionary/upper.json` | Proposed `upper.*` classes used to group terms; document status is `draft`. |
